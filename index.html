@@ -1,779 +1,1513 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="dark">
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sam 酒吧品飲與社交編年史（2018–2026）</title>
-<style>
-  :root {
-    --bg: #0f1115;
-    --bg-elev: #171a21;
-    --bg-card: #1c2029;
-    --bg-soft: #232834;
-    --border: rgba(255,255,255,0.09);
-    --text: #f3f4f6;
-    --text-muted: #9ca3af;
-    --accent: #f59e0b;
-    --accent-soft: rgba(245,158,11,0.16);
-    --solo: #10b981;
-    --solo-soft: rgba(16,185,129,0.16);
-    --host: #a78bfa;
-    --host-soft: rgba(167,139,250,0.16);
-    --book: #f472b6;
-    --book-soft: rgba(244,114,182,0.16);
-    --shadow: 0 10px 30px rgba(0,0,0,0.35);
-    --radius: 14px;
-  }
-  [data-theme="light"] {
-    --bg: #f7f5f0;
-    --bg-elev: #ffffff;
-    --bg-card: #ffffff;
-    --bg-soft: #f1ede4;
-    --border: rgba(17,24,39,0.10);
-    --text: #1c1917;
-    --text-muted: #57534e;
-    --accent: #b45309;
-    --accent-soft: rgba(180,83,9,0.12);
-    --solo: #047857;
-    --solo-soft: rgba(4,120,87,0.12);
-    --host: #6d28d9;
-    --host-soft: rgba(109,40,217,0.10);
-    --book: #be185d;
-    --book-soft: rgba(190,24,93,0.10);
-    --shadow: 0 6px 20px rgba(28,25,23,0.07);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    padding-bottom: 48px;
-    transition: background 0.25s, color 0.25s;
-  }
-  .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>盧相驊 Sam Lu｜企業營運優化 × AI 自動化實戰顧問</title>
+  <meta name="description" content="盧相驊 Sam Lu — 15 年實體連鎖與貿易營運高管 × 免寫程式 AI 流程自動化與互動儀表板實戰顧問。協助中小企業與忙碌主管把混亂的報表、案件與 SOP 轉化為清晰系統。" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #f0ece3;
+      --border: #e2dcd0;
+      --text: #162238;
+      --text-muted: #526075;
+      --primary: #1a2d4d;
+      --primary-hover: #253f6b;
+      --accent: #b07d34;
+      --accent-soft: rgba(176, 125, 52, 0.12);
+      --ok: #1f7a55;
+      --ok-soft: rgba(31, 122, 85, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --shadow: 0 10px 30px rgba(22, 34, 56, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
 
-  /* Header */
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 22px 24px;
-    border-radius: var(--radius);
-    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft) 100%);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
-  }
-  .title-wrap h1 {
-    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .subtitle {
-    margin-top: 6px;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-  }
-  .badge-pill {
-    display: inline-block;
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    background: var(--accent-soft);
-    color: var(--accent);
-    margin-right: 6px;
-    vertical-align: middle;
-  }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn {
-    cursor: pointer;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    color: var(--text);
-    padding: 8px 13px;
-    border-radius: 10px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.15s ease;
-  }
-  .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    [data-theme="dark"] {
+      --bg: #0e1525;
+      --surface: #162033;
+      --surface-soft: #1d2a42;
+      --border: #2a3a57;
+      --text: #eef2f8;
+      --text-muted: #9eb0c9;
+      --primary: #dfb267;
+      --primary-hover: #ecc684;
+      --accent: #dfb267;
+      --accent-soft: rgba(223, 178, 103, 0.15);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
 
-  /* KPI Grid */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 460px) { .kpi-grid { grid-template-columns: 1fr; } }
-  .kpi-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
-  }
-  .kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
-  .kpi-value { font-size: 1.7rem; font-weight: 800; margin: 4px 0 2px; color: var(--accent); }
-  .kpi-card.solo .kpi-value { color: var(--solo); }
-  .kpi-card.host .kpi-value { color: var(--host); }
-  .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Tabs */
-  .tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-    padding: 6px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-  }
-  .tab-btn {
-    flex: 1 1 140px;
-    cursor: pointer;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    padding: 10px 14px;
-    border-radius: 9px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    transition: all 0.15s;
-  }
-  .tab-btn:hover { color: var(--text); background: var(--bg-soft); }
-  .tab-btn.active { background: var(--accent); color: #111; }
-  [data-theme="light"] .tab-btn.active { color: #fff; }
+    html { scroll-behavior: smooth; }
 
-  .panel { display: none; }
-  .panel.active { display: block; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* Cards & Layout */
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-    margin-bottom: 16px;
-  }
-  .card h2 {
-    font-size: 1.05rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .card-hint { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
-  .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
 
-  /* Yearly Stacked Chart */
-  .legend { display: flex; gap: 16px; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; flex-wrap: wrap; }
-  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .yr-chart {
-    display: grid;
-    grid-template-columns: repeat(9, 1fr);
-    gap: 8px;
-    align-items: end;
-    height: 230px;
-    padding: 12px 4px 4px;
-    border-bottom: 1px solid var(--border);
-  }
-  .yr-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    justify-content: flex-end;
-    cursor: pointer;
-    transition: transform 0.15s;
-  }
-  .yr-col:hover { transform: translateY(-3px); }
-  .yr-total { font-size: 0.78rem; font-weight: 800; margin-bottom: 5px; color: var(--text); }
-  .yr-stack {
-    width: 100%;
-    max-width: 44px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    border-radius: 7px 7px 3px 3px;
-    overflow: hidden;
-    background: var(--bg-soft);
-  }
-  .seg-solo { background: var(--solo); transition: height 0.3s; }
-  .seg-friend { background: var(--accent); transition: height 0.3s; }
-  .yr-label { font-size: 0.8rem; font-weight: 700; margin-top: 8px; color: var(--text-muted); }
-  .yr-pct { font-size: 0.7rem; color: var(--solo); font-weight: 700; }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  /* Horizontal Bars */
-  .hbar-list { display: flex; flex-direction: column; gap: 9px; }
-  .hbar-row {
-    cursor: pointer;
-    padding: 6px 8px;
-    border-radius: 9px;
-    transition: background 0.15s;
-  }
-  .hbar-row:hover { background: var(--bg-soft); }
-  .hbar-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.86rem; margin-bottom: 4px; gap: 8px; }
-  .hbar-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hbar-meta { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; }
-  .hbar-track { height: 10px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; display: flex; }
-  .hbar-fill-friend { background: var(--accent); height: 100%; }
-  .hbar-fill-solo { background: var(--solo); height: 100%; }
-  .hbar-fill-host { background: var(--host); height: 100%; }
-  .hbar-fill-book { background: var(--book); height: 100%; }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
 
-  /* DOW Chart */
-  .dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 165px; padding-top: 10px; }
-  .dow-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
-  .dow-bar { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--accent), #d97706); }
-  .dow-num { font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
-  .dow-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
 
-  /* Story Callout */
-  .story-box {
-    margin-top: 14px;
-    padding: 12px 15px;
-    border-radius: 10px;
-    background: var(--solo-soft);
-    border-left: 4px solid var(--solo);
-    font-size: 0.87rem;
-  }
-  .merge-box {
-    padding: 11px 14px;
-    border-radius: 10px;
-    background: var(--host-soft);
-    border-left: 4px solid var(--host);
-    font-size: 0.83rem;
-    margin-bottom: 14px;
-    color: var(--text);
-  }
+    [data-theme="dark"] .brand-dot { color: #0e1525; }
 
-  /* Filter Toolbar & Table */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-    align-items: center;
-  }
-  .input, .select {
-    background: var(--bg-soft);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 8px 11px;
-    font-size: 0.86rem;
-    outline: none;
-  }
-  .input { flex: 1 1 200px; }
-  .input:focus, .select:focus { border-color: var(--accent); }
-  .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .chip {
-    cursor: pointer;
-    border: 1px solid var(--border);
-    background: var(--bg-soft);
-    color: var(--text-muted);
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-  .filter-summary {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-  }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { background: var(--bg-soft); font-weight: 700; white-space: nowrap; position: sticky; top: 0; }
-  tr:hover td { background: rgba(245,158,11,0.05); }
-  .tag {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 6px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    margin: 1px 3px 1px 0;
-  }
-  .tag-f { background: var(--accent-soft); color: var(--accent); }
-  .tag-h { background: var(--host-soft); color: var(--host); }
-  .tag-bk { background: var(--book-soft); color: var(--book); }
-  .tag-solo { background: var(--solo-soft); color: var(--solo); }
-  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .dt-cell { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); font-weight: 600; }
-  .load-more-wrap { text-align: center; margin-top: 14px; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-  footer {
-    text-align: center;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 24px;
-  }
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
 
-  /* Print Styles: expand all sections cleanly */
-  @media print {
-    body { background: #fff !important; color: #111 !important; padding: 0; }
-    .actions, .tabs, .toolbar, .chip-bar, .load-more-wrap { display: none !important; }
-    .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
-    header, .card, .kpi-card { box-shadow: none !important; border: 1px solid #d1d5db !important; background: #fff !important; color: #111 !important; }
-    .kpi-value, .yr-total { color: #111 !important; }
-    .table-wrap { overflow: visible; }
-  }
-</style>
+    .tool-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      background: var(--surface-soft);
+      border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(26, 45, 77, 0.18);
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+
+    .hero-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background 0.2s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    [data-theme="dark"] .btn-primary { color: #0e1525; }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* 4 KPI cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .kpi-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Tabs */
+    .tabs-wrap {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .tab-btn.active { color: #0e1525; }
+
+    .tab-panel {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Bio switcher */
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .lang-btn.active { color: #0e1525; }
+
+    .bio-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 20px;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .bio-box p + p { margin-top: 10px; }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--surface-soft) 45%, var(--surface));
+    }
+
+    .tl-year {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .tl-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .tl-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Evolution compare */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .compare-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      background: var(--surface-soft);
+    }
+
+    .compare-box.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .compare-box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .compare-box ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .compare-box li + li { margin-top: 5px; }
+
+    /* Live Interactive Mini Demo */
+    .demo-shell {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: var(--surface-soft);
+      margin-bottom: 20px;
+    }
+
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .demo-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .demo-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .demo-chip.active { color: #0e1525; }
+
+    .demo-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .demo-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .demo-kpi-label { font-size: 0.78rem; color: var(--text-muted); }
+    .demo-kpi-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 2px 0; }
+    .demo-kpi-note { font-size: 0.76rem; color: var(--ok); font-weight: 600; }
+
+    .demo-bars {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 56px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-track {
+      height: 12px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-num {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-insight {
+      background: var(--ok-soft);
+      border-left: 4px solid var(--ok);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+
+    /* Portfolio cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .work-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .work-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .work-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .work-card p { font-size: 0.87rem; color: var(--text-muted); }
+    .work-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Pain-point matcher */
+    .matcher-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .matcher-btn {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .matcher-btn:hover { border-color: var(--accent); }
+
+    .matcher-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .matcher-result {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .matcher-result h4 { font-size: 1rem; margin-bottom: 4px; color: var(--primary); }
+    .matcher-result p { font-size: 0.88rem; color: var(--text); }
+
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+
+    .service-card.recommended {
+      border: 2px solid var(--accent);
+      box-shadow: 0 8px 22px rgba(176, 125, 52, 0.16);
+    }
+
+    .price-badge {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ok);
+      background: var(--ok-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: 6px 0 10px;
+    }
+
+    .service-card ul {
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .service-card li + li { margin-top: 4px; }
+
+    /* Checklist */
+    .check-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      background: var(--surface-soft);
+    }
+
+    .contact-box-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .contact-box-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #162238;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Print / PDF */
+    .print-section-heading {
+      display: none;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #1a2d4d;
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      .topbar, .tabs-wrap, .cta-row, .demo-controls, .matcher-btns, .lang-toggle, #copyBioBtn, .toast { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .tab-panel { display: block !important; opacity: 1 !important; margin-top: 12px; }
+      .print-section-heading { display: block !important; }
+      .card, .hero, .kpi-card { box-shadow: none !important; break-inside: avoid; }
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .hero { padding: 22px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 16px; }
+      .avatar { width: 88px; height: 88px; border-radius: 20px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .tabs-wrap { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid, .grid-2, .demo-kpis, .matcher-btns, .contact-grid { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; gap: 4px; }
+      .bar-row { grid-template-columns: 96px 1fr 48px; gap: 8px; }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="title-wrap">
-      <h1>🥃 Sam 酒吧品飲與社交編年史</h1>
-      <div class="subtitle">
-        <span class="badge-pill">2018 – 2026 九年完整回顧</span>
-        資料來源：Google Calendar（晚間 21:00 後 drink / cigar / singing 行程）｜更新日期：2026-12-13
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <span class="brand-dot">SL</span>
+        <span>Sam Lu｜數位名片與作品集</span>
       </div>
-    </div>
-    <div class="actions">
-      <button class="btn" id="themeBtn" type="button">☀️ 切換淺色</button>
-      <button class="btn" id="printBtn" type="button">🖨️ 列印 / 存 PDF</button>
+      <div class="topbar-actions">
+        <button class="tool-btn" id="themeBtn" type="button" aria-label="切換深淺色模式">🌙 深色模式</button>
+        <button class="tool-btn" id="printBtn" type="button" aria-label="列印或另存 PDF">🖨️ 列印 / 存 PDF</button>
+      </div>
     </div>
   </header>
 
-  <section class="kpi-grid" id="kpiGrid"></section>
-
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="overview" type="button">📊 九年趨勢</button>
-    <button class="tab-btn" data-tab="bars" type="button">🍸 愛店版圖</button>
-    <button class="tab-btn" data-tab="people" type="button">👥 人物排行榜</button>
-    <button class="tab-btn" data-tab="records" type="button">🔎 完整檢索表</button>
-  </nav>
-
-  <!-- TAB 1: OVERVIEW -->
-  <section class="panel active" id="panel-overview">
-    <div class="grid-2">
-      <div class="card">
-        <h2>歷年場次與獨飲轉型（2018–2026）<span class="card-hint">點擊年份柱狀可跳轉篩選</span></h2>
-        <div class="legend">
-          <span class="legend-item"><span class="dot" style="background:var(--accent)"></span>好友同行 (w/)</span>
-          <span class="legend-item"><span class="dot" style="background:var(--solo)"></span>獨自前往 / 品飲</span>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="avatar">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFoAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6TlkbcOE+6v8AAPQUzzW9E/74H+FEv3x/ur/IU3FeUdo7zG9E/wC+B/hR5jeif98D/CmUUwH+Y3on/fA/wo8xvRP++B/hTKUCmA8SN6J/3wP8KcJGHZP++B/hTKUDNADhI3on/fA/wpyu3cJ/3wP8KaBS07E3HiVvRP8Avgf4Uvmt6J/3wP8ACmAGncCmK44SP6J/3wP8KUSH0T/vgf4VGaUZosFyTzW9E/74H+FHmt6J/wB8D/CmheOaXAHSgVxRI/8AdT/vgf4U4O3on/fA/wAKbRTFceHb0T/vgf4UeY3on/fA/wAKbg0AUWAeJG9E/wC+B/hR5reif98D/Cm4ox9aLAO81v7qf98D/CjzW9E/74H+FNxRiiwDvNb0T/vgf4UFz6J/3wP8Kbj3oIosAFz6J/3wP8KN7/7H/fA/wpMUlAAZHB+6n/fA/wAKQSt6J/3wP8KWkIB7UDuL5reif98D/CkMhPZP++B/hTSvpTSCKVgHl29E/wC+B/hSeY3on/fA/wAKT8aMA0DuKZD6J/3wP8KaZG9E/wC+B/hQRim4pDAyN6J/3wP8KQyE9k/74H+FGKaQRRYdxTI3on/fA/wpplb0T/vgf4Ue1IRSGL5jeif98D/CjzW9E/74H+FMxiigB/mt6J/3wP8ACjzG9E/74H+FMopASwyt5ycJ94fwD1+lFMi/1yf7w/nRQAsv3x/ur/IUypJvvj/dX+QplCASijvTgO9MBAKdRTlWgLiKvrT8cUAUoFMkMelKAKUDAoNMVwzQOaVV9aeBimIaF9adRTgKBDaXFKBShaAGgUuDT9o9KXBoC4zaaXbTwKXAphcZtoxTziijUBmPajHtT6KAGYpCtScUYFAEW00fWpCvpSYNAXIyBmkxUhHrSFRQBHRinH3pMUgGlQelNORUmKQ80AMpCM/WnFfSm0rDGkUmKkPIppFIaZGRTalpjDuKCrjCtNNPzSEUhjaKCKKAHQ/65P8AeH86KIf9cn+8KKQDpT8w/wB1f5Co6fL98f7q/wAhTQM0wACnUU5R3oAFHenUAUoFMkUClooAJNNCAZNPUYoAxS9aZIUoFAFOC0WGJj0FOA9aUD0p2B3piGgU7FHPalxTsFhM+lL1NO2n0pypkgck9KYDAKMV5D8SvjhouheIh4X0Ke0nvI5Cuo6nNl7XTlXlwAvM0oH8C8biATk4rzTxt+0rrs5Fl4LsYrKBPlF3fxi4u5/9ooP3cZPXHzY9qpRYXPpjUta0yw1TTtJuLlBqGpSFLS1U5kkABLPjsigEljx+NeSeIv2gvDuleJdUs41N/p1le21k0kB5lDLKbiSM9wm1AOx7dQa+W5vEvim71rUtTu9cu21LUYzDdztJmZoT1Qv/AAIeBsXAI46ZFYt9Im5UjKgbT82OvY/yqlED6a8DftEND9s0vxLC9+ltPLFb6paRb3dFYhGlhyCwK7SSh3f7Oa2h8ftP1iwnXRZrLT9btGO221AMbLUQP4EmwrQuf4fMC88HOc18h2zXEVxlCY2yCp6c/wCc1pnXTDcBbiD/AGZY2HUf56UOI1Y+1fhN8ZPDPj6YaWY5dH17aW+wXDBhNjqYXH38f3cBh6V6La3Fvd263FrMk0TZAdDkEg4I+oIII7Gvzu2wNifT53DIVmjMblZI8H78ZHI2nrjkV6j4G+OHijwz4hW71SGPV7S4VV1KLPlSTsBgXA/hE2MBiAA+AWAPzVLQWPsQiivFdP8AjLplt4907y9R+3+D/Eq7oJpjifSLsELJFIO0ZJQ4P3d+Qdor20pgkdCKTQhmfWkI9KcRTSPwqbANIpCB2p/NHB9qVgIjSYqQimlfSgBlIwzTyM000gGHigU8jNMIxQMawwOKbUlNK0hkbDuKbUlNYdxSKI2FJT6aRSGLD/rk/wB4UUQ/65P94UUDQ6X74/3V/kKSny/eH+6v8hTAMmgQqjNPFIKcBTJFApaKFyTTJBRk1IBQBgUDmmIUDNKB2FA54FPAxTAAoFKB60dKUZNFgDr0pQPWnKPSnAAVQDQtOAApcU4DJ4BJpiuZusava6bd6ZZSsDdancm3to843EKXdvoqqSfwHevm740/Hi8ure/0XwhdtbQXTNbx3kP3/IU7XkVuoeRsqmPuopbqwxd/a18T6j4c+Ivh25tywW30e4VF/um482F3HuBs/KvlnXr8JdNHb/KsYCL/ALIAq4w6iuaGrSWtoYoVKySrGEWJDnaScnP1OPc4qsJbuAN++WNuj4GSvtx/F7Dp3rIsbjy0abOJW4T/AGc9/rj+dMluWBQA7QvCj0/yeauwrl+4nWFHhgck5/eOTks3p+FXLpU8q2XoEkjiP4x7/wCbfpWACWTA75I+taCz/aYp4mxmZY5Yj6Ooxj8QCPyp2C50Exzqk1rGEEv3og4ysgPzbD9QePfNWfs1pqNkHshjCkiJxuaBl+8oz95e+09j7Vz1/d/bra3uFys8SCOTHUgfdb9cH8PWlt9TmglNxGxjuOHJ9WH8X1x1qbFqWpr2FlBdwSJYy/YdXtG8wWpbMbt/ejY8gN6HjpWhDdWWuaEZGjFrcwuI5wONufT0weR+Vcvql0TcJqdr+7kRgQB/dbt9Acj6U5b8/wBo3UqAql/CrOpPRweT+fNKwXtob2lWckksM0ihjbXQt7pB/Hn5c4+lfU3wf+Lqvqtl4K8TyhbpQtta3jHi4XA8pm9HxhW7E4I53Cvk/SdWddTS3VgfOlgeQ+u1RkmrzahJqcNjeRTGO4Dz7HB5GyQMh/Dcahp3LVmrH6CaBqkGsWc00I2SW91LaXEROTFLG5VlP6EexFaBXPavDP2UvGM/ifVPGT3pEc99PDqghznaWBikI+pRT+Ir3RWSRA6MGVhkMDkEetKxm9BhX0ppFS4pCM0DuRdKTGelPK00jHSpaAYRmm47VL1ppHrSAjPFJTjSEUrARkYozTzyKYRigBrL3FNxUlNIxSKTImGOaQ080wjFSUgiH75P94UU6L/XJ/vCigYs33x/ur/IUAU6QfOP91f5CkpoTAdaeKQDjNLTJbE6mpFGBQo4z3paZIDmnAdhQB2p6jAoAAKXp9aXpQB61SQwAzT1XjmlVfWnAetUJsQCnAUoFLiiwgAz0rxT9pjxnoOhWY0i98Q659uki3jSdHuEtjg9HuJsFkQ9lHJ7A9a9Z8VX0+meGdR1G2msreW3t3kWe9YrBDgf6yQjnav3iBycY71+dXivU5LrW73UWvbzUmuZ2f7ZeALLOT1kZedu7suTgYGeKuKAydavbh7lmeVySTjfIzEKTnBLHJ/SsyaGeUGSUBSefnPJ/CtK2iVzJOZgzqcBiMkHu39BVfUIY4TgBmk/jJOQp9Ce5rRMllBEzwQVI6YORViK1DMC5z9On61t+EPDd54guPLtiiRjlnbO0D8K9c8O/DTTYUUSxNPIed7OwA+gz/OuetioUtHudmHwVSsrrY8bi0J5132jZfI/dno30YcZp6aBfufN+xysm4pIoGCD3BHZh1r6Z07wbo8AG6zgLkYJEYy319a2bPwtpUZ3i2VTjHvjsK4XmS6I71lXdnzLZeD72QKEzIrcpIv8Snv9R3FF54Subdd8p+aFh5yYIKqeN4/vLnHI6d6+rLbw9pijCWUYzz0xzUlz4T026XEtkpIBAJPIB61CzJ32LeWwS3Pjx9DvVs2laEgTSBUXvwMn8qrS6TeLbxzrbSuS5SMKpOep/wA/jX1yfh7p7u3nRh1bPJPIzjP54FX/APhDdIEIT7HF8oKjAxweo/GtP7RS6GX9mJ/aPihFuLeWUOrRzMCp3DBAPXFaFlfC2MSR/dhiKJnuzHlvp/hX1Prvw60O9ikjNqsTuu3cVzn8ua8E+Jfw21Twq731vFJc6YOXdRkxD1OOo9+1b0cbTrPl2Zz1sBUormWqNP4Saz4jt9aax8MXKW15rMH9kRuVzIokK8g9FIClieSBnHOK+8dHsY9M0iy02Ld5dpbxwKW6kIoUE+/FfnB4aEs52F42IA8pe6Ec5A4/MHNfXv7M/jvxJq+kR6T4nZtTgDtDZ6osnmPFKoybW5/iV8fMjsMOONxOK6WcT2ue2YppFSEU2kRYYRTWWpCKaRSGmQkYo61Iy1GRSKGketMPHFS9aaRnipERGkIzT8dqSkBGRzR14pzDIplIYwjBxTSM1KwzTDSKQ2H/AFyf7wop0Y/fof8AaFFIpMkm++P91f5CmDrT5vvj/dX+QpAMCmSFCjmingYFUSLSikAp6jNAhVGOTT+gpAO9GMmmkAo9akVe5pEHengVQMBTgKAKcPQVQg6UoHrSqMUAZoA8k/a0vorP4PXUU0dxIt3cxwBI8hNxyQ0hH8IIyF/iYKDxmvhPViyyCPgKBhcHqPWvt39s23gf4TW00jgPHqsIjVpCASwbJ2j7xAB69AT3r4hvlf7XI0hJbPcc1pHYljtFfyboZUyAHIUcZbtz2x1qe8gl1C7hBYMhO1AgwuO4UenvUEcTqV3YJP3k7Y9DXSaRpzeas8qsS2Blhy3sB/SiUrK5cIXdj1v4caFb6fosJWEKWG5iTkt6ZP8AkV3mmgcnHJrE8NpjRYFJG4RDIHatrTD+9x+NfN1pOUm2fXUYKMEkbECYGSPmP6Vo2cWeTVOEZfjvWtZjaRnFc5UmW7S2LH0+taEVqo6nNNsyrDOfwxWlCi/89K2hC5yzm0VhZhugzUcthx0rXCgdGppAPBNaOCMlUZzN7a4XnBHesC+tIZY5Le5hSaFwQyMMhgeors76MAN3BFc7dxhlPHSsJKzOqEro+Rfit4Wn8A+NGt7JyNOu1+0WLsMgxk8ofdTx9CDXrf7IV81t8TZFS+ktxrFg3m2knzJM0fOAf7wHzK3cbwexroPjn4di8Q/C69nEW6+0VvtkBA52dJF+m0k/8BFee/snBU+MHh15pFSMQ3cSDBO5zGSo9j1Of8a97C1va003ufP4yj7Ko0tj7b5oIp+MimkYroONMYaaRT8ZpD70WBojIprLnpUhFNNSCISO9BGeaew70w8GkyhrDj3qM9KlYUxhzUiQymsO9PNIeRikBHTWFOPWgjNIpCQ/65P94UUsP+uT/eH86KRQ6X/WD/dX+QptPl4Yf7q/yFMPNNEscnPNOoAwKUUyQ9BUgHamqOc1IvHNNAB9BTlHakX1qRRxVDFApwFIBzTx600SFKBigDuaUDNUAoGadilFKBQTc8b/AGwoy/wbYgRZTVLZjvXJ2gtnb6Hp+FfD13E0t84TJy5/Cvu/9rVCfgZqsgR2EV1aOxU/dXzlBJ9Rz/KviNIRJqRJGAXLO2eg/wA8VSdkOKuLZWRBUNwRycDODXRWhDTCTGwRrhB1I/zyao2KjzBj5V3c/wCyP8a0UT7RdRWtnHuaRwmFGce3vWM5HXTjqer+Bn8zQFPcf5yf8/lW/ZPtlU+9ZPhq0/s/TltjjKrlvqa0IG/eKF5JPSvBqNOTsfS004xSZ1FtyRzWrbLgDhqraPaxJCvnTxJIRkhnGa1Lf7Ewyt7bsM4yJB1rNRZMpotWpJ+6h+mRV6NmHVWH4U7T7eDblZFYHqwOatSxW6ruEhFbRg7HNKor2IA59TQZSOhNS/Z8jKt1pRAgIEjdafKyeaJmXcxOeWJ9xWVMMg8de1dVLYRbNygMMViX9oUc7QSO1RODW5rTqJ7GNZxx3Ms1lMoaG5heKRT3BGD+ma8B/Z90k2Xxj0DTrhTus9blgIPGdiSYP5oK+gLWN4dZi3AgFv515Z4XtUtP2sI7Dy96PrC3aoBnaWgZ930znP0rsy6TTcTizOKaUj61YelMxUlIRXrHhERGOaQjNSEUxhg0FJjKaRUjetNI70hsjIqNhj6VKRTWGaQJkQ9KQinHrSNyM1LGREdqbUjDvTDUsBjjjNNFSHpUZ44oGLF/r0/3hRSxD98n+8KKllIdP98f7q/yFMQc0+f74/3V/kKROlMkWlFIOtPUc00A5R0FOPXFIvrSj1qkIcg5qQU1RgU8CqBscBSjk0AUoFUhIUc1IoxTUFPAoE2AFOFJT1GOaBHk/wC1tbyz/ALxA0UbObd7e4bBA2hZkyefT0HNfFeltjdM7KAxzgck47/QV9r/ABt8R6XrPh7XvAFjp1zq99PbGG4aJ1jgtJSNyB3b7zA7WKKCQMZxkV8VeJtC8UeFYfJ1TTZVwAv2iL95GAPUryPxAqfaRb5L6nRCjUUedxdiyVAZuu3v6n/D0/OvS/hroaWdqNRmQNNKv7sn+BT6eleNQ6wxU/apYUcgAB4XU8fXiu90r4oPa2sVv/Z1qyogUN5rdAOtYYijVnG0EdeEr0YT5ps9VDeWHPaud8ZeJJNA07dbKzXc3CsFz5ef5muWf4oyNgrpNu6ucEiZvlwCScY56eveqWleIPEPjHWzaaTZ2MZVS7yzx5WFemTnd9AAMmuOGDqRfNNaLzPQqY+lNctN6vyM6LWvEd4zlo7y4kJ+VFOM+7dyfaln0X4h6lidrTUIYiPlwCqgfT/9Ven6F4P8RecqHxvLDL3TT9OXj8SRXXWej3dovlXfxgurdx/yzneEH8Rurf6xG9o2/H/I43h5W96/4f5nkPhHTvHWl3CO9/doinp5rDNe0+E/E+rSRRW+oyPIxYKWbv15qhqnh/Wzb+dZ+M7PU0PSSS2Vlb/gSOR+lcndah4m0FnfUNLt9Qt4gWeSykO9VHVtpAP5A1zVG6rsmvy/M6qMY01dp2+/8j3iPU2Cj5gRjoaqarrTQx+d/CgPA71wnhv4heDtQsoPM8T2VtcSgYt59wkH5Aj9azPG3xA8P2Ev2a3vDqc28RLDaKWYueg5Hf2yfasVRq3tys29pQ35kZfxH8c+OY2b+yr65t4TwqW6YI6ck15rJ8TfiPY3BF1rF4+Osbjfx7nHWvS9I/4S7VJyRoVhYB+VF3MZH/FVBx+IFdZaeF/GE0JIvdABA5C2AkwP0rrp1FFWkl/Xpc4qtJyd4t/16tHkGh/FTW4tRs9RnumniV1W5gc8qpPX/wCvXqHhS0h1P9rPR9Vt3Bhl0f7ap9cRSJj+X5Vzvib4a6gSb+W80RmB+byrJoufcDNQ6PrfiD4c69F4qmt9C1aTTLI6X5EV4POSFtsu8xErIRhsbgDgZyOM1vSVOVRSgc1Z1I0nGfyPsLFIeK8y+C3xi034k31zpkWlTWN9bW32iTEm+IruC8EgEHLDse/NenMPzrsaPNGH1ppFSU00mMiPBpDwae1NIz9aCkMI4xTDUhprUmBEw5pnepTUbCpKGEdqYR2qVumajfrUiQymP1zUhFNbkUgCD/Xp/vCiiD/XJ/vD+dFSxiz/AHx/ur/IUUScyD/dX+QoqhMUVIvSmCnimA48CnL2FN709BzmqQDxTxTRThTRLHDk04DmmrT19aobHDinCm08UECqKpeI9SGjeHNT1gqGFjZy3O09yiFgP0q8OlZHjbTZtY8F65pNv/rrzTp4Iv8AfaNgv64pjW+p8e+Ib7XjNa6Va6hPbNlTcyxOVkuLqX53YsOcZYn/APVWzoupXUtxL4X8Szx3dyoItbpuTJgZKN74/PnuKsabaR6rruj3IGBMgu345BEYBB+hz+Vc38TdVgttYhbSLZRdh1mM7ckbDkAfXoT6V4S952PsGlFXRxfirTl07xFc20o/dtiSED+6T0/A5Fd9pnhvTJNMtXntoi7RKzboUPJHuKyvGlguqy6PqicLMvIA6q2CPy5rs+I7eJcYCoF/St6tRuETjoUVGrLTQpx+CdDu4HW40CKeMj70ECbh+AwfyNcX4Ct4fDmreJ7VkuttteJCuImZzGNxUHA4OCOtetaTLi3BaZ40PXZ1PtmqWiaPFB8U9TheFhDrGnRXUILfMZIjskGfXGD+NZU6snGUX2NK1KMZwmls/wA0cVeD4geKJPsuj2kmk6OD85UgzyDuSuevsfyrjP8AhWnxNivZmfR7+8EsbRo4vinlSE8TDYw6dcEYxnIr6Tm8LXkEoudLNvA38QUvk+/Xk/hVy1svFUmI5dcSJPZGY1VPEunokjKthY1NXJnmEfg/WvC2uRTaC+r63pxRRdK0G2Ydm2liPNGckBufQ9q6DxBbvo95DJeSLJnBATqRnpg9Djr6V3UPh+G2Y32pX93duoyqs20E/QV5R8Zm1Fp4rezVje6iPstiB2dyd7fRV+Yn2HrUp+1qK+hafsab5Xexxvwp+Ff/AAmlpdavK4jt5Lh1tV8zYuAxx0GT/Lip9C8Gjw18bbDQ3yZGilkiErZCuI3xhu47j0zXtnwws4tD0Oy0uAYS0VVX3x3+vf8AGuZ/aBsZ7DxNoPj2xiaQaRcq12FHJgz8x+gUn8q2jiZVJtN6O6/yOephY0oq0dVZ/wCZ598Tbj4h3c81l4ZsL6DT4Jmh8yO3YyXDAcuMjGzPAPPrVLwDp3jyS31C9uNU1HSbrT7WMxQahCJPtVySdyoFRXVdoB4PB7nNfQOo+Hpb3bq2j6rIgdQ6D76bSMgjvgg9qdaSeLIyI2NjcKvG5sA/qM1Ma6hHl5UXPD+0lzqbPPfCPizWdVsrnTfEtjJp2rRxqSl0duVJ+8GP317g9R0Pqd2P4Y+HdX0/xX471DUtQM+mhvLhhdBC+y2jZWbKkkHPIyOK6K90ueULdX8SvMrZD8MF9sYqp4ynubfwD4j8Nafj+0PE9zYWdlGp5LzoI2I9lERY+wNVgp3raaGWYQtQWt7Fv9kLwDa6D4BtvGc/nHVtetg21jhIbbdmNQvq20MT7gdq9wqDSLC20nSLLSrNdttZW8dtEP8AYRQo/QVYYV67PCGEY5pp6U84phqAG4ph4qQ0x+maBoYaaelOI4pppFMjNMYc1I1MepGhg5GKaRxTuhpD1qWBG1NpxptIBIeJ0/3h/OiiL/Xp/vCikxjpPv8A/AV/kKSnSfeH+6v8hTRQIcOoqQUxOtPxxVAxR1qReBTB0qQVQMcKcKaKf3FUiVuO7U8UzqakFMGOUcU5RzSDgU5aESLTkyCCOo5po5NPFUB8zeJbBPDnxMvdMAEcCXkgg44WG6XzY/wDmRf+A15fr9kYxfzThvtcBMbAjOMZI/xr6P8A2g/DqyJZ+KghMMaCw1Ig4KRM+YZv+2chxnsJCe1eV3uiW2sQXiap+51OGIRrex5HmH+FmXo1ePiIezqvsz6jBVlVoJ9VoUr62tk0yyihCyQxQxeUw5BG3hh9c/rUrqTFgjkCqPhOxv7HQ4rHUmjaWCRwnltuUJuyoB/Gta4UKCPUVm/hNYv3i9oeD5fOGGQvsa2r/TZNQhtsRTR3NtJ5treW0gWWF8YyuQQcjggggjrXM6bJsxzjnIrudFuEaEH0rmu4u6N5RTjqRabP8Qrb/l00rWEUYDTRNbSH6lGZf0FWrjXPHEf3/h8rnH3otSXH6pW/YXvlkFMe4pdW8Qx29s7FlQKMk10KomtThdGXN7v5nF6jqnjmWJn/AOEZ0zTlA5kvdQMgUeu1VGfzrmtPt4hqUms6jdtqmqOhjW48vZFAhPKRJ/CCep5J7mneONbv57jT4rnzI7a8lJCdCyKCRn646egrfs5tKm04rLNEg28Kcf5FZym7WWlzqhRS1erRpeHl/jHetjWLdbm12zwh45FwVZeGHcfiKxPDt5bj5Q6uFPUHqPSun1/WbC4so0hi8sx92Pb0qIpWbuFTm50kjgtBsvGPh6Aab4Yl0zV9Ii/497S/do5rdSc+Wsi9VHYEHFbNvq3jhCDN8OwzHvFqqlf1SqmrM2mWtjq1jJm4EoikiBz5iNnAx6g4P511nh/xNFe2ySRuOR0JrZVL/GjnnQa1gcxqWr+O7jMS+EtPsEP8dxdyTEfgiD+daHwv0W7PxH0zVfEeojU7s6fdtZxrAIoLJ1aJSY1ySWKOwLMScHjFdJe3IlVvmGT+lVvBOZfiPpqr0h0u9lPsGkhQfyNbYao/bJI5cVSXsG2eoMMU0jipDyKZXss8EZTWFPPWmtyKlgRtTSM0+m0gI6aelPPU0w/epFjDTG6VI1MbrSYIjamt1zTm6Uh6VLGRsOaYfSpHph61ICR/66P/AHhRSxf65P8AeH86KQxZfvD/AHV/kKQdadL94f7q/wAhTRTEOWpO1MXpTu1MBy9KlFRr2qQe9UNjhTx1pi9RTxVIlDl608UxaeOtMlj6cOlNFPFMQq9acKatPXrVAyDVLC11TTLrTL6MSWt3C8EyHujAg/oa+abBGtbq98NavMItX0qX7PMX4Mqj7kv0dcMD05I7GvqCuX8b+APC3jKSGfWrFxewKUgvbWZoLiNSc7d6nJX/AGTke1c+Jw/t426nZgsZ9Wm7q6Z893Iii1A20ciuWRmyDxkYyB+dQ3BzHn1FdH8Y/AOieAbvwrq+im+Zbu+l069mu7p5mfzIy0XU4XDIRwB96uefDKy+ledVoul7rPbo4iNf34ipCTCsi9V6/lWlpF84IAJ460mhxiZGRvQ/yqpZwmHW7m07I2R9K4nqdyZ1R1VYYS24g4yR6VQssaxcLd3cgW1RsxQk48w/3j7e3es3xvbyW+gW0qsVSab942M5ABOPoSK4m88UTrqIt7eU+cI2IBOME+g9cdMf0rWnSc1cwq11B2R6F8RdKt9WsoyLtIZ4vmQ7tpBB4IPqD/hXk2uaB4lMiSTahfeWvCm1Plg9+dp64rqtMbU9RgErW8/mcANjgDp+NdBDp2qSnLTW8KNEV+ZwpBz15PpW0V7PqYubnsjzXSPEeq6M3k3Jurv+5IAolX2YcBh79frWxNqvirXV8ixeSyiIyZ59oYfQcqPqc/Su6vPBs0z2dxaG3vjEWMnlFcgnPX16/mKksvDOoR6ZbwXDW0d0gfdCZQC3ORkCh8m9g9rUtyjPh/4eubUQ3Gsaz/aNxASY0DhgrEY3Me55OOAB71YvUfQdd3QjFneMWjA/5Zv1Zfp3H41zN/b63pDvLseBu+M7QR3Hbt/Kquja1qerRNaSkzKZkeIjnawPT8s1EqTetyqeI1s0emyasBAMEkkflXUfCKP7T4o1i/Yf8e2n2top9C7SSt+hSuDuLNzcRW4zkkDHrXp3wTgx4d1PUMcXuqzGNvVIgsK/+iz+daZfG9a/Y581ko0LLqd1TD1qQ0xute2fOEb9qQ9Kc/Sm1LGNph6mnmmN1qQGN1prdac1NbrQWhrVG1PbrTGqWCIz1NN7Gnt1pnrUsY16japG6Uw0mARf61P94fzopYf9cn+8KKkaFm++P91f5CmD2p8v3x/ur/IUwUxEidKf2FMToad2pgPXtUgqIdRUq1QMcvWnr1NNXrTgeapEoctSL1qNetPWmJj6fTKeKYhy9Pxp69ajWnjrVAPpRSVleMNf0/wr4V1PxJqrlbLTbZ7iXb95go4Uf7ROAPciqRLOA/assWvPhE8qNte01WxnRv7p89Uz/wCP14rFeecscx+UyL8y/wB1xww/PNeafFb4x+NfGWu21nq+pyW1lJdQyf2VaNst4R5gKq2OZWGBkscZ6AV3Oth7DWrgA4t7iQyKf7jnqPx6/WuPHU7NXPWyyfus6rw/dCK7CMflatPV4FttYg1AfckXy5CP0NcZY3obDK2GBz/9eustb1NR0420hG7Hyn0I6V4s4tM92Mrq50Ygt9W0V7CdQwRtyk/mDXI6r8L/AArqVy2oXNl5lwVAUq5QjHTaw5B+lXdH1Fos2zkiQfKBnr7V0FtI0aqHOUI49qUZyjsyZQi3qjyfUfhxfxXBGla5rLxL/wAu8l4Sw9hu61JpHhhVlFvPrWo2dxnBM0aED/x2vUr+ETAlSUkHRl4NYOp22qRL5sQS4wTwRg/4GtFVk9GVFRjrYyl8GatbyrLa+L7I5/iaLBA99rCs7WPC80Hzv4mNxOx6W0Ck5/HJqW61vxJHP9mj02Nl4UAKOvpmt7Qo9cmKTPDFbbu5QBlH4d6uTa1JjVi+5laP8Op9YtHi8Qa3rUsLji1F0YlC/wC0Exn6V1nhrwtp+hOrwE+VbphVJ+8fU+prctV+zW2N5ZiPmdupNZWrXnlq1vGT5jH1z1H6Vi6kmrE8icr2IZ7824vtUVfNkgj228Y6yzsdqIPcuVFe2+DNGHh7wnpeibgz2dskcjf35MZdvxYsfxryX4Q6JJ4k8Spq0q/8SPQpyYmPS8vwCMj1SEE893P+zXuB5Nevl9FwhzPqeHmldTqckdkFNbrS01utdzPNGP0ptOamVIxD1ppp1NbrUsBjUx6e3WmN1FIpDD1ppp5qM0mNDG600d6c3Wm9jSYxj9KYae3SmGpAWL/XR/7w/nRRF/ro/wDeFFSxoWT7w/3V/kKaKWT7w/3V/kKQdaYhyU8dKYvWpFGRTAVakFRjpUgqhseKf3qMU8dqpEoevWnimc5p4pksdT16U0Uq0CHKeaeKZ3p4qwH185/tmeMYkttL8A20oLTkanqgB6Qxn9zGf9+QbvpH71774i1ex8P+HdQ17VJDFY6dbvczv32IpJA9ScYA9a/O3x14k1HxN4h1TxHqhxqGrTGeSPORBHjEcI9kQBfrk963oQvK5nUdkcvqkay61Z6hI21FuEaVvRdwOfwr6F1Vo7+2EwAIdckV87iUspVgCp6g16N8LvEpaEaFeyFpYV/0dmP+sjHb/eXp9MVzZnSk0qi6HpZTWipOnLd7HQfvrOUMMvHn8RW1p2p7QHicH6GoLuJTkDBRvumsa6geGXzYiVx1xXi3U1qe7yuGqOwn1BWC3SnDAjPNdn4e1SDUbMRbl8zHHPJrxSXVLqFCvzurDB296k8O+I20y4DFm+c5D7sjA7ev/wCul7BtaEvEJPU+gbWMMfLk4YVbit4GbbMgKHjJ6V5pZeNmuo1zLskXI5A/OtOPxWVjLyTKZAM9Q3B7Af56VkqUluU6sWtGd82j6YnziGMsMnOelCR2vlqLcRjBwdv61wkfimJ/MlWUyfMAQCQGUcf1/Sob3xRBFMViusFVPzFsBl7n271Tpt7EKdnqztdUnjghkldgI4gSTXE+DbLVfiH4luNM0qWS3s0YHU9RQcWsR6RxnvM46f3R8x7A8J43+Iy3r2miLfNaR3MiG4uUj8xre3LfPJt/iZRkgd6+v/h9oXh3w74P0/TvCyxtpRiE0U6OHNzvGTMz/wAbN1z/AExXbhcFf357HBi8w5FyU9zU0fTbDRtJtdK0u1jtbG0iEUEKDhFHT/8AX1J5qzSnpSGvVPE3EprdacTgUw1IxjGmnpTm6mkbpSGMpp60402pAY3WmN1p56mmHrQWhp70w080w9algiNuppp6UrdKQ9KljGP0pppzdaaetSAsX+uj/wB4UURf65P94UUmNBJ/rMf7K/yFNpZf9YP91f5CkpiY8dRTx1qPtTxTAcOtSJ0qPvmnpTAkFPHSoxTxVoXUf2p4pi9Kcp7UCY9TTlPNVry6trGzlvb65gtbWFd0s08gjjQepY8CvEfiF+0v4U0hJbXwdat4mvFyv2okw2CH18wjdJ9EGPerjBy0RDaW57vNJHDA800iRRRqWeR2CqoHUkngCvD/AIm/tJeGdDSbT/BMKeKdVXK+erlLCBvVpesmPRM/7wr5g+I3xL8W+O5WHifWpry13bk0+3HkWSen7sHL/VyTXIyXFzKoQDagGAqjAArrhh0viMpVOx0vxH8eeKvFzyS+IvEF5qc8hysCyGO0hxyBHCp2+nJyfeuZmujP+/znzFDD8qqT7gy4+Yg9jn9ajtGwXtz1Q7l/3T/gc10LTRGb1Jxxipo2kjkjmgkaKaNg8ci9UYdD/nrUZU4B9aVCcgelNpNWYJtO6PXPBPiWHXbFre5VY7yEDz4gfydP9k/p0Nbdzb5XG4c/db1ryDTlmEsV9p0vkX0HKMOjeoI7g9xXpXhLxDBrds6NGILyIf6RbE5K/wC0vqp7H8DXzmOwToPnh8P5H1GX4+OIXJP4vzKeoQvG7DbhvTsawLy1jmJwWt5jwWTv9R3r0K4s0nTBAYdvUVh3ulKGwwx6E8GuWFSx2VaNzkIpdY05f3Ua3a8AFG25/A1OfFF2reW2nXsBA+YiPduPHcfnWy+iSPko+zPocfyqWz8PXUjgCSZh3CnNb+1jbU5HhpX0Zi3HizUiqJFZX+3G1dsOMt757c1r+HLLxV4oIhS1XTLdxiS4mwzKnfavfPPXrXZaD4OXeHuEPH9/k/gO9db4jih8NeA9WvY1CSJaSEHvnacVjLELaC1NI4W2s3ofJ93cLBrlzcWkruguWCSOcsVVsKT+Wfxr7A/Y68dNLbyeBb+XMTRte6MWP3Vz+/tx/usd6j+6zDotfF9gNyxhueOfyr0TwJqGpWcMc+lXktnqljJ9osbiMjckgBHGQRhlJUggg55r6X2fuJdj5dyvJvufo2aSvmv4b/tI3TJDB410s3duyjGpabDiVPUy2+ecdzGe33a+gPDWv6J4l0lNU8P6ra6nZvx5tvJuCn+6w6qfYgGuaUWtykzRY008CjPNNY1BYlIx5oJptSMQ00nApTTGNIBO1M7U49MU1qRQ00xuhpxpj+lIEMNIetO701utSxjG60ylJ60lSAsf+uj/AN4UUkZ/fx/7w/nRSY0E33x/ur/IUUT/AHx/ur/IUiHIpgxwp69KYOtPU80IQ8dKcD0NNU0q+lUgRKOtPFRqc4HeuD+JXxc8I+B5X0+4nl1XWwuRpdhh5V9PMb7sQ/3jn0Bq4pt2RMtNz0NQScAZrxv4qfH3w/4Ykn0nwtFF4l1xCUcxyYs7Vv8AprKPvEf3EyfUivCfiX8XPF3jLzbXU9Q/svSX4GkaXIyq49JpuHk9x8q+1ecvO7xiKCNLe3QYCRgKqiu2nheszGVbojc8e+MfEnjO7Fx4q1ifVpFbdHa/6u0gP+xCPlH1bLe9cu8UszbpCWPYdh9BVqMRgcEufReB+dKWIHJx7LxXWopKyOdtspNCEOGyp9B1qJoy2d33R/D/AI1f49qCoYEYosBTMYkQxdD/AA+xrJu1a3nWYL80Z+Yeq9x/WtcEo+O4NPvrYTxeZGPnx+dK1xp2IY40lQFCDkZB7EdqYbdh8wHTqKg0Zikkloc7k+eL3XuPwNbG0E57mnHUCtp8rQzjBIyeD71vRwvNNFqWnzG11CA5V1/UEd1PcGsKWIZzjBBrSt7kWp81pREsabpXPQLQ0mrPYSk4u63PR/CviCDWWFlOEtNUUfPBn5ZMdWQ9x6jqP1roX064IxIg2npuHBr57vvE813fJNbWaxxIwaNtxWbjowYfdPpXsnw8+LkLWiWXiS2NxGBhrmJcyKP70kff3KZ+lfPYvLpRfNR1XY+lweaxkuWvo+51Wm6HZF/3szREdlHH611dp9gs4VSJI5JB0IAJ/wAKBY2F5DFd6fcq9vMgkikjYOjqeQVPpU0Omqv+tnYjuq8ZrxnJs9nTck05TNcmeYZbso/h9z71zfxnlEvgzULINjzYimB9Mn+VdrGqQWhdUCxoMgCvIvjTrgsNBuWLAyvGyRj1kkyoH4cn8KujFuokjKrJKEm9rHzxpsZ2q3sAK6zQZ47LF7PMkFuuUZ2OBnqB7nmuesIXZVWLqqg49RWh4jRYNBghOQ0tyGUd8Kpyf1FfaLRHxL1Z0cswtr8XNjMjWl0PPiK8rv8A48enODx6mtnSNfv9L1AavouoXuianwHu7GTaZB/tqflkHswrzzwvO8trc2i5zD/pSKPVeJAPqpz+ArpbOVc7Qcqw4IPWlZNBezPoXwT+0B4ktI44vFej22v23Q32lYguV92gY7GP+6y/SvbPBHjvwn40iY+HdYhubhBmWzkBiuYv96JsMPrgj3r4Vt7uS1lI5PPUHaf061qQ3MV1cQ3BdhdQndDOjmGeI+qSLgg1jOguhpGoffJ5pDXzP4C+OHiLQmis/E4l8SacMDz1VU1GEepHCXAHttb619A+FvEmh+K9Gj1jw9qUF/ZOdu+M4ZG7o6nlGHdWANckoOO5onc1KZ1NOamk4FSWhpOTTSaUnimmkHUTvUbdaexwM1GakpCds0xjxTmprdcVIDDSGlNNY4FIAh/16H/aFFJB/r0/3h/Oikxjp/vj/dX+Qpq9aWX7w/3V/kKbQgH06m9qUdaYiQHjNJcTw21vLc3E0cEEKGSWWRgqIoGSzE8AAd6Fr5X/AGsfH95qXiS48CabODpGlojamiSYF1csNwjkI6pGMZTux56VrSg5ysiZS5Vcu/GD473mtCfSvAuovpeirlJtYX5bi77EQZ5jj/28bj2wK8Ck1LaGt9PjMcbMWdycvIx6sx6kn1PJqhc3Gp3DASCFox0RCVpyQhjtCmM4yVPf/wCtXqU4KCtE5JSctyeJ+p4kbuT93/69TDc5yxzj8h9BUcCfMUPX0q0FwvFaJECDinYB60gGeKXlOeoqwIpY26ryKYjkcGrY6ZFRyRK/PQ0AVp0DHcOtSWpO0oeopCHQ4YVJHs+8KVtQMvVontrhL6AfPG24D19R+IrWRklijnhOY5FDKfY0l1CJISM5U/pVPQmMbTac4PyEyRj2J5H4Hn8aWzGW2TLhiPl6/U1h+I7rzG+wRHcqMGuCP4m7J9BWnrd/9lX7NBg3jDjuIVPc+/oKyLLTJpVKj7wGQD1PqSalu+gLuU4MDqcE1eFyqRwiFBHMrA70BDLxznsecEHrVcwFJCkqlRn5h3HvTikkTYB3Dr9R61JR9G/syatJqOm6poU7fLb7by2HZA7FZFHtvAbH+2a9hWw5y7D8K+SPhJ44Xwh4hhv2gaVSjwTw7wvmxuVPyseA4KggHg8jvmvrLwvr2leJdIj1TRrtbm2c7W4w8bjqjr1Vh3B/lXzWZ4dwquaWjPpcsxKnSUG9V+QutDbpxRQFXqx9AK+Ufizrg1/xTOluwaxsWMSEHiSTozfQfdH4+te4/H/xS+h+GWtbSXZeXZ8mIjqpI5b/AICMn64r5tjW2trVDcttjPAUcu/so7n36V0ZThrt1ZdNjDNsTyxVGPXVjIp7fS4RJMDI0o3RwofmYe5/hXOeazr6e61CU3VwQTjaqqMKi9lUen86uwQNfXb3MyhVJGFHRQOAo+grVjitraP995aqRwHIr3jwDn9GkmtNSiubZd0iHlM43j0+tdNamFvkt2JhI3wn0XP3T7qePyqqulQ3TbtPiupHz0ht3kH6A1pDT7qGUzto+opIRhmNpIuemTgj2FTzRXUfK30HkF1yfvAc1JEBsBFRfvu9leD/ALd2p6CZAS1tdhe5NtJgfpT9pDuLkl2NK1vMqIrjBHYnn863vCuuav4b1v8Atrw5qLWN/gLIG+aK5UfwTL/GvufmHYiuNiuIpGKLKjN/dB5/LrViO4kjKlSfl7e3pRKKkhxk1ufaPwo+Iuk+P9KleCNrHVrMAahp0jZaEnjeh/jjJBww+hwa7InJr4n8J+I7vwv4htPEemKz3VkRM0Sn/j5t24mhPruUZHowU19n6bfWmqaZa6np8yz2d3Ck8Eg6OjgMp/I159WHIzqhK6J2NNNKelMY4FYlIaxycU3rSmkPAxUtjGn1phPenN0xTDSASmOafUZ5NIB0H+uT/eH86KIv9cn+8KKllJBJ/rB/ur/IUlEx+cf7q/yFIDmgGOT0p9R96eDVEnM/FbxhD4E8Aap4mdVknt49lnEf+Wty52xJ/wB9EE+wNfBuqzzn5Lmdri7nka4u5mOWllclmY/UkmvfP2vfEf8AaHizSPB8Mn+jaTD/AGjegHgzyArEp/3U3N/wMV85TTNPdPL/AHm4+navSwsOWHM+pzVpXdiyYyzKuTwD+dSW+JT5LEh15Vh1FLADvWkkRobhZB0zXXYwLMR35ilwk6chh0I9fp7VYhOQQwwehB7U2eHzYVliOJF5U1JvE0K3Y4I+WVe4x3/CmA112nPalOGXHrTUlHmmF+/3TT9u1sflTQEELclD1HSpwc1VmOyckVOhyMjoaEA90+XpkVAYyDuT8qtJ0pGXBzTEhtuwZShqnd2kjXUc8ExglQn5wM8EYNXgo3Bh1pzJu5HWlYZmQ6dDEGILvKxJMjnJJ9aaA8EgYHDDoa0WBXqKZIgkHNFgIp4YL+MMQEk9RWe1q9s+2SMOg6elaEaNG+Mce1WCQybXGRStcDDu9LWVDJasHUj7jda6r4N+NbrwX4shmuJJDp9wVt7+I/xRk4V/95Ccg+m4U/wj4V1XxHqDW2kxAxIf31y/EUA/2j3P+yOT+tey6P8ABHwpNZRyalNe3VwOGdp/Kz/wFen0yfrXmY3FUIJ05637HpYLCV5tVIaW7nk3xc8Rya340uJCBMlsxt7aPPys/V2OO2cDjrtArPufh34ustJk8Q6vpU6W4AaVpGUSoh6Ex5yq+2OO4r6GsvDnw78Bg38MFrBcQqWNzNMWZB1J3uTt+owa4zxj8RLnxNpt5p/hfQL29t3ieMTkeVECwI3cgk9c84zXDSxs1GMKEdF3O+rgYc0qmIlZvY8atpLWO+htrpjHbmN2JU7ckYwpI5AJPJHNSSXep2w8yGxW1h9bWAMD/wADGSfqTVDWNO1e0uIU1DTZrQLEwDM2Qw4Jwe/ANZsdxLayN9mnkjweCjEfyr0K0ueWjPKprljqdlo/jS5s4jCb7UiSeVWdkH6kVS1fxAb2dpWS4O7+9KG/rVC21zV8KhvpJFPaQBv51pW2pXG7LRWTn/btIz/SsGmapowbrUVOc7h+I/xqCHU5d+LW5ukft5TNn/x0139hrl1Fgx6fopOOr6bE38xXZaHrOoXOmiTfb2zdD9ntIo/ywtF2h2T2PJbS28ZXYDraX1xB1L3sQ8rHu0vA/A1rzKlvPbW8cqSeZblpfLYtGkikAhGPJXnvnkccVN4subi5v5ftNxLMd7DMjE9PbpVaZQg0kAcm0lP/AI+tbUZPnRlViuRmra3HkXNjJn+AqfpkV9Kfsu68ZvDuo+ELh8yaPMJrME9bSYkgD2SQOv0K18sySbRDuP8AeH8q9J+EXiX/AIR/x/4e1qWXZa3D/wBmXxJ48uYgKx/3ZBGfxNdFeF4mFOVmfXuaYxyaV8glSOhwab7CvOOoPc00nvQx7UxjUghCe9NpTSE4FIBrntTaCcnNBOKQ0LF/r0H+0KKSH/Xp/vD+dFJloSU/MP8AdX+QpFPNE33x/ur/ACFIDQDRJTZJYoInmncRwxqZJHPRVAyT+ABpVOeK83/aX15tC+D2rJBIUu9WKaXbkHkGY4cj6RhzVRXM0jNuyPkfxn4im8R6rrXieckS61eyTxg/wxE7Y1/CNVFcxbrmQY7Vc1xlWWO2jGEiUAAdv8iq1kM8+9e2lbRHC3fUvodpB9Ku+UksRU/hVFavRsFCnOM1ZIlm5jcwSfhSqBBdncMxyDDD3p88fmAMvDDoaZMDPbntIP50wKN+zIisD80Zxn27Vo27i4t1cdf61Quv3tn5o/iXBHof/wBdRaBc7XaIn/8AXU9Rlu6H7zPqKW2b5SD2p15ywOKZb/6z6incRaQ4b61MelQVJGc8VQmOA9KUUdKaWHfigQP0qIDBqUmtLwt4b1XxRqhsNKjUbAGuLiTiKBT3Y9yeyjk/rUVKkaceaTsjSnTlUlyxV2UdNsrrUbo21nF5jqu+RmcIkS/3nY8KPc/hXoPhf4ZC8VLi/i1LU04Iiso/s8DexmlKlh/uD8a7Hwx4b0fw5PbWNohvZd4ZpplBDSd5NvQt2XOdo6Y5J9aBsokXIE8mOSeTmvnMTmk6jag7I+jw+VwpJOauzz+w0TxJbWsdjpdjomh2cYwi+Y05Qeu1FVc/8CrTtPBzT/8AIY8RavfsesVuwtYj+CfN+bV1UsxPyxqqYHQ9apnWILEETyRDH95sV5Tlqerq1ZFD/hA/CEVs7N4a06XjLNNF5zn6s+TXlHxj+F+lGK2l0Ey6a0hcrDFKVgdweVKHKqT2YAe+a9XvfHOnwggupUdTjA/M1w/ifX4dbaFLbHlxOXBDZyTxxWkKsoPmiyHh1UXLNHzFqsU+nSCJ55WiYkKr8FXHBVh0yKpHkZrqPHgim1u9kjIZG1CXBB4zt5/UGuaZcWwb3r6G90pW3sfLyjaUo9rlqzb5lrXtuTWJZnla27brSYRNe1wAK7Hw6cab/wACri7U9K6zRJNum/8AAjWbLRyniM5vpf8Afb+dNuuJdMHpYOfzkH+FR64+68kPqx/nT7zm7tF/uaev6ux/pW1H+IjKq/cZTlmZhDn/AGm/lXQaSn23SrqyLlfMX5G/ukjgj6HBrk45C8qkngIT+o/wroPD9z5cMcueCwB+mTXoNaHInZn258NPEP8AwlPw/wBF11j+/ubVRcgfwzJ8kg/77Vq6EnArxP8AZR1Zn0vxJ4fds/Y71LyAE9I50+bHtvjb869qJryKi5ZNHbF3QjHAphNKeuaaazYwpjntTmNM70DEpGPalJxTTUjQsR/fJ/vD+dFNi/16f7w/nRSZaFm++P8AdX+QpoNOl+8P91f5CmUAPBr52/bI1MnUvCOi7vkjS61CRfcbYk/9CevocGvkr9ra9Nx8XUtAc/ZNGt4x7GSSRz+mK6cKr1EY1tIniV45kuHc9zU9mMRg1BcgfaHVezYqzH8qgV6yOFllBnFWkUMmw9R0qtAynHQirbrjDL0qxFdLlrabyps7PX0q9wTvBBBHbvVW6hW5gPaReQapafeGF/IlPyHpn+E0rgSn5Lia3Y4RvmA+vX9f51kwOYNRU9j1/A1pazlJo5x0HDfTv/Q1k3x23an/AG/5ipZSOlnO6Me1RQ/fz7URMJLRG9VFLFwpY1SJJ804HnNQhuacGqgLIYEZphPHNMBxSO4AySAByc0CSJYIri6uIbS0iMtzPII4Yx/Ex6fh3J9Aa+gfB+k2/h7w9DpFswYj57ibGDPKfvMfbsB2AFcN8JPDrQwf8JFfRlZrhCtmjDlIj1c+hbt/s/WvRFXam9z9B718vmmL9rPki9EfVZVg/ZQ55bsu6ZZiXUQzHBLD8AOldrZG2jT92hdlHJzmvPJrpreAkNg9vr611PhPX7Sx0UG4K7sfxHnNeXGzPUqKVtDW1FbHUYjFNvRh911OGU+oI6VyV38NI9SdzP4v1/y2OQkPlR4HpuCZNbsHiE3blrW2jKE8Me9TS6lKozLIi+y01OxDhK1jjf8AhRvg9jm+uNVvfU3F8Tn8q0JPhV4KitWiSzuI9w2CWO8lDDPH96tebXLRAWklxj/arC1jx5olrbv5t7Em3n5pQBn8av2kpdyFSsfM/j/Sv7D1u60ZWLxWV0gjcjBMZyBn35I/CuWb/j1cehrsfiBqkPiDV9T1G2kWaNkAWRejspLEj2ycfhXGSOB5q9mORX0S5nTg5b2PmqnJGtNQ2uOtD0rcgbkfSsC1PIrbt2+VT7UmZxNmzPFb9hNtssD1Nc5ZtxWtDKFtuvODUM0Rhao+bpvrVuYf8TaVe0VvBH+hP9azrn97fKv96TFXkk36jqMgPBuCo+iqF/oa3w698xrfAYQfy/tHOPL3J/48a19MfGnQKT97mucvZP393Gp5e5wP0Nb4xEsMQx8q13o5Ge7/ALLd4YviRNAWx9v0RwR/eaKVGH6O1fS+e9fHnwO1dNM+Lfg9pG2rdST2RP8A11iIX/x4LX2CTmvLxStUOuk/dAnNNJxRmmk5rnNBOtB4FHSmsaRQE0xjSsaRQE0xjSsaRSHw/65P94UUkR/fJ/vD+dFIaEmOHH+6v8AIUnWlm++P91f5Cmg4pAOr4u/aJu1u/jj4mmBytoLe3/FIFyPzY19mXVzb2dpPeXTiO3t42mlY/wooLMfyBr8+vFGsT61qOoa3c5E+sXkt64/uq7ZVfwXaPwrtwSvNs58Q/dSMeHLSFj9fxq0ORVe12k7Scc1bNtIoyvzDvivTRxsjVijcH61qWFwkq+W33vQ1lMMn396FYqw5KkHgjtTuJo2JFMbexrI1mDDeenAJ59jWvazefFtkA3eo6H3qKeMENFIMgjB9xTeokzLt5xdWT28h+dBxn07ism8kJ2MTyCoP1BxU10r2V2SCfl6/wC0tU7tgTLg8b1I+hwazZokdTpTbrJR6EinXkgRQg6mqujyj7O4J6HNRTSmW5/GqJsaMRzGPpTskGokbaoBoeT94sMSNLO/3Y16n3PoPenewiwH4611fw28Lf8ACTas095GzaTZENcekz9ViH829uO9U/h54K1bxXfuZHFvpMEhSe5RcMzDqkeep7FiMD3r32w02y0jTINM06Bbe1hXCov6knuT3J5NeRmOYqEXThv1PZy3L3Ukqk9unmRQRDJd8BR6DA+lIzGRvx4FTznKiNByeABTWAt4woOZT/47Xzd7n09rFO5hEpWM5Yg9BV/RNGiuptt4flUZC0yBGRdwTnuTT7bUFtL5JXR5AAQwXrzRe2g7to6uDTIYYh5asE6A7ayNV8F6fql39oe/1W1ZvvC2ujGrfUEEflitFPE8t2ghs4X2AcyOu3H4VXv9Xjtlze30UIPI8xwuarZ6GNp9THm+FPhOU7r651O69RPfMw/KsnxD8Ivh7Jp0oTS9jhTiWNtrrxnII/rmr2oeNvDtrnfq1u59FlX/ABrk/E/xT0e2snFs7TO4KoiAkufQHGB9c1tB1W0o3MpxppXm1Y8D1CzsdI8QahpN5NdwtbzvALiAf6wA4BKHAPHoc1kXqRJOVglMkY+6xXGR9D0revpv7Qubi4vAsj3MrSycZG5jnj+VY88CxXZiBYxlN0YY5x2I/l+dfSexlGCbPlHUjKb5diCDiti1PyY9Kx0ypIPXNado4IBzg4rNlI17V8VcabbGee1ZUUgFPnn+Q81FjS420kUaikrn5IsyN9Bz/SpdMZhbhm+84Lt9WJJ/nVBctG6jgzsIh9OrfoD+daMR/eeldeFjuzmrvZHPRp5viSVP4UnLH8hWu0vmXhAPCjFZNpIE1W9mP/PV/wBKu6fnKMervmulGLOgW4urW+0u8sj/AKVZSfaoPeSNg6j8SMfjX3joeq2muaHYa3YOGtb+3S5iP+y6g4/DOPwr4LSTZfWzf3M/rX09+yprT3ngrUvD0rZbRb4rCD2gmHmIPoG8wfhXJjIaKRtQfQ9gJzSUtNJrzjpBjxgU00E00mkUkIaQ0tMY5qSh0JzOn+8P50UkH+uT/eH86KTYDpvvj/dX+QplPm++P91f5CmUIDzr9pTVpNJ+CmvtCxWS9EVgpHYTSKjf+O7q+K9VcPcsB0X5R7AV9eftdf8AJGJT6atZf+jDXx/dLtyx+87E/hXqYL4Gcdf4iBWKnI4rTsbkSLjOHHUetZYGTVy0t3SVZPTrXajBmqI1kHzoDSG0QjAzj3oRio4NTBiULDqO1WSR29u8TcN8vpUtzjYCeCDxVGS9kyQuF/Dmq9zczBN28t9aVwsGrwCe33qPmT9RXMy7luRF2YqR9Aa3FvnBw6jB7Vj35T7dFs45JH0rOepcTQtZSqMM9etT274Yueaox9q0dI06fUTuVjBaD78/dvZP8aYMkt0vNQuvItFBZfvu33Ih7+p9q6PTLe203EURMsshBmmb7zn/AA9qSMwW1qtpZRiGBOmOre5Pc+9RBvmqkiT2b4G3KL4eu7EYDRXs/H/Ay38mFdvOTvJzXkHwj1EWmvXUDNhLlEuV+o/dyD/0A165LnJIr47H03DESR9pl9RTw8H5W+4j8xIgX6uf0FV2uNrYRC8h6k02RG3ZPU96Z8iH5m59q5TrY9muJeJJdo9BSeQijO9ifrTDcQqMbvwUVWnv9nMUfA7tzTA7Hwxvu7R1Z0HlHA45/GqOsWei3l4E1TTre98s/KZIw4BrkBruogssX2OAHguAckVl6/4/sPD9uq3skstxIMooQkv9OgAq405SdorUzlKME5Seh3Ulj4ahjPlaHYwAfxCMLj8q8X+Ot7p7zWNhZoqSrJ5zKp+4mCAT6Zz+lYXiL4nazqzyx2WLCNf4s75CD6HoPwFcW88sp+0TStK8pyzOSWJPck9a9nBZfUjNVKjtY8THZlSlTdOnrfqWEfnB7EiieJLhQCSrKcq69RUSgtI4Hrmp146V7lrqzPn9iq1jcnny45v9pW2N+R4/WmrDcxn/AI9rgf8AAQf5GtO3J3YqwDWbw8WaKq0ZKtd9Ba3B/wCAY/nT1hv5TzCsY9ZH/oK1N1ITQsNEHWkQ20Hl4aSQySAYBxhVHfAqwh/erTM45NMLbUeTPRSa1SUVZGbbbuznbVvMkcg/6yVyfoWrctADdwoOi8/pXP6ZwkRPt/Oug0gmSeWU9FGB+P8A+qlHYci+zZuBz0Ir339ki4H/AAlniy2zgvYWkuM9cPIM/wDjwr57Eg8/YOT3PpmvUP2cNeGlfGGzhlfbBrFtJp5Of+WnEkf5lCP+BVliVzU2XSdpI+uyecCm0nakJrxzvsKTTaWmk1IwNNoPNFFwHQ/65P8AeFFEP+uT/eFFSA6b74/3V/kKZTpfvj/dX+QptMDwj9szWFg8GaF4cQjztT1MTsPSKBSxP/fToK+WL9g05A6KMCvZf2q9VOpfGFrENuh0XTIoFHYSS5lf9Cg/CvE5H+YseSTmvYwseWmjiqu8iSJghBxlu1SiSY98ewqG3jkmbI4Ud6vx26Y5Y/hXQYsgW7uIjyQw9xVy11GEsA48s+/Sj7KSOFP41HJp7MfuY9xVai0J76EsvnRYYdwP5is8OrZXOR0INaNjE9srecwWPHGTWdqDQvIWj4I/iFDBFO5XaSuQQaoRWt1d3ata281woyAyrx+Z4rQ063Op33ksxMCfNMwPUdlH1/lXUy3awNFBGqov3QAOAPQVNuYq9jA07SnF2q6mgSNV3+UGyW54zjt7V0MkpdQgAWNRhVHAxWfcuy6mWYk7ojj8CD/jVnP5VcUSyQtxgU0tg8c0mcDriqdxdqnC8+ppvQRsaVqraZqEN2gLNayeaFHV4yMSp+XP1Ar6L8LXkOp6VHLHKsgCghxzvQjKt+IxXyolywkDluVOQa9B+FvjKTRbyPTXcC3lY/ZSx4UnloT7Hkr75HpXi5rhXVj7SO6PayjFqnJ0pbPb1PataUW8fmM3yZwT9awpb2AZA3Gqer+JZr9H37La2QbmBbAAHdmNeR+KviRO928Hh6XbAn3rlkB38gHYCOB7nr7V41DCzrOyR7uIxVOhG82ewNep0SJyaq6lf2tlAbjVLuGxhHIMzYJ+i9T+FeFz+LfE0ylX12+Cnsj7P/QQKyJppppTNPLJNIeryOWP5mvSp5TK/vOx5lTOoW9yLPTda+J0dvK0fh3T45Mf8vd2p5/3UH9T+Fed6rqF5qmoS3+oXD3NzKcvI36ADsB6Cqo3N9KlhhZj04/nXq0MJTo/CtTxsRjKtf43p2IbM4vJl9UB/ImrsVvKygF/3Y+6CBkfj1NVbOP/AInAQ942H5YNa4HFdCRzNkAXa5Ud1BqRVwaCP3o/3T/Onfd+tMkkiIXk1IHz0qsCTUi8CmBITzSgiog1NkbavHU0XAdI+T7VDeS7bCVv9lv5U0kmq+rPjT5VHcbfzNS2NIzbP5Y1HoAP0rdtJBa2IPG58tWLCvRfzq7LKZGAHQcAUIpouWblmLHkk5rXtJLi3MN7ZuUu7aVLi3YHBWVGDKfzArEgPlqF74ratmwAB2xTtdWJ2Z93eHNYt/EPh3TdetceRqFrHcqB23qCR+ByPwq9Xlv7LmotefCWGzdstpl/cWg9k3eYg/KT9K9RJrwqkeWTR6UXdJik0zOaKKgoKKSjNIB8P+uT/eFFEP8Ark/3h/OinoBJLHIWBEbYKr29hTfKl/55v/3zRRSA+GPjlcO/xb8bTNuz/ajRDPYJGiD+VeehSTnBoor3aa9xeh58viZet/MKbUXao6sac2oW1qQpDTSdgtFFW3ZELVkb6vdt/q7PYP8Aaaq73+pSk7UGB33HFFFGo7IbaRanqOTGirHn/XMSV/Ad/wCVX5dLt7W33Tb7qduFMn3R77RxRRQlpclvWxoaTaLaWY2qQW+Zjjk1Sv2bzkbB9aKKroHUl1MlJbe6wdoPzcdj1/Q09JQqlW5KcA+oooouBBczyPwAQvpVJ8n1oopAhjbvepIH25SRSY24Yf1HvRRSGWvFviHV73TbfR7iRjBGm55Ezm6GflL/AE7jueawLeNvIlkZGClCikjGWJGAP50UVlCnGnpFWNalWdV3m7lvDE8CnrEx6g0UVsZXLttaEfNIp+lWgmOikUUUElCBCNej4PIcfpWltI7GiihDY1lPmIcH+IfyoMbE9DRRTEOEeOoNDA+hoopAMwd2MGmyAluhxRRQAzafQ1S1bP2XGDzKooopPYpFeJTtJwfSrtjCx+dgfaiihAySMM9wMA9a1Yi4JODRRTQj6N/ZDuHew8TWABOJ7e5UDr8yMjH/AMcFe7eVL/zzf/vk0UV42K0qM9Cj8CDypf8Anm//AHzSeVL/AM83/wC+aKK5zQDFL/zzf/vmjypf+eb/APfNFFNAOghl85P3b/eH8Joooqbgf//Z" alt="盧相驊 Sam Lu 專屬商務頭像" />
         </div>
-        <div class="yr-chart" id="yrChart"></div>
-        <div class="story-box" id="storyBox"></div>
+        <div>
+          <span class="hero-badge">非工程師・懂老闆語言的營運 × AI 工具實戰夥伴</span>
+          <h1>盧相驊 Sam Lu</h1>
+          <div class="hero-role">企業營運優化 × 免寫程式 AI 工具實戰夥伴</div>
+          <p class="hero-summary">
+            我和大多數老闆一樣，不是專業程式工程師、也不懂寫代碼——但我管過 400 人企業、懂現場損益，更擅長用「實務經驗＋對的工具」解決問題。找我聊不用怕與 IT 雞同鴨講，只要用經營者的語言說出困擾，我幫你把混亂的報表、行事曆、案件與 SOP 變成手機一點就懂的清晰系統。
+          </p>
+          <div class="tag-row">
+            <span class="pill">🤝 懂老闆語言・不講技術術語</span>
+            <span class="pill">🏢 15 年連鎖營運實務</span>
+            <span class="pill">⚙️ 25 年免寫程式工具降本</span>
+            <span class="pill">📍 Google Maps 8 級在地嚮導</span>
+          </div>
+          <div class="cta-row">
+            <button class="btn-primary" id="downloadVcfBtn" type="button">📇 儲存電子名片 (.vcf)</button>
+            <a class="btn-secondary" href="tel:0989352755" style="text-decoration:none;">📞 0989-352-755</a>
+            <button class="btn-secondary" id="copyEmailBtn" type="button">✉️ 複製 Email</button>
+            <button class="btn-secondary" id="jumpDemoBtn" type="button">⚡ 10 秒體驗互動 Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid" aria-label="關鍵實戰指標">
+      <div class="kpi-card">
+        <div class="kpi-value">15+ 年</div>
+        <div class="kpi-label">實體營運與貿易實戰</div>
+        <div class="kpi-desc">連鎖娛樂、餐飲總部、快消貿易、文創印刷與高端品飲通路</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">400+ 人</div>
+        <div class="kpi-label">總部專案與 SOP 建置</div>
+        <div class="kpi-desc">曾任好樂迪浙江執董特助、超級雞車總部專案、貿易總經理</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">25+ 年</div>
+        <div class="kpi-label">免寫程式系統降本實戰</div>
+        <div class="kpi-desc">2000 自建進銷存/人事 → 2011 企業知識庫 → 2026 AI 自動化</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2–5 天</div>
+        <div class="kpi-label">AI 互動成果快製交付</div>
+        <div class="kpi-desc">零依賴單檔互動網頁、知識庫整理與 Google 權限分層落地</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs-wrap" role="tablist" aria-label="內容分頁">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="about">關於與實戰履歷</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="portfolio">互動作品與 Demo</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="services">服務方案與配對</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">預約交流與聯絡</button>
+    </nav>
+
+    <!-- Tab 1: About -->
+    <section class="tab-panel active" id="panel-about" role="tabpanel">
+      <h2 class="print-section-heading">一、關於與實戰履歷</h2>
+
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">🪪 專業簡介（可切換中英文／一鍵複製）</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div class="lang-toggle" role="group" aria-label="簡介語言切換">
+              <button class="lang-btn active" data-lang="zh" type="button">繁體中文</button>
+              <button class="lang-btn" data-lang="en" type="button">English</button>
+            </div>
+            <button class="tool-btn" id="copyBioBtn" type="button">📋 複製簡介</button>
+          </div>
+        </div>
+        <div class="bio-box" id="bioContent">
+          <p><strong>盧相驊 Sam Lu｜懂老闆語言的企業營運 × AI 工具實戰夥伴</strong></p>
+          <p>我和大多數企業主一樣，不是專業程式工程師、也不懂寫代碼；但我擁有超過 15 年實體連鎖、餐飲娛樂、快消貿易與文創通路的經營管理實務，曾任浙江好樂迪（400 人規模）執行董事特助、超級雞車總部專案經理、上海寰香貿易總經理，專注於企業架構整理、SOP 制度建置、門市選址與營運管報，也曾在貿易公司與團隊共同參與品牌授權專案與上海中食展推展。</p>
+          <p>正因出身經營現場，我更懂得用「實務經驗＋對的工具」替公司內外兼修：<strong>內功面</strong>，早在 2000 年便在不寫程式的情況下運用 Lotus Approach 替公司自建進銷存與人事系統省支出、2011 年於大型企業導入 Evernote 協作，如今結合 2026 AI 工具（硬碟雲端同步打底、Obsidian、Google 分權系統與互動報表）；<strong>外功面</strong>，從 1989 年研究 7-11 POS 行銷效應、在競爭激烈的市場累積對外行銷實戰，到長期深耕成為 <strong>Google Maps 第 8 級在地嚮導（18,390 分）</strong>，兼具營運總監與第一線消費者的雙重視角，協助中小企業與店家用最務實的方式把管理與行銷都變得清晰好上手。</p>
+        </div>
       </div>
 
       <div class="card">
-        <h2>最常出沒星期分布<span class="card-hint">九年累計 636 場</span></h2>
-        <div class="dow-grid" id="dowChart"></div>
-        <div style="margin-top:16px;font-size:0.84rem;color:var(--text-muted);" id="dowNote"></div>
+        <h2 class="section-title" style="margin-bottom:14px;">🧭 為什麼找「非工程師的營運夥伴」反而最省心？</h2>
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h3>🏛️ 我跟老闆講同一套語言（2000–2019 實務底蘊）</h3>
+            <ul>
+              <li>我不是工程師、不寫代碼，跟你一樣只關心「好不好用、能不能省錢、效率有沒有變高」</li>
+              <li><strong>2000 年即靠實務經驗＋Lotus Approach 自建公司進銷存與人事系統</strong>，省下大筆外包支出</li>
+              <li>管過 400 人企業營運、P&amp;L 損益、選址 SOP 與 2011 年企業 Evernote 知識庫導入</li>
+              <li>1989 年即投入 7-11 POS 數據行銷研究，並長期深耕為 <strong>Google Maps 第 8 級在地嚮導（18,390 分）</strong>，內外功兼備</li>
+            </ul>
+          </div>
+          <div class="compare-box highlight">
+            <h3>⚡ 善用 2026 AI 工具，免去和 IT 雞同鴨講</h3>
+            <ul>
+              <li>全程用白話溝通，你講經營困擾，我幫你翻譯成可落地的工具與工作流</li>
+              <li>用 Antigravity 封裝專屬 SOP 流程，2–5 天交付成果，不用苦等軟體公司排程</li>
+              <li>整合 Obsidian × Google 行事曆／雲端硬碟／表單，打造你自己也輕鬆上手的數位秘書</li>
+              <li>產出免安裝、免月租費、手機 LINE 點開即用的深淺色互動網頁報告</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- TAB 2: BARS -->
-  <section class="panel" id="panel-bars">
-    <div class="card">
-      <h2>Top 18 常去愛店版圖<span class="card-hint">點擊店名直接查看該店歷年紀錄</span></h2>
-      <div class="legend">
-        <span class="legend-item"><span class="dot" style="background:var(--accent)"></span>好友同行 (w/)</span>
-        <span class="legend-item"><span class="dot" style="background:var(--solo)"></span>獨自品飲</span>
-      </div>
-      <div class="hbar-list" id="barsList"></div>
-    </div>
-  </section>
-
-  <!-- TAB 3: PEOPLE -->
-  <section class="panel" id="panel-people">
-    <div class="merge-box">
-      <strong>🔤 人物清洗與同音字規則：</strong>
-      <b>分店區分</b>：真心人酒館（西西/CC → <b>西西</b>）與 Vivi 音樂酒吧（CC/西西 → <b>CC</b>）獨立計次｜<b>同音合併</b>：靜/小靜/靜靜 → <b>靜 (小靜)</b>｜亞亞/Yaya/牙牙 → <b>亞亞 (Yaya)</b>｜米拉/mila → <b>米拉</b>｜眠眠/綿綿 → <b>眠眠</b>｜小嵐/小蘭 → <b>小嵐</b>｜妞妞/扭扭 → <b>妞妞</b>｜沫沫/莫莫 → <b>沫沫</b>｜小蓁/小臻/小榛 → <b>小蓁</b>｜（休）已排除。
-    </div>
-    <div class="grid-3">
       <div class="card">
-        <h2>🍻 好友同行榜 (w/)<span class="card-hint">點擊篩選</span></h2>
-        <div class="hbar-list" id="friendsList"></div>
+        <h2 class="section-title" style="margin-bottom:14px;">📌 關鍵營運經歷摘要</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2018 – 2019</div>
+            <div>
+              <div class="tl-title">嘉紳實業有限公司｜行銷業務部經理（200+ 人印刷文創）</div>
+              <div class="tl-desc">負責商品企劃、成本分析與定價策略、虛實通路整合、B2B 報價交期與帳款回收管理。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2015 – 2018</div>
+            <div>
+              <div class="tl-title">上海寰香進出口貿易｜總經理（食品快消貿易）</div>
+              <div class="tl-desc">負責建構公司組織架構、SOP 規章、績效考核與財務營運管理；與團隊共同參與上海中食展推廣，以及 Kumamon 熊本熊食品代理、Disney 爆米花等品牌合作專案。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2015</div>
+            <div>
+              <div class="tl-title">超級雞車連鎖總部（上海鼎香帥）｜總經理室專案經理（400+ 人）</div>
+              <div class="tl-desc">籌備第二品牌中式速食（商圈調查、SOP、POS 建構）、度假村重整規劃，導入 Evernote 協作與 Roambi 營運管報分析。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2009 – 2015</div>
+            <div>
+              <div class="tl-title">浙江好樂迪休閒娛樂｜執行董事特別助理（400+ 人連鎖）</div>
+              <div class="tl-desc">督導市場部、預約與客服中心、大型商場選址招商談判、VOD 流程規範，並推動企業導入 Evernote 知識庫與線上商城／微信微網站。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2000 – 2008</div>
+            <div>
+              <div class="tl-title">免寫程式系統自建起點＆高端品飲／出版／休閒會館管理</div>
+              <div class="tl-desc">2000 年左右即運用 Lotus Approach 自行建構公司進銷存與人事管理系統，有效提升營運效率並節省支出；隨後歷任洋酒代理、高端紅酒品酒會策展、雜誌執行總監、Piano Club 總監及餐飲／酒吧營運計畫書輔導。</div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Tab 2: Portfolio & Live Demo -->
+    <section class="tab-panel" id="panel-portfolio" role="tabpanel">
+      <h2 class="print-section-heading">二、互動作品與現場 Demo</h2>
+
       <div class="card">
-        <h2>🥂 公關會面榜 (see)<span class="card-hint">點擊篩選</span></h2>
-        <div class="hbar-list" id="hostsList"></div>
+        <div class="section-head">
+          <h2 class="section-title">⚡ 現場體驗：點一下切換 3 種「手機秒懂」互動儀表板 Demo</h2>
+        </div>
+        <p class="section-sub">
+          以下為模擬資料示範。無論是雜亂的 Excel 報表、散落各處的案件進度，還是活動預算表，我都能幫你整理成這種「免裝 App、傳 LINE 點開就能互動」的單檔網頁：
+        </p>
+
+        <div class="demo-shell">
+          <div class="demo-controls" role="group" aria-label="切換 Demo 情境">
+            <button class="demo-chip active" data-demo="fnb" type="button">🍽️ 餐飲單店月損益</button>
+            <button class="demo-chip" data-demo="cases" type="button">📂 企業多案進度追蹤</button>
+            <button class="demo-chip" data-demo="wine" type="button">🍷 品牌品酒會預算</button>
+          </div>
+
+          <div class="demo-kpis" id="demoKpis"></div>
+          <div class="demo-bars" id="demoBars"></div>
+          <div class="demo-insight" id="demoInsight"></div>
+        </div>
       </div>
+
       <div class="card">
-        <h2>📞 訂位主揪榜 (訂)<span class="card-hint">點擊篩選</span></h2>
-        <div class="hbar-list" id="bookedList"></div>
+        <h2 class="section-title" style="margin-bottom:14px;">🛠️ 四大代表實戰系統（去敏版案例說明）</h2>
+        <div class="grid-2">
+          <article class="work-card">
+            <div>
+              <span class="work-tag">互動數據網頁</span>
+              <h3>互動式投資與收支營運儀表板</h3>
+              <p>將多張分散的試算表收斂為單一 HTML 互動網頁，支援深淺色模式、手機 RWD 瀏覽、關鍵 KPI 一目了然與一鍵列印存 PDF，免去每次開檔案找公式的痛點。</p>
+            </div>
+            <div class="work-meta">適用對象：中小企業老闆、餐飲店長、高資產家庭財務整理</div>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <span class="work-tag">知識庫 × 自動化</span>
+              <h3>Google 生態 × Obsidian 案件追蹤中樞</h3>
+              <p>自動串接 Google 行事曆、Gmail 官方回函與收據原圖，重整為「核心摘要卡＋待辦框＋聯絡窗口表＋倒序時間軸＋零斷圖相簿」，讓長期多案追蹤絕不漏拍。</p>
+            </div>
+            <div class="work-meta">適用對象：業務主管、法務／保險從業人員、多專案創業者</div>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <span class="work-tag">品牌與提案頁</span>
+              <h3>客製化一頁式電子型錄與主題手帳</h3>
+              <p>替傳統門市、定製品牌或品飲同好打造可直接透過 LINE 轉傳的質感互動網頁與數據手帳，免付高額架站年費，卻能展現專業品牌形象。</p>
+            </div>
+            <div class="work-meta">適用對象：實體店家、文創品牌、酒商／品飲活動策展</div>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <span class="work-tag">影音與教學工作流</span>
+              <h3>AI 故事短片製作＆「7 天教練」實戰陪跑</h3>
+              <p>建立從腳本、分鏡、AI 影音生成到 YouTube／臉書上架包的完整流程；同時將學習新工具的方法沉澱為「每日 30 分鐘、免寫程式、結業有成品」的教練框架。</p>
+            </div>
+            <div class="work-meta">適用對象：40–65 歲職場主管、想低成本啟動短影音的在地店家</div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAB 4: RECORDS -->
-  <section class="panel" id="panel-records">
-    <div class="card">
-      <h2>完整紀錄互動檢索（時間・地點・人物・瓶數・費用）<span class="card-hint" id="tableCountHint"></span></h2>
-      <div class="toolbar">
-        <input type="text" class="input" id="searchInput" placeholder="搜尋人物（如：西西、阿輝、Will、眠眠）或酒吧名稱...">
-        <select class="select" id="yearSelect"><option value="">全部年份 (2018–2026)</option></select>
-        <select class="select" id="barSelect"><option value="">全部酒吧</option></select>
-        <button class="btn" id="resetBtn" type="button">↺ 清除篩選</button>
+    <!-- Tab 3: Services & Matcher -->
+    <section class="tab-panel" id="panel-services" role="tabpanel">
+      <h2 class="print-section-heading">三、服務方案與需求配對</h2>
+
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:6px;">🎯 3 秒痛點配對：點選你目前最想解決的問題</h2>
+        <p class="section-sub">點一下最貼近你的現況，系統會直接推薦最省預算、最快見效的合作起點：</p>
+
+        <div class="matcher-btns" role="group" aria-label="選擇目前痛點">
+          <button class="matcher-btn active" data-match="quick" type="button">🗂️ 電腦硬碟太亂、檔案不同步，或想把雜亂報表變手機秒懂網頁</button>
+          <button class="matcher-btn" data-match="hub" type="button">📅 案件、行事曆、雲端檔案與 Evernote 散落各處，常漏重要進度</button>
+          <button class="matcher-btn" data-match="project" type="button">🌐 需要品牌互動電子型錄、活動頁，或商業提案與定價分析</button>
+          <button class="matcher-btn" data-match="coo" type="button">🏢 10–50 人公司／門市成長期制度混亂，需要懂損益的外部特助</button>
+        </div>
+
+        <div class="matcher-result" id="matcherResult"></div>
+
+        <div class="grid-2" id="serviceCards">
+          <article class="service-card recommended" data-service="quick">
+            <h3>1. 敲門磚・數位基本功打底／報表互動化</h3>
+            <div class="price-badge">NT$ 3,600 – 8,000／次</div>
+            <ul>
+              <li><strong>數位地基健檢</strong>：診斷日常基本操作，協助硬碟資料夾分類＋建置 Google 雲端三端同步，先打通任督二脈</li>
+              <li>或挑 1 份最雜亂的營運報表，2 天內改造成手機 LINE 互動網頁（含 PDF 版）</li>
+              <li>最務實的第一步：地基打好，後續對接任何 AI 或 App 都能事半功倍</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-service="hub">
+            <h3>2. 老闆的 AI 行政中樞（7 天建置包）</h3>
+            <div class="price-badge">NT$ 15,000 – 30,000／案</div>
+            <ul>
+              <li>梳理 1 條核心流程（案件追蹤、門市進度或個人資產與保單檔案）</li>
+              <li>採「公事專曆隔離」不碰私人行程，整合 Obsidian 本機知識庫與 Google 自動化</li>
+              <li>含 60 分鐘實作交接教學＋14 天 LINE 售後微調</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-service="project">
+            <h3>3. 互動品牌頁／Google 商家門面外功健檢</h3>
+            <div class="price-badge">NT$ 8,000 – 25,000／案</div>
+            <ul>
+              <li>餐廳、酒吧、文創廠一頁式互動電子菜單、型錄與品牌故事頁（免月租費）</li>
+              <li>以 <strong>Google Maps 第 8 級在地嚮導</strong> × 營運總監雙視角健檢商家門面與體驗（嚴守正派合規、不碰刷假評）</li>
+              <li>3–5 天快速交付，兼具在地轉化力與視覺質感</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-service="coo">
+            <h3>4. 兼職總經理特助（Fractional COO 月顧問）</h3>
+            <div class="price-badge">NT$ 25,000 – 50,000／月</div>
+            <ul>
+              <li>每週固定 1 次線上／實體經營會議，協助檢視 KPI、門市成本與專案進度</li>
+              <li>同步導入企業 SOP 制度與 AI 報表工具，幫團隊省下重複行政工時</li>
+              <li>用不到全職高管 1/3 的預算，獲得 15 年營運老將的長期把關</li>
+            </ul>
+          </article>
+        </div>
       </div>
-      <div class="chip-bar" id="chipBar">
-        <button class="chip active" data-mode="all" type="button">全部場次</button>
-        <button class="chip" data-mode="friends" type="button">🍻 有好友 (w/)</button>
-        <button class="chip" data-mode="solo" type="button">🧘 獨自品飲</button>
-        <button class="chip" data-mode="cups" type="button">🍾 有記錄瓶數 (*N)</button>
-        <button class="chip" data-mode="amount" type="button">💰 有記錄費用 ($)</button>
+
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:6px;">🔒 商業機密與隱私安心承諾（三級權限分層・資料 100% 握在您手裡）</h2>
+        <p class="section-sub">
+          我當過總經理，完全理解「真實帳本不能外洩、私人行程不想被看」的底線。所有合作皆採「零曝光打樣＋分級授權」，您不必給我帳密，也不會被任何廠商綁架：
+        </p>
+        <div class="grid-2">
+          <div class="work-card">
+            <div>
+              <span class="work-tag">破冰零曝光</span>
+              <h3>假數據打樣＋公事專曆隔離</h3>
+              <p>前期只需提供表頭欄位，我用模擬假數字完成介面，真實營收由您自己填入；行事曆僅綁定另開的「公事專用子日曆」，完全不觸碰私人約會與家庭行程。</p>
+            </div>
+            <div class="work-meta">原則：不拿密碼・不留副本・必要時可簽簡易保密同意書</div>
+          </div>
+
+          <div class="work-card">
+            <div>
+              <span class="work-tag">🟢 第 1 級：本機獨享</span>
+              <h3>單檔離線版（最高隱私・零上傳）</h3>
+              <p>純單檔互動網頁與 Obsidian 純文字知識庫，100% 存在您自己的電腦或手機裡，斷網也能打開運作，不經過任何外部第三方伺服器。</p>
+            </div>
+            <div class="work-meta">適合：初期試水溫、個人資產盤點、純老闆獨享檢視</div>
+          </div>
+
+          <div class="work-card">
+            <div>
+              <span class="work-tag">🟡 第 2 級：內部指定分權</span>
+              <h3>Google 生態共管 / Firebase 多店分權</h3>
+              <p>公司帳本<strong>絕不放公開網址</strong>。單店／夫妻共管直接建在您自己名下的 Google 帳號（店長僅填日報表、老闆娘看總損益）；2 店以上可升級 <strong>Google Firebase 登入分權＋Drive 歸檔</strong>，各店隔離互看不到。</p>
+            </div>
+            <div class="work-meta">主導權 100% 歸業主・人員異動 3 秒一鍵收回權限</div>
+          </div>
+
+          <div class="work-card">
+            <div>
+              <span class="work-tag">🔵 第 3 級：對外公開</span>
+              <h3>公開型錄與品牌展示頁</h3>
+              <p>僅將確定對外公開的內容（電子菜單、產品目錄、品酒活動邀請頁、數位名片）發佈至公開靜態網址，LINE 轉傳秒開且零月租費。</p>
+            </div>
+            <div class="work-meta">公私分明・把該公開的做到最美，該鎖緊的鎖在自己帳號</div>
+          </div>
+        </div>
       </div>
-      <div class="filter-summary" id="filterSummary"></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>時間</th>
-              <th>地點</th>
-              <th>人物（好友 w/・公關 see）</th>
-              <th class="num">喝酒瓶數</th>
-              <th class="num">費用</th>
-            </tr>
-          </thead>
-          <tbody id="recordsBody"></tbody>
-        </table>
+    </section>
+
+    <!-- Tab 4: Contact -->
+    <section class="tab-panel" id="panel-contact" role="tabpanel">
+      <h2 class="print-section-heading">四、預約交流與聯絡方式</h2>
+
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:14px;">🤝 聯絡資訊與合作方式</h2>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div class="contact-box-label">電話 / LINE 交流</div>
+            <div class="contact-box-val"><a href="tel:0989352755" style="color:inherit; text-decoration:none;">0989-352-755</a></div>
+          </div>
+          <div class="contact-box">
+            <div class="contact-box-label">Email 聯繫</div>
+            <div class="contact-box-val">jamlu3615@gmail.com</div>
+          </div>
+          <div class="contact-box">
+            <div class="contact-box-label">服務範圍</div>
+            <div class="contact-box-val">全台線上遠距｜高雄實體｜新竹・竹北（2027 深化）</div>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-bottom:22px;">
+          <a class="btn-primary" href="tel:0989352755">📞 立即撥打 0989-352-755</a>
+          <a class="btn-secondary" href="mailto:jamlu3615@gmail.com?subject=%E9%A0%90%E7%B4%84%E4%BA%A4%E6%B5%81%EF%BC%9A%E7%87%9F%E9%81%8B%E5%84%AA%E5%8C%96%E8%88%87AI%E8%87%AA%E5%8B%95%E5%8C%96%E5%90%88%E4%BD%9C" style="text-decoration:none;">📧 寄信預約聊聊</a>
+          <button class="btn-secondary" id="copyPhoneBtn" type="button">📋 複製電話</button>
+          <button class="btn-secondary" id="copyEmailBtn2" type="button">📋 複製 Email</button>
+          <button class="btn-secondary" id="downloadVcfBtn2" type="button">📇 下載電子名片 (.vcf)</button>
+        </div>
+
+        <h3 style="font-size:1rem; margin-bottom:6px;">📝 初次交流前的小清單（可勾選，瀏覽器會自動記憶）</h3>
+        <p class="section-sub" style="margin-bottom:10px;">不確定從哪裡開始？來信前可以先勾選 1–2 項你最想改善的地方，我們聊起來會更有效率：</p>
+        <div class="check-list" id="prepChecklist">
+          <label class="check-item"><input type="checkbox" data-id="c0" /><span>我的電腦硬碟跟手機檔案很亂、常找不到資料，想先做一次「基本功整理＋Google 雲端同步」打好地基</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c1" /><span>我有一份每次都要花很久整理的 Excel／報表，想變成手機秒懂的互動頁面</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c2" /><span>我的行事曆、收據、案件進度或舊 Evernote 很亂，想建立自動追蹤系統</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c3" /><span>我有實體門市／餐飲／酒吧或中小企業團隊，想做營運健檢與 SOP 重整</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c4" /><span>我想用免寫程式的方式，7 天實際學會一套能省時間的 AI 工作流</span></label>
+        </div>
       </div>
-      <div class="load-more-wrap" id="loadMoreWrap"></div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    純離線單檔互動報告（零外部依賴）｜已自動去識別化（不含住址與私人帳務明細）｜同步歸檔於 Obsidian《Sam資料圖書館》
-  </footer>
-</div>
+    <footer>
+      © 2026 盧相驊 Sam Lu｜單檔零外部依賴互動網頁・支援深淺色切換與列印存 PDF
+    </footer>
+  </main>
 
-<script>
-const DATA = {"meta":{"generated":"2026-12-13","range":"2018-01-01 ~ 2026-12-13","totalVisits":636,"uniqueBars":73,"recent2Visits":115,"recent2Solo":115,"recent2SoloPct":100,"totalAmtCnt":18,"totalAmtSum":32600,"totalCupsCnt":48,"totalCupsSum":280,"avgCups":5.8},"years":[{"year":2018,"total":38,"friends":36,"solo":2,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2019,"total":66,"friends":62,"solo":4,"amtSum":5000,"amtCnt":1,"cupsSum":0,"cupsCnt":0},{"year":2020,"total":90,"friends":81,"solo":9,"amtSum":9000,"amtCnt":1,"cupsSum":0,"cupsCnt":0},{"year":2021,"total":61,"friends":50,"solo":11,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2022,"total":104,"friends":72,"solo":32,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2023,"total":82,"friends":38,"solo":44,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2024,"total":80,"friends":25,"solo":55,"amtSum":5000,"amtCnt":4,"cupsSum":0,"cupsCnt":0},{"year":2025,"total":57,"friends":0,"solo":57,"amtSum":8900,"amtCnt":8,"cupsSum":8,"cupsCnt":2},{"year":2026,"total":58,"friends":0,"solo":58,"amtSum":4700,"amtCnt":4,"cupsSum":272,"cupsCnt":46}],"dow":[56,126,68,104,97,85,100],"topBars":[{"name":"藍色海灣 (Blue Bay)","total":182,"friends":147,"solo":35,"span":"2019–2025"},{"name":"癮酒室 Bar 194","total":124,"friends":52,"solo":72,"span":"2022–2025"},{"name":"Old Wei\u0027s Music Bar","total":66,"friends":65,"solo":1,"span":"2018–2020"},{"name":"甘ma店美式運動酒吧","total":40,"friends":1,"solo":39,"span":"2022–2026"},{"name":"Vivi 音樂酒吧","total":21,"friends":1,"solo":20,"span":"2020–2025"},{"name":"真心人酒館 (ZXR Bar)","total":19,"friends":0,"solo":19,"span":"2026"},{"name":"酒寨 Lounge Bar","total":15,"friends":0,"solo":15,"span":"2025"},{"name":"洛克仕音樂餐酒館","total":15,"friends":9,"solo":6,"span":"2020–2024"},{"name":"大帝國舞廳","total":14,"friends":13,"solo":1,"span":"2018–2023"},{"name":"(未標記地點)","total":11,"friends":11,"solo":0,"span":"2018–2020"},{"name":"林居酒吧 (Lin the Bar)","total":11,"friends":2,"solo":9,"span":"2022–2026"},{"name":"Insomnia 酒館","total":11,"friends":1,"solo":10,"span":"2022–2024"},{"name":"Pink Bar","total":9,"friends":0,"solo":9,"span":"2025"},{"name":"香水外灘會館","total":6,"friends":6,"solo":0,"span":"2018–2020"},{"name":"5樓","total":5,"friends":5,"solo":0,"span":"2019"},{"name":"Shamrock","total":4,"friends":4,"solo":0,"span":"2019"},{"name":"Cares 時尚音樂酒館","total":4,"friends":4,"solo":0,"span":"2019–2021"},{"name":"Marsalis Bar","total":4,"friends":1,"solo":3,"span":"2024"},{"name":"樂聖","total":3,"friends":3,"solo":0,"span":"2020"},{"name":"Bogota Bar","total":3,"friends":0,"solo":3,"span":"2024–2026"}],"topFriends":[{"name":"阿輝","count":160},{"name":"Will","count":137},{"name":"Brian","count":51},{"name":"莆仔","count":13},{"name":"阿昌","count":11},{"name":"Ray","count":7},{"name":"宏一","count":7},{"name":"念念","count":6},{"name":"阿聰","count":6},{"name":"超人","count":5},{"name":"Migi","count":4},{"name":"Tiger","count":4},{"name":"Jack","count":3},{"name":"思佳","count":3},{"name":"熊熊","count":3}],"topHosts":[{"name":"靜 (小靜)","count":46},{"name":"Amy","count":45},{"name":"妞妞","count":38},{"name":"Rosie","count":34},{"name":"珊珊","count":33},{"name":"沫沫","count":32},{"name":"Abby","count":15},{"name":"焦糖","count":13},{"name":"亞亞 (Yaya)","count":12},{"name":"娃娃","count":12},{"name":"琳琳","count":11},{"name":"CC","count":10},{"name":"拉拉","count":10},{"name":"小嵐","count":9},{"name":"西西","count":9},{"name":"眠眠","count":9},{"name":"米拉","count":9},{"name":"帆帆","count":8},{"name":"小小","count":8},{"name":"小魚","count":8}],"topBooked":[{"name":"沫沫","count":10},{"name":"Rosie","count":7},{"name":"珊珊","count":7},{"name":"小小","count":5},{"name":"帆帆","count":2},{"name":"樂樂","count":2},{"name":"拉拉","count":1},{"name":"妍妍","count":1},{"name":"TinTin","count":1},{"name":"西西","count":1},{"name":"眠眠","count":1},{"name":"小嵐","count":1}],"events":[{"d":"2026-12-06","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖","bk":"小小","c":11,"a":null,"s":true},{"d":"2026-12-03","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、眠眠、小嵐","bk":"小小","c":6,"a":null,"s":true},{"d":"2026-11-27","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"西西、焦糖、帆帆、眠眠、TinTin、樂樂","bk":"西西","c":6,"a":null,"s":true},{"d":"2026-11-23","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、帆帆、西西","bk":"小小","c":7,"a":null,"s":true},{"d":"2026-11-22","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"焦糖、西西、TinTin、妍妍evnet)","bk":"","c":4,"a":null,"s":true},{"d":"2026-11-17","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"焦糖、小嵐","bk":"焦糖","c":3,"a":null,"s":true},{"d":"2026-11-13","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、樂樂、妍妍、眠眠、TinTin","bk":"小小","c":6,"a":null,"s":true},{"d":"2026-11-05","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、樂樂、妍妍","bk":"小小","c":7,"a":null,"s":true},{"d":"2026-11-03","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"樂樂、小嵐、焦糖、小米","bk":"樂樂","c":7,"a":null,"s":true},{"d":"2026-10-29","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"眠眠、小小、帆帆、焦糖、西西、妍妍","bk":"眠眠","c":10,"a":null,"s":true},{"d":"2026-10-24","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"TinTin、小嵐、西西、妍妍、眠眠","bk":"TinTin","c":7,"a":null,"s":true},{"d":"2026-10-21","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、焦糖、西西、小米","bk":"帆帆","c":4,"a":null,"s":true},{"d":"2026-10-18","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"焦糖、眠眠","bk":"妍妍","c":3,"a":null,"s":true},{"d":"2026-10-12","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、眠眠、妍妍","bk":"樂樂","c":5,"a":null,"s":true},{"d":"2026-10-09","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"眠眠、妍妍、婷婷、小晴、西西、焦糖、阿亮","bk":"小嵐","c":null,"a":null,"s":true},{"d":"2026-10-05","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、小嵐、樂樂","bk":"帆帆","c":5,"a":1350,"s":true},{"d":"2026-10-02","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、婷婷、眠眠、小晴、樂樂、西西、阿宏、阿誠、Allen","bk":"","c":null,"a":1600,"s":true},{"d":"2026-09-27","t":"22:15","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、小嵐、妍妍、西西、小晴","bk":"","c":5,"a":1350,"s":true},{"d":"2026-09-21","t":"23:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、帆帆、樂樂、阿偉、阿步","bk":"","c":null,"a":null,"s":true},{"d":"2026-09-14","t":"23:00","y":2026,"b":"路易斯酒吧 (Lewis)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2026-09-07","t":"22:30","y":2026,"b":"Bogota Bar","f":"","h":"","bk":"","c":2,"a":400,"s":true},{"d":"2026-08-24","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、沫沫","bk":"沫沫","c":3,"a":null,"s":true},{"d":"2026-08-17","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊","bk":"珊珊","c":5,"a":null,"s":true},{"d":"2026-08-10","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-08-03","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":7,"a":null,"s":true},{"d":"2026-07-27","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、珊珊","bk":"珊珊","c":9,"a":null,"s":true},{"d":"2026-07-19","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊","bk":"珊珊","c":4,"a":null,"s":true},{"d":"2026-07-15","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫","bk":"沫沫","c":8,"a":null,"s":true},{"d":"2026-07-14","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、沫沫、Rosie","bk":"Rosie","c":7,"a":null,"s":true},{"d":"2026-07-06","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-06-29","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫、珊珊","bk":"","c":5,"a":null,"s":true},{"d":"2026-06-22","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-06-15","t":"23:30","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":6,"a":null,"s":true},{"d":"2026-06-11","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫、珊珊","bk":"珊珊","c":7,"a":null,"s":true},{"d":"2026-06-08","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-06-01","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、小米、沫沫","bk":"","c":5,"a":null,"s":true},{"d":"2026-05-31","t":"22:30","y":2026,"b":"Piggy Bar 豬頭酒吧","f":"","h":"亞萍、小白菜、強哥、小蓁","bk":"","c":null,"a":null,"s":true},{"d":"2026-05-25","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"小米、妞妞、珊珊、沫沫、Rosie","bk":"Rosie","c":5,"a":null,"s":true},{"d":"2026-05-18","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"小米、妞妞、Rosie、沫沫、珊珊","bk":"珊珊","c":6,"a":null,"s":true},{"d":"2026-05-11","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫","bk":"沫沫","c":7,"a":null,"s":true},{"d":"2026-04-27","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、Rosie、珊珊","bk":"珊珊","c":5,"a":null,"s":true},{"d":"2026-04-20","t":"23:00","y":2026,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2026-04-13","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":5,"a":null,"s":true},{"d":"2026-04-06","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、妞妞、Rosie、沫沫、珊珊","bk":"沫沫","c":7,"a":null,"s":true},{"d":"2026-04-05","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、Rosie、珊珊","bk":"珊珊","c":5,"a":null,"s":true},{"d":"2026-03-30","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":6,"a":null,"s":true},{"d":"2026-03-23","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"佳佳、妞妞、Rosie、沫沫、珊珊","bk":"沫沫","c":5,"a":null,"s":true},{"d":"2026-03-16","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、Bark、Peter、小胖、佳佳、妞妞、Rosie、沫沫、珊珊","bk":"Rosie","c":7,"a":null,"s":true},{"d":"2026-03-09","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"佳佳、妞妞、Rosie、沫沫、珊珊","bk":"沫沫","c":7,"a":null,"s":true},{"d":"2026-03-02","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"佳佳、妞妞、Rosie、沫沫、珊珊","bk":"","c":9,"a":null,"s":true},{"d":"2026-02-24","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Rosie、沫沫、妞妞、珊珊","bk":"","c":null,"a":null,"s":true},{"d":"2026-02-12","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Rosie、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2026-02-02","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、妞妞、沫沫","bk":"","c":2,"a":null,"s":true},{"d":"2026-01-26","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、Rosie、妞妞、沫沫、珊珊","bk":"","c":8,"a":null,"s":true},{"d":"2026-01-19","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、Rosie、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2026-01-14","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、珊珊、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2026-01-12","t":"22:30","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊、嘟嘟","bk":"","c":null,"a":null,"s":true},{"d":"2026-01-05","t":"22:30","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、Rosie、珊珊","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-31","t":"22:45","y":2025,"b":"甘ma店美式運動酒吧","f":"","h":"珊珊、Rosie、沫沫、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-29","t":"22:30","y":2025,"b":"甘ma店美式運動酒吧","f":"","h":"Vivi、阿祥、珊珊、Rosie、沫沫、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-22","t":"22:30","y":2025,"b":"甘ma店美式運動酒吧","f":"","h":"Vivi、阿祥、珊珊、Rosie、沫沫、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-15","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"幼幼、拉拉、小魚","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-08","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"拉拉、莎莎","bk":"","c":null,"a":null,"s":true},{"d":"2025-11-24","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"拉拉、CC、小魚、Vino、文文、水哥","bk":"拉拉","c":null,"a":null,"s":true},{"d":"2025-11-11","t":"22:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"幼幼、小恩、拉拉、CC","bk":"","c":5,"a":null,"s":true},{"d":"2025-11-10","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"小魚--boring","bk":"","c":null,"a":null,"s":true},{"d":"2025-11-06","t":"01:00","y":2025,"b":"藍色海灣 (Blue Bay)","f":"","h":"琪姐、水哥、小林、get 飛鏢組","bk":"","c":null,"a":null,"s":true},{"d":"2025-11-03","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"Viso、米拉、文文、小恩、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-10-27","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"幼幼、小恩、米拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-10-20","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"小恩、小魚、CC、拉拉、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-10-13","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、文文、小魚、小恩、思思、拉拉","bk":"","c":null,"a":500,"s":true},{"d":"2025-10-06","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、文文、思思、小魚、小恩、米粉、拉拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-28","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"阿峰、鳳梨、CC、小恩、拉拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-21","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、CC、小魚","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-15","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、小魚、貓咪、拉拉、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-14","t":"23:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、CC、幼幼、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-07","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"CC、貓咪、小魚、拉拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-31","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"","bk":"","c":3,"a":null,"s":true},{"d":"2025-08-25","t":"22:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"CC、米拉、貓咪、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-18","t":"22:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-11","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、CC、貓咪、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-04","t":"22:00","y":2025,"b":"九度空間 9° Lounge Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-28","t":"22:30","y":2025,"b":"DIAMOND BAR 鑽石吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-21","t":"23:00","y":2025,"b":"九度空間 9° Lounge Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-14","t":"22:00","y":2025,"b":"路易斯酒吧 (Lewis)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-06","t":"00:30","y":2025,"b":"林居酒吧 (Lin the Bar)","f":"","h":"奈奈","bk":"","c":null,"a":null,"s":true},{"d":"2025-06-30","t":"22:00","y":2025,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、萱萱、彩咪","bk":"","c":null,"a":null,"s":true},{"d":"2025-06-16","t":"21:30","y":2025,"b":"DIAMOND BAR 鑽石吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-06-10","t":"00:00","y":2025,"b":"無名會館","f":"","h":"廷宣、世凱","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-27","t":"22:00","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-19","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-12","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-05","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-01","t":"22:30","y":2025,"b":"藍色海灣 (Blue Bay)","f":"","h":"元元、小蓁","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-01","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-28","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-21","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"小明、小葉、小龍、阿文、Lion、坤龍","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-17","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"阿轟、JoJo、歐妹","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-14","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"阿轟、JoJo、歐妹","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-01","t":"21:30","y":2025,"b":"Bogota Bar","f":"","h":"","bk":"","c":null,"a":200,"s":true},{"d":"2025-03-25","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-18","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby、小夏、琳琳、亞亞 (Yaya)","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-11","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-04","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-01","t":"22:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-02-25","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、琳琳、凱莉、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-02-19","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、琳琳、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-02-12","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、小夏、琳琳、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-01-31","t":"23:15","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、亞亞 (Yaya)、Abby","bk":"","c":null,"a":1360,"s":true},{"d":"2025-01-29","t":"22:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、亞亞 (Yaya)、Abby","bk":"","c":null,"a":1860,"s":true},{"d":"2025-01-26","t":"22:15","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、娃娃、亞亞 (Yaya)","bk":"","c":null,"a":1620,"s":true},{"d":"2025-01-21","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"凱莉、琳琳、娃娃、Abby","bk":"","c":null,"a":760,"s":true},{"d":"2025-01-14","t":"22:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"凱莉、娃娃","bk":"","c":null,"a":1100,"s":true},{"d":"2025-01-07","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"小夏、娃娃、琳琳","bk":"","c":null,"a":null,"s":true},{"d":"2025-01-01","t":"23:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"凱莉、小夏、琳琳、娃娃、小貓","bk":"","c":null,"a":1500,"s":true},{"d":"2024-12-30","t":"23:00","y":2024,"b":"ACE 酒吧","f":"","h":"Kimi、小婷、媞媞、葉葉jet、Tina","bk":"","c":null,"a":null,"s":true},{"d":"2024-12-24","t":"22:30","y":2024,"b":"Ocean/kaohsiung","f":"","h":"CC、Lily、亞亞 (Yaya)、Kiki","bk":"","c":null,"a":null,"s":true},{"d":"2024-12-09","t":"22:30","y":2024,"b":"Simple Talking Bar","f":"","h":"牛牛、零零、小樂","bk":"","c":null,"a":1100,"s":true},{"d":"2024-12-02","t":"22:00","y":2024,"b":"昔日 Déjà Vu 雪茄餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-26","t":"03:30","y":2024,"b":"癮酒室 Bar 194","f":"舒舒、小嵐","h":"靜 (小靜)、寶娜","bk":"","c":null,"a":null,"s":false},{"d":"2024-11-25","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"豆漿、Poki、小嵐、舒舒、亞亞 (Yaya)","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-20","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、舒舒、豆漿、小優、逍遙、小萍","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-16","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、小真、阿華","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-13","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"阿昇、胖胖豬、亞亞 (Yaya)、舒舒、鮪魚、Poki、小嵐","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-06","t":"02:30","y":2024,"b":"癮酒室 Bar 194","f":"阿華、大中、歡歡","h":"靜 (小靜)、Gina","bk":"","c":null,"a":null,"s":false},{"d":"2024-11-05","t":"22:00","y":2024,"b":"能量music pub","f":"阿華、Sasa、大中、歡歡、seminkiy","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-31","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-30","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、舒舒、小優、豆漿、Poki","bk":"","c":null,"a":null,"s":true},{"d":"2024-10-17","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝 only 小圭","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-09","t":"01:30","y":2024,"b":"癮酒室 Bar 194","f":"阿輝","h":"靜 (小靜)、思佳","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-08","t":"22:30","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-07","t":"21:00","y":2024,"b":"昔日 Déjà Vu 雪茄餐酒館","f":"","h":"庭宣、堂堂","bk":"","c":null,"a":1000,"s":true},{"d":"2024-10-03","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-30","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"girl","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-29","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、悅悅、鮪魚、kobi、小欣","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-19","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-09-16","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-13","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"圓圓、紫銅","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-11","t":"23:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"寶娜","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-11","t":"21:30","y":2024,"b":"Marsalis Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-01","t":"21:00","y":2024,"b":"Marsalis Bar","f":"靜 (小靜)","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-08-29","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、寶娜","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-27","t":"00:30","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-26","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-20","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-08-19","t":"01:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、乃","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-18","t":"22:30","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"only 棋","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-13","t":"00:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 ask for 燒烤、寶娜","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-07","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-31","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-25","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-23","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-22","t":"22:30","y":2024,"b":"simple pub 五福路","f":"","h":"小敏Jennie、小樂","bk":"","c":null,"a":1450,"s":true},{"d":"2024-07-15","t":"22:30","y":2024,"b":"simple pub 五福路","f":"","h":"棠棠、小敏Jennie","bk":"","c":null,"a":1450,"s":true},{"d":"2024-07-09","t":"00:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-08","t":"22:00","y":2024,"b":"Bogota Bar","f":"","h":"小惠、千千","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-05","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"佳佳、小圭、可可","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-03","t":"23:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)、白熊","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-03","t":"21:00","y":2024,"b":"Marsalis Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-30","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、小林、鮪魚、Poki","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-24","t":"00:00","y":2024,"b":"癮酒室 Bar 194","f":"阿輝、阿昌","h":"Amy","bk":"","c":null,"a":null,"s":false},{"d":"2024-06-23","t":"21:00","y":2024,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-06-19","t":"23:30","y":2024,"b":"癮酒室 Bar 194","f":"Brian","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2024-06-15","t":"23:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-15","t":"21:00","y":2024,"b":"Marsalis Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-10","t":"22:00","y":2024,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-04","t":"00:00","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、舒舒、Poki、悅悅、小嵐","bk":"","c":null,"a":null,"s":true},{"d":"2024-05-21","t":"00:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-05-20","t":"22:00","y":2024,"b":"Vivi 音樂酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-05-11","t":"22:00","y":2024,"b":"隔壁酒館Keh-Piah","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-05-08","t":"22:00","y":2024,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-16","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-04-14","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-07","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-04","t":"21:30","y":2024,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、Allen","bk":"","c":null,"a":null,"s":false},{"d":"2024-04-03","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-01","t":"02:00","y":2024,"b":"大羅馬舞廳","f":"Brian、佳真、千變、奇妙、小惡魔、雨希、子容","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-03-31","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"w/ Brian、乃","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-20","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-17","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、乃","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-11","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-04","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-02-14","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy","bk":"","c":null,"a":null,"s":false},{"d":"2024-02-13","t":"01:00","y":2024,"b":"大羅馬舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-02-12","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"Brian","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":false},{"d":"2024-02-11","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-02-08","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-02-05","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-31","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-29","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy eat 起家雞","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-22","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy、鹽水雞","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-15","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-11","t":"21:00","y":2024,"b":"癮酒室 Bar 194","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-01-07","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy got Channel Blue","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-03","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-31","t":"23:45","y":2023,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"小蓁","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-31","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian","h":"麻辣‘s 凱兒、熊熊、心喬、Candy","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-30","t":"22:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-30","t":"02:30","y":2023,"b":"大帝國舞廳","f":"Brian","h":"麻辣‘s 凱兒、熊熊、心喬、Candy","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-29","t":"22:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian、Celynx","h":"Amy、靜 (小靜)、華","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-24","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)、華、短髮","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-20","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-16","t":"21:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、阿聰、短髮","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-11","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜-感冒","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-06","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-02","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-11-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-23","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-20","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-19","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、阿華","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-16","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-08","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-25","t":"21:45","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-18","t":"21:45","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-12","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"movie","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-06","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-01","t":"02:00","y":2023,"b":"大世界 七賢","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-09-30","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-29","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-09-28","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-09-22","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-13","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-07","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"思佳、no see 小靜","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-07","t":"02:00","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-06","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"任華","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-24","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-23","t":"21:15","y":2023,"b":"癮酒室 Bar 194","f":"","h":"任華","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-22","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"任華","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-18","t":"22:00","y":2023,"b":"3mm bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-13","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"小蓁","bk":"","c":null,"a":null,"s":false},{"d":"2023-08-12","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2023-06-25","t":"00:05","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-06-24","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-06-22","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"Brian、Migi","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-06-03","t":"00:15","y":2023,"b":"らんたん／角落提燈","f":"Migi、Molly","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-26","t":"23:30","y":2023,"b":"China Pa Dining \u0026 Live Music 中國父","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-26","t":"22:00","y":2023,"b":"The Brass Monkey 銅猴子","f":"Migi","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-18","t":"00:00","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-15","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-11","t":"22:00","y":2023,"b":"The Brass Monkey 銅猴子","f":"Migi、Amy、KK","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-08","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"Jack、AmyC","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-06","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、Abby、阿華、Boony","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-06","t":"01:00","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"小蓁、阿翔、圓圓","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-04-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-24","t":"21:15","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-17","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-10","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-04-05","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Abby、思佳","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-30","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)、阿華","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-27","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、Abby、思佳","bk":"","c":null,"a":null,"s":false},{"d":"2023-03-20","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、Abby、阿俊、阿華、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-16","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-13","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-03-08","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、娟","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-06","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-27","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、阿華、阿信、芝芝、Tina","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-24","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-20","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、娟","bk":"","c":null,"a":null,"s":true},{"d":"2023-02-14","t":"04:30","y":2023,"b":"錢櫃","f":"思佳","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-13","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、思佳","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-08","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-01-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、思佳","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-25","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian、微風、李鴨鴨、熊熊、雙雙","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-24","t":"23:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-24","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian、小花椒、千歲 badly 七寶安排牛小排爛","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-23","t":"21:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-21","t":"23:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-01-19","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、Brian、Snowwhite talk 胖哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-16","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、靜 (小靜)、阿華","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-11","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、乃乃","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-09","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2023-01-05","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-31","t":"21:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝、阿聰","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-30","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝、阿華pay","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-27","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-22","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝 talk w/ 阿華","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-18","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-15","t":"01:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"尤菈","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-14","t":"23:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-13","t":"23:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-10","t":"23:00","y":2022,"b":"Fusion Bar music \u0026 drinks","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-09","t":"23:00","y":2022,"b":"Fusion Bar music \u0026 drinks","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-06","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-04","t":"01:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-03","t":"23:00","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-01","t":"23:00","y":2022,"b":"甘ma店美式運動酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-30","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-25","t":"02:00","y":2022,"b":"Insomnia 酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-24","t":"23:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-24","t":"22:00","y":2022,"b":"洛克仕音樂餐酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-23","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-20","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-18","t":"02:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-18","t":"01:30","y":2022,"b":"Insomnia 酒館","f":"","h":"芽芽、舒舒","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-17","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-11","t":"02:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"尤菈、Lin、婷婷、Winnie","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-10","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-06","t":"02:00","y":2022,"b":"大帝國舞廳","f":"Brian 凱兒、熊熊、心喬、涵涵","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-06","t":"00:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-05","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-04","t":"01:00","y":2022,"b":"大帝國舞廳","f":"Brian w/ 胡椒、米恩、凱兒、小蝦米、雨薇、熊熊","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-03","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-31","t":"02:00","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"yuri尤菈","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-30","t":"21:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-28","t":"03:00","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-28","t":"00:00","y":2022,"b":"失眠","f":"阿輝、芽芽、舒舒、圓圓、恩恩","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-27","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-20","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-15","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-11","t":"21:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝、Amy 生日","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-09","t":"22:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-07","t":"01:00","y":2022,"b":"句點 四維路","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-06","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-30","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-09-29","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-22","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝 dart w/ Amy","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-17","t":"00:30","y":2022,"b":"bistro 句點 高雄四維路","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-09-16","t":"22:00","y":2022,"b":"甘ma店美式運動酒吧","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-11","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-09","t":"01:00","y":2022,"b":"Pig Style lounge bar","f":"阿輝、多多、詩詩","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-08","t":"22:00","y":2022,"b":"La Face Bar","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-31","t":"22:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝 unhappy for play card","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-24","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-08-18","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-13","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-11","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-06","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-04","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-29","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-27","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、小莫","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-21","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝 only 琪姐","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-14","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-07","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝 only 絲絲","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-02","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-06-30","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-06-25","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-06-04","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-06-02","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-28","t":"02:30","y":2022,"b":"豪格會館","f":"藍色海灣\u0027s","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-27","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-21","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-17","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、布袋阿吉生日","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-13","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-10","t":"23:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-05-06","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-30","t":"23:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-04-27","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-20","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-16","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-04-14","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-08","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-04-02","t":"01:00","y":2022,"b":"大帝國舞廳","f":"Brian--大紅豆、凱兒","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-01","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-03-25","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-03-18","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-03-11","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-03-04","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-25","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-18","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"念念、阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-11","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、headache","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-05","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-05","t":"03:00","y":2022,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-04","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-02-02","t":"21:45","y":2022,"b":"金芭黎大舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-31","t":"05:00","y":2022,"b":"壹殿緣 高雄市新興區復興二路260號7樓","f":"Brian、阿翔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-31","t":"03:00","y":2022,"b":"disco","f":"Brian、阿翔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-30","t":"22:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-29","t":"03:40","y":2022,"b":"大帝國舞廳","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-28","t":"23:10","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-26","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-22","t":"21:00","y":2022,"b":"洛克仕音樂餐酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-21","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-19","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"念念、Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-15","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-12","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-07","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-31","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-25","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-22","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-13","t":"02:00","y":2021,"b":"錢櫃","f":"阿輝、念念、澤聖、咪咪","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-12","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-11","t":"23:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-12-04","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-01","t":"23:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、小郭、念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-01","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-11-28","t":"23:00","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-27","t":"00:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-26","t":"21:30","y":2021,"b":"砵蘭街Portland Street","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-24","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-11-17","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-13","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-11-10","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、talk  念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-05","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-30","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-27","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-24","t":"22:30","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-23","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-16","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-10-08","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝 for birthday-借錢event","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-02","t":"21:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-25","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-19","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-18","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-16","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-09-11","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-08","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-09-04","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-09-01","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-08-28","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-08-25","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-08-20","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-05-11","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-28","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-25","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌、阿茂","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-20","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-14","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-07","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-03","t":"00:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-29","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-28","t":"21:30","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-20","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-17","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-11","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-06","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-28","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-22","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-16","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-14","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-02-10","t":"01:00","y":2021,"b":"Cares 時尚音樂酒館","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-09","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-06","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-04","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-27","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-20","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-13","t":"22:10","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝 pipe7","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-10","t":"21:30","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-07","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-31","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-26","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、pipe9、cuba cigar","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-24","t":"22:00","y":2020,"b":"(未標記地點)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-21","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-16","t":"22:00","y":2020,"b":"Cares 時尚音樂酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-09","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-03","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、寶哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-02","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-11-24","t":"22:00","y":2020,"b":"(未標記地點)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-11-12","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-11-05","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-22","t":"22:00","y":2020,"b":"(未標記地點)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-14","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、小寶","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-03","t":"00:00","y":2020,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-02","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-01","t":"02:00","y":2020,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-30","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-26","t":"21:30","y":2020,"b":"香水外灘會館","f":"超人、宏一、喜哥、junior","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-23","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-16","t":"21:00","y":2020,"b":"宅克斯 ZZyZx Bar","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-12","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Joanne、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-09","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Joanne、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-02","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-08-31","t":"21:00","y":2020,"b":"多那之高雄一心門市","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-08-28","t":"22:00","y":2020,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-08-18","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-08-11","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-08-06","t":"22:00","y":2020,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-30","t":"22:30","y":2020,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-25","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-07-23","t":"21:30","y":2020,"b":"home party","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-16","t":"21:30","y":2020,"b":"多那之","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-13","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-07-09","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-07-02","t":"21:36","y":2020,"b":"ZZyZx","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-06-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-06-25","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-23","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-20","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Ray、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-17","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-13","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔 for birthday","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-07","t":"23:00","y":2020,"b":"Vivi 音樂酒吧","f":"Brian、阿彥、冷冷、小黑","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-05","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-01","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-29","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-23","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-14","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-10","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-09","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-08","t":"21:00","y":2020,"b":"悅聖","f":"Will、林總","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-07","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-31","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-26","t":"22:00","y":2020,"b":"悅聖","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-23","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-14","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-12","t":"21:00","y":2020,"b":"樂聖","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-12","t":"00:00","y":2020,"b":"五樓會館","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-07","t":"21:30","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-07","t":"01:15","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-05","t":"21:00","y":2020,"b":"樂聖","f":"Will、燕子","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-03","t":"22:30","y":2020,"b":"(未標記地點)","f":"Tiger","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-29","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-24","t":"00:30","y":2020,"b":"金鼎軒精品會館","f":"Brian","h":"","bk":"","c":null,"a":9000,"s":false},{"d":"2020-02-23","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian、念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-22","t":"00:30","y":2020,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-21","t":"21:00","y":2020,"b":"意難忘 旗楠路","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-02-20","t":"21:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-17","t":"21:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-13","t":"21:30","y":2020,"b":"二樓","f":"Tiger","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-12","t":"21:00","y":2020,"b":"伯爵","f":"Will\u0027s 廠商","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-29","t":"21:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-27","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-25","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-24","t":"22:30","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-19","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-16","t":"21:00","y":2020,"b":"樂聖","f":"Will、林立、李光復","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-15","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-13","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-10","t":"22:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-08","t":"22:30","y":2020,"b":"2樓","f":"Tiger、阿誠","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-04","t":"01:00","y":2020,"b":"金巴黎","f":"Will、莆仔、阿凱","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-03","t":"22:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-01","t":"00:30","y":2020,"b":"CEO","f":"Tiger、Will、阿強","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-31","t":"23:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-25","t":"22:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-19","t":"21:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-10","t":"21:30","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-11-30","t":"22:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-11-20","t":"22:00","y":2019,"b":"(未標記地點)","f":"Will","h":"","bk":"","c":null,"a":5000,"s":false},{"d":"2019-11-16","t":"22:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-11-01","t":"21:30","y":2019,"b":"5樓","f":"Will、Banny","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-31","t":"23:00","y":2019,"b":"9","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-30","t":"22:00","y":2019,"b":"ZZyzx","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-26","t":"21:00","y":2019,"b":"Shamrock","f":"Will、Ray","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-23","t":"21:30","y":2019,"b":"9","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-10-23","t":"00:00","y":2019,"b":"金巴黎","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-22","t":"22:00","y":2019,"b":"Shamrock","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-18","t":"22:30","y":2019,"b":"5樓","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-17","t":"22:30","y":2019,"b":"Cares 時尚音樂酒館","f":"Will、東哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-17","t":"21:30","y":2019,"b":"Shamrock","f":"Will、東哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-15","t":"22:00","y":2019,"b":"Cares 時尚音樂酒館","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-15","t":"21:00","y":2019,"b":"Shamock","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-10","t":"21:00","y":2019,"b":"Shamrock","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-09","t":"22:30","y":2019,"b":"5樓","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-09","t":"21:30","y":2019,"b":"(未標記地點)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-01","t":"21:00","y":2019,"b":"Piggy Bar 豬頭酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-09-27","t":"22:30","y":2019,"b":"5樓","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-14","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、Brian、Ray","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-13","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-12","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Brian、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-10","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-07","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-31","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-24","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-23","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-19","t":"23:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、阿讓","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-16","t":"22:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-10","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-08","t":"22:00","y":2019,"b":"香水外灘會館","f":"超人、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-25","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-13","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-08","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"小璇","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-05","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、Ray","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-29","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-21","t":"21:00","y":2019,"b":"(未標記地點)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-15","t":"22:00","y":2019,"b":"(未標記地點)","f":"超人、成哥、喜哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-15","t":"21:00","y":2019,"b":"(未標記地點)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-14","t":"21:00","y":2019,"b":"(未標記地點)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-12","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-05","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-01","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-05-28","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-05-17","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-04-19","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-03-12","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-03-09","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、Ray、蒲仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-03-08","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-07","t":"22:00","y":2019,"b":"in the bar","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-07","t":"00:30","y":2019,"b":"五樓會館","f":"Brian、Will、黑熊","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-04","t":"01:00","y":2019,"b":"5樓","f":"阿輝、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-03","t":"23:00","y":2019,"b":"ZZyZx Bar And Grill","f":"阿輝、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-02","t":"22:20","y":2019,"b":"ZZyZx restaurant and bar\n802台灣高雄市高雄市成功一路234號","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-02-01","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-30","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-26","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-25","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-22","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-19","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-11","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-31","t":"21:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-25","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-22","t":"21:00","y":2018,"b":"香水外灘會館","f":"文藻同學","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-07","t":"21:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Ray、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-04","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-01","t":"21:00","y":2018,"b":"(未標記地點)","f":"超人、Will、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-11-24","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Ray、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-11-17","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-31","t":"22:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-25","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-19","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-17","t":"23:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌、麒麟","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-15","t":"22:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-12","t":"23:00","y":2018,"b":"香水外灘會館","f":"Bernard","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-28","t":"22:00","y":2018,"b":"MoneyC Pub","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2018-09-27","t":"21:15","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-23","t":"00:00","y":2018,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-22","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-21","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、小天","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-12","t":"21:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-07","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-04","t":"23:00","y":2018,"b":"goodman bar","f":"Jack","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-04","t":"21:45","y":2018,"b":"新竹悅酒坊","f":"Jack","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-01","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-29","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-24","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-23","t":"21:20","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-18","t":"21:30","y":2018,"b":"香水外灘會館","f":"超人、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-17","t":"21:30","y":2018,"b":"香水沙灘會館","f":"畯勝、Brian、宏一、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-16","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-15","t":"01:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-14","t":"22:00","y":2018,"b":"七星會館","f":"Will、Banny、Andy","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-14","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2018-08-13","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-11","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-11","t":"01:00","y":2018,"b":"香水外灘會館","f":"畯勝、Will、永超、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-10","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌、畯勝、永超、宏一、Joan","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-06","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false}]};
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-// Theme toggle
-const root = document.documentElement;
-const themeBtn = document.getElementById('themeBtn');
-function applyTheme(t) {
-  root.setAttribute('data-theme', t);
-  themeBtn.textContent = t === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
-  try { localStorage.setItem('sam_bar_theme', t); } catch (e) {}
-}
-try {
-  const saved = localStorage.getItem('sam_bar_theme');
-  if (saved === 'light' || saved === 'dark') applyTheme(saved);
-} catch (e) {}
-themeBtn.addEventListener('click', () => {
-  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-});
-document.getElementById('printBtn').addEventListener('click', () => {
-  showLimit = DATA.events.length;
-  renderTable();
-  window.print();
-});
+  <script>
+    (function () {
+      const EMAIL = "jamlu3615@gmail.com";
+      const PHONE = "0989-352-755";
 
-// Tabs
-function switchTab(tabId) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
-}
-document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      /* Toast helper */
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      }
 
-// Escape HTML
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+      /* Copy helper */
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (e) {
+          showToast("請手動複製：" + text);
+        }
+        document.body.removeChild(ta);
+      }
 
-// 1. KPI Cards
-const m = DATA.meta;
-const peakYr = DATA.years.reduce((a, b) => b.total > a.total ? b : a, DATA.years[0]);
-document.getElementById('kpiGrid').innerHTML = `
-  <div class="kpi-card">
-    <div class="kpi-label">🥃 九年總場次 (2018–2026)</div>
-    <div class="kpi-value">${m.totalVisits} 場</div>
-    <div class="kpi-sub">年均 ${(m.totalVisits / 9).toFixed(1)} 場｜巔峰 ${peakYr.year} 年 (${peakYr.total} 場)</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-label">🍸 累計走訪酒吧</div>
-    <div class="kpi-value">${m.uniqueBars} 間</div>
-    <div class="kpi-sub">最常去：${esc(DATA.topBars[0].name)} (${DATA.topBars[0].total} 場)</div>
-  </div>
-  <div class="kpi-card solo">
-    <div class="kpi-label">🧘 近兩年獨飲比例 (2025–2026)</div>
-    <div class="kpi-value">${m.recent2SoloPct}%</div>
-    <div class="kpi-sub">共 ${m.recent2Visits} 場全數 1 人獨自享受雪茄與調酒</div>
-  </div>
-  <div class="kpi-card host">
-    <div class="kpi-label">🍾 記錄瓶數與費用</div>
-    <div class="kpi-value">${m.totalCupsSum} 瓶</div>
-    <div class="kpi-sub">${m.totalCupsCnt} 場均 ${m.avgCups} 瓶｜帳單 ${m.totalAmtCnt} 場計 NT$ ${m.totalAmtSum.toLocaleString()}</div>
-  </div>
-`;
+      /* Theme toggle */
+      const themeBtn = document.getElementById("themeBtn");
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "☀️ 淺色模式" : "🌙 深色模式";
+        try { localStorage.setItem("sam_card_theme", theme); } catch (e) {}
+      }
+      const savedTheme = (() => { try { return localStorage.getItem("sam_card_theme"); } catch (e) { return null; } })();
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
 
-// 2. Yearly Stacked Chart
-const maxYr = Math.max(...DATA.years.map(y => y.total));
-const yrChart = document.getElementById('yrChart');
-DATA.years.forEach(y => {
-  const soloH = Math.round((y.solo / maxYr) * 165);
-  const friendH = Math.round((y.friends / maxYr) * 165);
-  const soloPct = y.total ? Math.round((y.solo / y.total) * 100) : 0;
-  const col = document.createElement('div');
-  col.className = 'yr-col';
-  col.title = `${y.year} 年：總計 ${y.total} 場（好友 ${y.friends}｜獨飲 ${y.solo}，獨飲 ${soloPct}%）`;
-  col.innerHTML = `
-    <div class="yr-total">${y.total}</div>
-    <div class="yr-stack">
-      <div class="seg-solo" style="height:${soloH}px"></div>
-      <div class="seg-friend" style="height:${friendH}px"></div>
-    </div>
-    <div class="yr-label">${y.year}</div>
-    <div class="yr-pct">${soloPct}%獨</div>
-  `;
-  col.addEventListener('click', () => {
-    document.getElementById('yearSelect').value = String(y.year);
-    document.getElementById('barSelect').value = '';
-    document.getElementById('searchInput').value = '';
-    currentMode = 'all';
-    updateChips();
-    showLimit = 100;
-    renderTable();
-    switchTab('records');
-  });
-  yrChart.appendChild(col);
-});
+      /* Print / PDF */
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
 
-const early = DATA.years.filter(y => y.year <= 2023);
-const earlyFriends = early.reduce((s, y) => s + y.friends, 0);
-const earlyTotal = early.reduce((s, y) => s + y.total, 0);
-const yr2024 = DATA.years.find(y => y.year === 2024);
-document.getElementById('storyBox').innerHTML = `
-  <strong>✨ 數據裡的生活軌跡：</strong>
-  2018–2023 年間，有 <strong>${Math.round(earlyFriends / earlyTotal * 100)}%</strong>（${earlyFriends}/${earlyTotal} 場）是與阿輝、Will、Brian 等好友揪團暢飲；
-  <strong>2024 年</strong>成為黃金轉折點（獨飲暴增至 ${Math.round(yr2024.solo / yr2024.total * 100)}%）；
-  到了 <strong>2025–2026 年</strong>，徹底切換為 <strong>100% 獨自品飲雪茄與聽歌聊天</strong> 的慢生活節奏！
-`;
+      /* Tabs */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      function activateTab(tabName) {
+        tabBtns.forEach((b) => {
+          const isMatch = b.dataset.tab === tabName;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", String(isMatch));
+        });
+        tabPanels.forEach((p) => p.classList.toggle("active", p.id === "panel-" + tabName));
+      }
+      tabBtns.forEach((btn) => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
 
-// 3. DOW Chart
-const dowNames = ['週日','週一','週二','週三','週四','週五','週六'];
-const maxDow = Math.max(...DATA.dow);
-const dowChart = document.getElementById('dowChart');
-let peakDowIdx = 0;
-DATA.dow.forEach((cnt, idx) => {
-  if (cnt > DATA.dow[peakDowIdx]) peakDowIdx = idx;
-  const h = Math.round((cnt / maxDow) * 115);
-  const el = document.createElement('div');
-  el.className = 'dow-col';
-  el.innerHTML = `
-    <div class="dow-num">${cnt}</div>
-    <div class="dow-bar" style="height:${h}px"></div>
-    <div class="dow-lbl">${dowNames[idx]}</div>
-  `;
-  dowChart.appendChild(el);
-});
-document.getElementById('dowNote').innerHTML = `最常在 <strong>${dowNames[peakDowIdx]}</strong> 出沒（${DATA.dow[peakDowIdx]} 場），呈現週間下班或收工後固定小酌放鬆的節奏。`;
+      document.getElementById("jumpDemoBtn").addEventListener("click", () => {
+        activateTab("portfolio");
+        document.getElementById("panel-portfolio").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
 
-// 4. Top Bars List
-const barsList = document.getElementById('barsList');
-const validBars = DATA.topBars.filter(b => b.name !== '(未標記地點)').slice(0, 18);
-const maxBar = validBars[0] ? validBars[0].total : 1;
-validBars.forEach((b, i) => {
-  const fW = (b.friends / maxBar) * 100;
-  const sW = (b.solo / maxBar) * 100;
-  const row = document.createElement('div');
-  row.className = 'hbar-row';
-  row.innerHTML = `
-    <div class="hbar-top">
-      <span class="hbar-name">${i+1}. ${esc(b.name)}</span>
-      <span class="hbar-meta"><strong>${b.total} 場</strong>（友 ${b.friends}・獨 ${b.solo}）｜${esc(b.span)}</span>
-    </div>
-    <div class="hbar-track">
-      <div class="hbar-fill-friend" style="width:${fW}%"></div>
-      <div class="hbar-fill-solo" style="width:${sW}%"></div>
-    </div>
-  `;
-  row.addEventListener('click', () => {
-    document.getElementById('barSelect').value = b.name;
-    document.getElementById('yearSelect').value = '';
-    document.getElementById('searchInput').value = '';
-    currentMode = 'all';
-    updateChips();
-    showLimit = 100;
-    renderTable();
-    switchTab('records');
-  });
-  barsList.appendChild(row);
-});
+      /* Bilingual Bio Switcher */
+      const bios = {
+        zh: {
+          html: `<p><strong>盧相驊 Sam Lu｜懂老闆語言的企業營運 × AI 工具實戰夥伴</strong></p>
+                 <p>我和大多數企業主一樣，不是專業程式工程師、也不懂寫代碼；但我擁有超過 15 年實體連鎖、餐飲娛樂、快消貿易與文創通路的經營管理實務，曾任浙江好樂迪（400 人規模）執行董事特助、超級雞車總部專案經理、上海寰香貿易總經理，專注於企業架構整理、SOP 制度建置、門市選址與營運管報，也曾在貿易公司與團隊共同參與品牌授權專案與上海中食展推展。</p>
+                 <p>正因出身經營現場，我更懂得用「實務經驗＋對的工具」替公司內外兼修：<strong>內功面</strong>，早在 2000 年便在不寫程式的情況下運用 Lotus Approach 替公司自建進銷存與人事系統省支出、2011 年於大型企業導入 Evernote 協作，如今結合 2026 AI 工具（硬碟雲端同步打底、Obsidian、Google 分權系統與互動報表）；<strong>外功面</strong>，從 1989 年研究 7-11 POS 行銷效應、在競爭激烈的市場累積對外行銷實戰，到長期深耕成為 <strong>Google Maps 第 8 級在地嚮導（18,390 分）</strong>，兼具營運總監與第一線消費者的雙重視角，協助中小企業與店家用最務實的方式把管理與行銷都變得清晰好上手。</p>`,
+          plain: "盧相驊 Sam Lu｜懂老闆語言的企業營運 × AI 工具實戰夥伴\n我和大多數老闆一樣，不是專業程式工程師、也不懂寫代碼；但我有超過 15 年實體連鎖、餐飲與貿易營運實務，內功面從 2000 年用 Lotus Approach 自建進銷存與人事系統省支出、2011 年導入企業知識庫，升級至 2026 硬碟雲端同步與 AI 互動報表；外功面從 1989 年研究 7-11 POS 行銷效應到成為 Google Maps 第 8 級在地嚮導（18,390 分），幫中小企業與店家把管理與行銷都變得清晰好上手。聯絡電話：0989-352-755"
+        },
+        en: {
+          html: `<p><strong>Sam Lu | Business Operations Partner &amp; Practical AI Workflow Advisor</strong></p>
+                 <p>Like most business owners, I'm not a software engineer and I don't write code—I speak the language of real-world management, P&amp;L, and daily operations. With 15+ years across 400+ staff hospitality chains, F&amp;B headquarters, and trading company operations (building SOPs, workflows, and KPI reporting alongside cross-functional teams), I understand the exact pressures executives face.</p>
+                 <p>From studying 7-Eleven POS marketing effects in 1989 and building in-house inventory &amp; HR systems in Lotus Approach in 2000, to earning Google Maps Local Guide Level 8 (18,390 pts) and deploying 2026 no-code AI workflows (Obsidian, Google Workspace, and standalone interactive dashboards), I help SMEs and local shops bridge operations and marketing without the tech jargon.</p>`,
+          plain: "Sam Lu | Business Operations Partner & Practical AI Workflow Advisor\nLike most business owners, I'm not a software engineer and I don't write code—I speak the language of real-world management, P&L, and operations. With 15+ years in 400+ staff chains, F&B headquarters, and trading operations, a 25-year no-code systems track record (since Lotus Approach in 2000), and Google Maps Local Guide Level 8 local-market insight, I help SMEs turn messy workflows into clear systems without tech jargon. Tel: 0989-352-755"
+        }
+      };
+      let currentLang = "zh";
+      const bioContent = document.getElementById("bioContent");
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentLang = btn.dataset.lang;
+          document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          bioContent.innerHTML = bios[currentLang].html;
+        });
+      });
+      document.getElementById("copyBioBtn").addEventListener("click", () => {
+        copyText(bios[currentLang].plain, currentLang === "zh" ? "已複製中文專業簡介！" : "English bio copied!");
+      });
 
-// 5. People Leaderboards
-function renderPeopleList(containerId, list, fillClass) {
-  const el = document.getElementById(containerId);
-  const maxV = list[0] ? list[0].count : 1;
-  list.slice(0, 15).forEach((p, i) => {
-    const w = Math.max(4, (p.count / maxV) * 100);
-    const row = document.createElement('div');
-    row.className = 'hbar-row';
-    row.innerHTML = `
-      <div class="hbar-top">
-        <span class="hbar-name">${i+1}. ${esc(p.name)}</span>
-        <span class="hbar-meta"><strong>${p.count} 次</strong></span>
-      </div>
-      <div class="hbar-track">
-        <div class="${fillClass}" style="width:${w}%"></div>
-      </div>
-    `;
-    row.addEventListener('click', () => {
-      document.getElementById('searchInput').value = p.name;
-      document.getElementById('yearSelect').value = '';
-      document.getElementById('barSelect').value = '';
-      currentMode = 'all';
-      updateChips();
-      showLimit = 100;
-      renderTable();
-      switchTab('records');
-    });
-    el.appendChild(row);
-  });
-}
-renderPeopleList('friendsList', DATA.topFriends, 'hbar-fill-friend');
-renderPeopleList('hostsList', DATA.topHosts, 'hbar-fill-host');
-renderPeopleList('bookedList', DATA.topBooked, 'hbar-fill-book');
+      /* Interactive Live Mini-Dashboard Demo */
+      const demos = {
+        fnb: {
+          kpis: [
+            { label: "單店月營收（模擬）", val: "NT$ 128 萬", note: "較上月 +11.4%" },
+            { label: "食材＋人事佔比", val: "56.2%", note: "優於警戒線 60%" },
+            { label: "預估月淨利率", val: "18.5%", note: "健康獲利區間" }
+          ],
+          bars: [
+            { name: "尖峰晚間餐期", pct: 86 },
+            { name: "酒水高毛利品項", pct: 72 },
+            { name: "外帶與異業合作", pct: 48 },
+            { name: "平日午間翻桌率", pct: 34 }
+          ],
+          insight: "💡 營運老將診斷範例：平日午間產能偏低但酒水毛利極佳，建議推出「商業簡餐＋高毛利飲品加購」並以單頁 LINE 電子菜單推播周邊商辦，無須增加額外人事成本。"
+        },
+        cases: {
+          kpis: [
+            { label: "追蹤中重要案件", val: "8 件", note: "全部綁定到期提醒" },
+            { label: "本週待回覆窗口", val: "3 筆", note: "已自動撈取行事曆" },
+            { label: "憑證與文件歸檔率", val: "100%", note: "零斷圖・手機可查" }
+          ],
+          bars: [
+            { name: "合約與授權審核", pct: 92 },
+            { name: "供應商報價比價", pct: 76 },
+            { name: "行政與保險理賠", pct: 64 },
+            { name: "新年度預算重整", pct: 40 }
+          ],
+          insight: "💡 自動化追蹤效益範例：過往散落在 LINE、Gmail 與手機相簿的案件憑證，透過 Obsidian＋Google 行事曆每週自動彙整，每週至少省下 4 小時人工翻找時間。"
+        },
+        wine: {
+          kpis: [
+            { label: "品酒會報名達成率", val: "95%", note: "38 / 40 席已額滿" },
+            { label: "單客平均客單價", val: "NT$ 2,400", note: "含現場購酒轉換" },
+            { label: "預估活動淨利", val: "NT$ 46,800", note: "毛利率 51.3%" }
+          ],
+          bars: [
+            { name: "老客熟齡推薦", pct: 82 },
+            { name: "現場搭餐酒加購", pct: 68 },
+            { name: "企業主包桌預訂", pct: 55 },
+            { name: "新客線上報名", pct: 38 }
+          ],
+          insight: "💡 活動策展洞察範例：熟齡高客單聚會最吃「邀請頁質感與信任感」，搭配一頁式互動酒單與會後 LINE 專屬回購連結，最容易把單次體驗轉成長期 VIP。"
+        }
+      };
 
-// 6. Records Table & Filters
-const yearSelect = document.getElementById('yearSelect');
-[...DATA.years].reverse().forEach(y => {
-  const opt = document.createElement('option');
-  opt.value = String(y.year);
-  opt.textContent = `${y.year} 年 (${y.total} 場)`;
-  yearSelect.appendChild(opt);
-});
-const barSelect = document.getElementById('barSelect');
-const allBarNames = [...new Set(DATA.events.map(e => e.b))].sort((a,b) => a.localeCompare(b, 'zh-Hant'));
-// Put top bars first
-const barCountsMap = {};
-DATA.events.forEach(e => { barCountsMap[e.b] = (barCountsMap[e.b] || 0) + 1; });
-allBarNames.sort((a,b) => (barCountsMap[b] || 0) - (barCountsMap[a] || 0));
-allBarNames.forEach(bn => {
-  const opt = document.createElement('option');
-  opt.value = bn;
-  opt.textContent = `${bn} (${barCountsMap[bn]} 場)`;
-  barSelect.appendChild(opt);
-});
+      function renderDemo(key) {
+        const d = demos[key];
+        document.getElementById("demoKpis").innerHTML = d.kpis.map((k) => `
+          <div class="demo-kpi">
+            <div class="demo-kpi-label">${k.label}</div>
+            <div class="demo-kpi-val">${k.val}</div>
+            <div class="demo-kpi-note">${k.note}</div>
+          </div>
+        `).join("");
 
-let currentMode = 'all';
-let showLimit = 60;
-const searchInput = document.getElementById('searchInput');
+        document.getElementById("demoBars").innerHTML = d.bars.map((b) => `
+          <div class="bar-row">
+            <span>${b.name}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%"></div></div>
+            <span class="bar-num">${b.pct}%</span>
+          </div>
+        `).join("");
 
-function updateChips() {
-  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.mode === currentMode));
-}
-document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
-  currentMode = c.dataset.mode;
-  showLimit = 60;
-  updateChips();
-  renderTable();
-}));
-searchInput.addEventListener('input', () => { showLimit = 60; renderTable(); });
-yearSelect.addEventListener('change', () => { showLimit = 60; renderTable(); });
-barSelect.addEventListener('change', () => { showLimit = 60; renderTable(); });
-document.getElementById('resetBtn').addEventListener('click', () => {
-  searchInput.value = '';
-  yearSelect.value = '';
-  barSelect.value = '';
-  currentMode = 'all';
-  showLimit = 60;
-  updateChips();
-  renderTable();
-});
+        document.getElementById("demoInsight").textContent = d.insight;
+      }
 
-function renderTable() {
-  const q = searchInput.value.trim().toLowerCase();
-  const yr = yearSelect.value;
-  const bar = barSelect.value;
+      document.querySelectorAll(".demo-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".demo-chip").forEach((c) => c.classList.toggle("active", c === chip));
+          renderDemo(chip.dataset.demo);
+        });
+      });
+      renderDemo("fnb");
 
-  const filtered = DATA.events.filter(e => {
-    if (yr && String(e.y) !== yr) return false;
-    if (bar && e.b !== bar) return false;
-    if (currentMode === 'friends' && e.s) return false;
-    if (currentMode === 'solo' && !e.s) return false;
-    if (currentMode === 'cups' && e.c == null) return false;
-    if (currentMode === 'amount' && e.a == null) return false;
-    if (q) {
-      const hay = `${e.d} ${e.b} ${e.f} ${e.h} ${e.bk}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+      /* Pain-point Matcher */
+      const matches = {
+        quick: {
+          title: "✅ 推薦起點：方案 1「敲門磚・數位基本功打底／報表互動化」（NT$ 3,600 – 8,000）",
+          desc: "先別急著上複雜軟體！我們從最務實的基本功開始：幫你把硬碟資料夾理順、建立 Google 雲端電腦／手機自動同步，或挑一份最亂的報表 2 天做成手機互動頁，打通地基後，後續接任何 AI 工具都事半功倍。"
+        },
+        hub: {
+          title: "✅ 推薦起點：方案 2「老闆的 AI 行政中樞（7 天建置包）」（NT$ 15,000 – 30,000）",
+          desc: "直接幫你把 Google 行事曆、雲端硬碟與 Obsidian 串起來，並把凌亂的舊 Evernote 或檔案做一次大掃除，7 天後交付一套你自己也輕鬆維護的數位秘書系統。"
+        },
+        project: {
+          title: "✅ 推薦起點：方案 3「互動品牌頁／Google 商家門面外功健檢」（NT$ 8,000 – 25,000）",
+          desc: "不用花大錢養網站或盲目買廣告。結合 Google Maps 第 8 級在地嚮導的消費者眼力與實體營運經驗，3–5 天幫你健檢商家門面並產出 LINE 秒開的互動菜單／型錄頁。"
+        },
+        coo: {
+          title: "✅ 推薦起點：方案 4「兼職總經理特助（Fractional COO 月顧問）」（NT$ 25,000 – 50,000／月）",
+          desc: "先安排一次 90 分鐘營運體質健檢；確認雙方合拍後，改採每週 1 次固定會議模式，幫你把部門 KPI、門市 SOP 與 AI 管報工具一步步穩固起來。"
+        }
+      };
 
-  const sumCups = filtered.reduce((s, e) => s + (e.c || 0), 0);
-  const cntCups = filtered.filter(e => e.c != null).length;
-  const sumAmt = filtered.reduce((s, e) => s + (e.a || 0), 0);
-  const cntAmt = filtered.filter(e => e.a != null).length;
+      function applyMatch(key) {
+        const m = matches[key];
+        document.getElementById("matcherResult").innerHTML = `<h4>${m.title}</h4><p>${m.desc}</p>`;
+        document.querySelectorAll(".service-card").forEach((card) => {
+          card.classList.toggle("recommended", card.dataset.service === key);
+        });
+      }
+      document.querySelectorAll(".matcher-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".matcher-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          applyMatch(btn.dataset.match);
+        });
+      });
+      applyMatch("quick");
 
-  document.getElementById('tableCountHint').textContent = `符合 ${filtered.length} / ${DATA.events.length} 場`;
-  document.getElementById('filterSummary').innerHTML = `
-    <span>篩選結果：<strong>${filtered.length}</strong> 場</span>
-    <span>🍾 記錄瓶數：<strong>${sumCups}</strong> 瓶 (${cntCups} 場)｜💰 記錄金額：<strong>NT$ ${sumAmt.toLocaleString()}</strong> (${cntAmt} 場)</span>
-  `;
+      /* Email / Phone copy & vCard download */
+      [document.getElementById("copyEmailBtn"), document.getElementById("copyEmailBtn2")].forEach((el) => {
+        el.addEventListener("click", () => copyText(EMAIL, "已複製 Email：" + EMAIL));
+      });
+      document.getElementById("copyPhoneBtn").addEventListener("click", () => copyText(PHONE, "已複製電話：" + PHONE));
 
-  const slice = filtered.slice(0, showLimit);
-  const tbody = document.getElementById('recordsBody');
-  tbody.innerHTML = slice.map(e => {
-    let peopleHtml = '';
-    if (e.f) {
-      e.f.split('、').forEach(p => { peopleHtml += `<span class="tag tag-f">w/ ${esc(p)}</span>`; });
-    } else {
-      peopleHtml += `<span class="tag tag-solo">獨飲</span>`;
-    }
-    if (e.h) {
-      e.h.split('、').forEach(p => { peopleHtml += `<span class="tag tag-h">${esc(p)}</span>`; });
-    }
-    if (e.bk) {
-      peopleHtml += `<span class="tag tag-bk">訂:${esc(e.bk)}</span>`;
-    }
-    const cupsStr = e.c != null ? `${e.c} 瓶` : '—';
-    const amtStr = e.a != null ? `$${e.a.toLocaleString()}` : '—';
-    return `<tr>
-      <td class="dt-cell">${esc(e.d)} ${esc(e.t)}</td>
-      <td><strong>${esc(e.b)}</strong></td>
-      <td>${peopleHtml}</td>
-      <td class="num">${cupsStr}</td>
-      <td class="num">${amtStr}</td>
-    </tr>`;
-  }).join('');
+      function downloadVCard() {
+        const vcf = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:盧;相驊;;;",
+          "FN:盧相驊 Sam Lu",
+          "TITLE:懂老闆語言的企業營運 × AI 工具實戰夥伴",
+          "TEL;TYPE=CELL,VOICE:" + PHONE,
+          "EMAIL;TYPE=INTERNET:" + EMAIL,
+          "NOTE:非工程師・不懂代碼，15年實體連鎖營運實務×25年免寫程式工具降本×Google Maps第8級在地嚮導，幫老闆打通內外功",
+          "END:VCARD"
+        ].join("\r\n");
+        const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "SamLu_數位名片.vcf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("已下載 Sam 的電子名片 (.vcf)！");
+      }
+      document.getElementById("downloadVcfBtn").addEventListener("click", downloadVCard);
+      document.getElementById("downloadVcfBtn2").addEventListener("click", downloadVCard);
 
-  const loadWrap = document.getElementById('loadMoreWrap');
-  if (filtered.length > showLimit) {
-    loadWrap.innerHTML = `<button class="btn" id="loadMoreBtn" type="button">顯示更多（目前 ${slice.length} / ${filtered.length} 場）</button>
-      <button class="btn" id="showAllBtn" type="button" style="margin-left:8px;">展開全部 ${filtered.length} 場</button>`;
-    document.getElementById('loadMoreBtn').addEventListener('click', () => { showLimit += 100; renderTable(); });
-    document.getElementById('showAllBtn').addEventListener('click', () => { showLimit = filtered.length; renderTable(); });
-  } else {
-    loadWrap.innerHTML = '';
-  }
-}
+      /* Persistent checklist */
+      const storageKey = "sam_card_prep_checklist_v1";
+      let savedChecks = {};
+      try { savedChecks = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (e) {}
 
-renderTable();
-</script>
+      document.querySelectorAll("#prepChecklist input[type='checkbox']").forEach((cb) => {
+        const id = cb.dataset.id;
+        if (savedChecks[id]) {
+          cb.checked = true;
+          cb.closest(".check-item").classList.add("checked");
+        }
+        cb.addEventListener("change", () => {
+          savedChecks[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("checked", cb.checked);
+          try { localStorage.setItem(storageKey, JSON.stringify(savedChecks)); } catch (e) {}
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

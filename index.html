@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam 酒吧品飲與社交編年史（2018–2026）</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-elev: #171a21;
+    --bg-card: #1c2029;
+    --bg-soft: #232834;
+    --border: rgba(255,255,255,0.09);
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #f59e0b;
+    --accent-soft: rgba(245,158,11,0.16);
+    --solo: #10b981;
+    --solo-soft: rgba(16,185,129,0.16);
+    --host: #a78bfa;
+    --host-soft: rgba(167,139,250,0.16);
+    --book: #f472b6;
+    --book-soft: rgba(244,114,182,0.16);
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --radius: 14px;
+  }
+  [data-theme="light"] {
+    --bg: #f7f5f0;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-soft: #f1ede4;
+    --border: rgba(17,24,39,0.10);
+    --text: #1c1917;
+    --text-muted: #57534e;
+    --accent: #b45309;
+    --accent-soft: rgba(180,83,9,0.12);
+    --solo: #047857;
+    --solo-soft: rgba(4,120,87,0.12);
+    --host: #6d28d9;
+    --host-soft: rgba(109,40,217,0.10);
+    --book: #be185d;
+    --book-soft: rgba(190,24,93,0.10);
+    --shadow: 0 6px 20px rgba(28,25,23,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 48px;
+    transition: background 0.25s, color 0.25s;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 24px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .title-wrap h1 {
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subtitle {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .badge-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+  .kpi-value { font-size: 1.7rem; font-weight: 800; margin: 4px 0 2px; color: var(--accent); }
+  .kpi-card.solo .kpi-value { color: var(--solo); }
+  .kpi-card.host .kpi-value { color: var(--host); }
+  .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .tab-btn {
+    flex: 1 1 140px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--bg-soft); }
+  .tab-btn.active { background: var(--accent); color: #111; }
+  [data-theme="light"] .tab-btn.active { color: #fff; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Cards & Layout */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-hint { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+  .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Yearly Stacked Chart */
+  .legend { display: flex; gap: 16px; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; flex-wrap: wrap; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .yr-chart {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 8px;
+    align-items: end;
+    height: 230px;
+    padding: 12px 4px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .yr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .yr-col:hover { transform: translateY(-3px); }
+  .yr-total { font-size: 0.78rem; font-weight: 800; margin-bottom: 5px; color: var(--text); }
+  .yr-stack {
+    width: 100%;
+    max-width: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-radius: 7px 7px 3px 3px;
+    overflow: hidden;
+    background: var(--bg-soft);
+  }
+  .seg-solo { background: var(--solo); transition: height 0.3s; }
+  .seg-friend { background: var(--accent); transition: height 0.3s; }
+  .yr-label { font-size: 0.8rem; font-weight: 700; margin-top: 8px; color: var(--text-muted); }
+  .yr-pct { font-size: 0.7rem; color: var(--solo); font-weight: 700; }
+
+  /* Horizontal Bars */
+  .hbar-list { display: flex; flex-direction: column; gap: 9px; }
+  .hbar-row {
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 9px;
+    transition: background 0.15s;
+  }
+  .hbar-row:hover { background: var(--bg-soft); }
+  .hbar-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.86rem; margin-bottom: 4px; gap: 8px; }
+  .hbar-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hbar-meta { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; }
+  .hbar-track { height: 10px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; display: flex; }
+  .hbar-fill-friend { background: var(--accent); height: 100%; }
+  .hbar-fill-solo { background: var(--solo); height: 100%; }
+  .hbar-fill-host { background: var(--host); height: 100%; }
+  .hbar-fill-book { background: var(--book); height: 100%; }
+
+  /* DOW Chart */
+  .dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 165px; padding-top: 10px; }
+  .dow-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .dow-bar { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--accent), #d97706); }
+  .dow-num { font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
+  .dow-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+
+  /* Story Callout */
+  .story-box {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--solo-soft);
+    border-left: 4px solid var(--solo);
+    font-size: 0.87rem;
+  }
+  .merge-box {
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--host-soft);
+    border-left: 4px solid var(--host);
+    font-size: 0.83rem;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  /* Filter Toolbar & Table */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .input, .select {
+    background: var(--bg-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 0.86rem;
+    outline: none;
+  }
+  .input { flex: 1 1 200px; }
+  .input:focus, .select:focus { border-color: var(--accent); }
+  .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .filter-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--bg-soft); font-weight: 700; white-space: nowrap; position: sticky; top: 0; }
+  tr:hover td { background: rgba(245,158,11,0.05); }
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin: 1px 3px 1px 0;
+  }
+  .tag-f { background: var(--accent-soft); color: var(--accent); }
+  .tag-h { background: var(--host-soft); color: var(--host); }
+  .tag-bk { background: var(--book-soft); color: var(--book); }
+  .tag-solo { background: var(--solo-soft); color: var(--solo); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dt-cell { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); font-weight: 600; }
+  .load-more-wrap { text-align: center; margin-top: 14px; }
+
+  footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 24px;
+  }
+
+  /* Print Styles: expand all sections cleanly */
+  @media print {
+    body { background: #fff !important; color: #111 !important; padding: 0; }
+    .actions, .tabs, .toolbar, .chip-bar, .load-more-wrap { display: none !important; }
+    .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+    header, .card, .kpi-card { box-shadow: none !important; border: 1px solid #d1d5db !important; background: #fff !important; color: #111 !important; }
+    .kpi-value, .yr-total { color: #111 !important; }
+    .table-wrap { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-wrap">
+      <h1>🥃 Sam 酒吧品飲與社交編年史</h1>
+      <div class="subtitle">
+        <span class="badge-pill">2018 – 2026 九年完整回顧</span>
+        資料來源：Google Calendar（晚間 21:00 後 drink / cigar / singing 行程）｜更新日期：2026-12-13
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="themeBtn" type="button">☀️ 切換淺色</button>
+      <button class="btn" id="printBtn" type="button">🖨️ 列印 / 存 PDF</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="overview" type="button">📊 九年趨勢</button>
+    <button class="tab-btn" data-tab="bars" type="button">🍸 愛店版圖</button>
+    <button class="tab-btn" data-tab="people" type="button">👥 人物排行榜</button>
+    <button class="tab-btn" data-tab="records" type="button">🔎 完整檢索表</button>
+  </nav>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section class="panel active" id="panel-overview">
+    <div class="grid-2">
+      <div class="card">
+        <h2>歷年場次與獨飲轉型（2018–2026）<span class="card-hint">點擊年份柱狀可跳轉篩選</span></h2>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:var(--accent)"></span>好友同行 (w/)</span>
+          <span class="legend-item"><span class="dot" style="background:var(--solo)"></span>獨自前往 / 品飲</span>
+        </div>
+        <div class="yr-chart" id="yrChart"></div>
+        <div class="story-box" id="storyBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>最常出沒星期分布<span class="card-hint">九年累計 636 場</span></h2>
+        <div class="dow-grid" id="dowChart"></div>
+        <div style="margin-top:16px;font-size:0.84rem;color:var(--text-muted);" id="dowNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BARS -->
+  <section class="panel" id="panel-bars">
+    <div class="card">
+      <h2>Top 18 常去愛店版圖<span class="card-hint">點擊店名直接查看該店歷年紀錄</span></h2>
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:var(--accent)"></span>好友同行 (w/)</span>
+        <span class="legend-item"><span class="dot" style="background:var(--solo)"></span>獨自品飲</span>
+      </div>
+      <div class="hbar-list" id="barsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PEOPLE -->
+  <section class="panel" id="panel-people">
+    <div class="merge-box">
+      <strong>🔤 人物清洗與同音字規則：</strong>
+      <b>分店區分</b>：真心人酒館（西西/CC → <b>西西</b>）與 Vivi 音樂酒吧（CC/西西 → <b>CC</b>）獨立計次｜<b>同音合併</b>：靜/小靜/靜靜 → <b>靜 (小靜)</b>｜亞亞/Yaya/牙牙 → <b>亞亞 (Yaya)</b>｜米拉/mila → <b>米拉</b>｜眠眠/綿綿 → <b>眠眠</b>｜小嵐/小蘭 → <b>小嵐</b>｜妞妞/扭扭 → <b>妞妞</b>｜沫沫/莫莫 → <b>沫沫</b>｜小蓁/小臻/小榛 → <b>小蓁</b>｜（休）已排除。
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h2>🍻 好友同行榜 (w/)<span class="card-hint">點擊篩選</span></h2>
+        <div class="hbar-list" id="friendsList"></div>
+      </div>
+      <div class="card">
+        <h2>🥂 公關會面榜 (see)<span class="card-hint">點擊篩選</span></h2>
+        <div class="hbar-list" id="hostsList"></div>
+      </div>
+      <div class="card">
+        <h2>📞 訂位主揪榜 (訂)<span class="card-hint">點擊篩選</span></h2>
+        <div class="hbar-list" id="bookedList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: RECORDS -->
+  <section class="panel" id="panel-records">
+    <div class="card">
+      <h2>完整紀錄互動檢索（時間・地點・人物・瓶數・費用）<span class="card-hint" id="tableCountHint"></span></h2>
+      <div class="toolbar">
+        <input type="text" class="input" id="searchInput" placeholder="搜尋人物（如：西西、阿輝、Will、眠眠）或酒吧名稱...">
+        <select class="select" id="yearSelect"><option value="">全部年份 (2018–2026)</option></select>
+        <select class="select" id="barSelect"><option value="">全部酒吧</option></select>
+        <button class="btn" id="resetBtn" type="button">↺ 清除篩選</button>
+      </div>
+      <div class="chip-bar" id="chipBar">
+        <button class="chip active" data-mode="all" type="button">全部場次</button>
+        <button class="chip" data-mode="friends" type="button">🍻 有好友 (w/)</button>
+        <button class="chip" data-mode="solo" type="button">🧘 獨自品飲</button>
+        <button class="chip" data-mode="cups" type="button">🍾 有記錄瓶數 (*N)</button>
+        <button class="chip" data-mode="amount" type="button">💰 有記錄費用 ($)</button>
+      </div>
+      <div class="filter-summary" id="filterSummary"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>時間</th>
+              <th>地點</th>
+              <th>人物（好友 w/・公關 see）</th>
+              <th class="num">喝酒瓶數</th>
+              <th class="num">費用</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+      <div class="load-more-wrap" id="loadMoreWrap"></div>
+    </div>
+  </section>
+
+  <footer>
+    純離線單檔互動報告（零外部依賴）｜已自動去識別化（不含住址與私人帳務明細）｜同步歸檔於 Obsidian《Sam資料圖書館》
+  </footer>
+</div>
+
+<script>
+const DATA = {"meta":{"generated":"2026-12-13","range":"2018-01-01 ~ 2026-12-13","totalVisits":636,"uniqueBars":73,"recent2Visits":115,"recent2Solo":115,"recent2SoloPct":100,"totalAmtCnt":18,"totalAmtSum":32600,"totalCupsCnt":48,"totalCupsSum":280,"avgCups":5.8},"years":[{"year":2018,"total":38,"friends":36,"solo":2,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2019,"total":66,"friends":62,"solo":4,"amtSum":5000,"amtCnt":1,"cupsSum":0,"cupsCnt":0},{"year":2020,"total":90,"friends":81,"solo":9,"amtSum":9000,"amtCnt":1,"cupsSum":0,"cupsCnt":0},{"year":2021,"total":61,"friends":50,"solo":11,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2022,"total":104,"friends":72,"solo":32,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2023,"total":82,"friends":38,"solo":44,"amtSum":0,"amtCnt":0,"cupsSum":0,"cupsCnt":0},{"year":2024,"total":80,"friends":25,"solo":55,"amtSum":5000,"amtCnt":4,"cupsSum":0,"cupsCnt":0},{"year":2025,"total":57,"friends":0,"solo":57,"amtSum":8900,"amtCnt":8,"cupsSum":8,"cupsCnt":2},{"year":2026,"total":58,"friends":0,"solo":58,"amtSum":4700,"amtCnt":4,"cupsSum":272,"cupsCnt":46}],"dow":[56,126,68,104,97,85,100],"topBars":[{"name":"藍色海灣 (Blue Bay)","total":182,"friends":147,"solo":35,"span":"2019–2025"},{"name":"癮酒室 Bar 194","total":124,"friends":52,"solo":72,"span":"2022–2025"},{"name":"Old Wei\u0027s Music Bar","total":66,"friends":65,"solo":1,"span":"2018–2020"},{"name":"甘ma店美式運動酒吧","total":40,"friends":1,"solo":39,"span":"2022–2026"},{"name":"Vivi 音樂酒吧","total":21,"friends":1,"solo":20,"span":"2020–2025"},{"name":"真心人酒館 (ZXR Bar)","total":19,"friends":0,"solo":19,"span":"2026"},{"name":"酒寨 Lounge Bar","total":15,"friends":0,"solo":15,"span":"2025"},{"name":"洛克仕音樂餐酒館","total":15,"friends":9,"solo":6,"span":"2020–2024"},{"name":"大帝國舞廳","total":14,"friends":13,"solo":1,"span":"2018–2023"},{"name":"(未標記地點)","total":11,"friends":11,"solo":0,"span":"2018–2020"},{"name":"林居酒吧 (Lin the Bar)","total":11,"friends":2,"solo":9,"span":"2022–2026"},{"name":"Insomnia 酒館","total":11,"friends":1,"solo":10,"span":"2022–2024"},{"name":"Pink Bar","total":9,"friends":0,"solo":9,"span":"2025"},{"name":"香水外灘會館","total":6,"friends":6,"solo":0,"span":"2018–2020"},{"name":"5樓","total":5,"friends":5,"solo":0,"span":"2019"},{"name":"Shamrock","total":4,"friends":4,"solo":0,"span":"2019"},{"name":"Cares 時尚音樂酒館","total":4,"friends":4,"solo":0,"span":"2019–2021"},{"name":"Marsalis Bar","total":4,"friends":1,"solo":3,"span":"2024"},{"name":"樂聖","total":3,"friends":3,"solo":0,"span":"2020"},{"name":"Bogota Bar","total":3,"friends":0,"solo":3,"span":"2024–2026"}],"topFriends":[{"name":"阿輝","count":160},{"name":"Will","count":137},{"name":"Brian","count":51},{"name":"莆仔","count":13},{"name":"阿昌","count":11},{"name":"Ray","count":7},{"name":"宏一","count":7},{"name":"念念","count":6},{"name":"阿聰","count":6},{"name":"超人","count":5},{"name":"Migi","count":4},{"name":"Tiger","count":4},{"name":"Jack","count":3},{"name":"思佳","count":3},{"name":"熊熊","count":3}],"topHosts":[{"name":"靜 (小靜)","count":46},{"name":"Amy","count":45},{"name":"妞妞","count":38},{"name":"Rosie","count":34},{"name":"珊珊","count":33},{"name":"沫沫","count":32},{"name":"Abby","count":15},{"name":"焦糖","count":13},{"name":"亞亞 (Yaya)","count":12},{"name":"娃娃","count":12},{"name":"琳琳","count":11},{"name":"CC","count":10},{"name":"拉拉","count":10},{"name":"小嵐","count":9},{"name":"西西","count":9},{"name":"眠眠","count":9},{"name":"米拉","count":9},{"name":"帆帆","count":8},{"name":"小小","count":8},{"name":"小魚","count":8}],"topBooked":[{"name":"沫沫","count":10},{"name":"Rosie","count":7},{"name":"珊珊","count":7},{"name":"小小","count":5},{"name":"帆帆","count":2},{"name":"樂樂","count":2},{"name":"拉拉","count":1},{"name":"妍妍","count":1},{"name":"TinTin","count":1},{"name":"西西","count":1},{"name":"眠眠","count":1},{"name":"小嵐","count":1}],"events":[{"d":"2026-12-06","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖","bk":"小小","c":11,"a":null,"s":true},{"d":"2026-12-03","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、眠眠、小嵐","bk":"小小","c":6,"a":null,"s":true},{"d":"2026-11-27","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"西西、焦糖、帆帆、眠眠、TinTin、樂樂","bk":"西西","c":6,"a":null,"s":true},{"d":"2026-11-23","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、帆帆、西西","bk":"小小","c":7,"a":null,"s":true},{"d":"2026-11-22","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"焦糖、西西、TinTin、妍妍evnet)","bk":"","c":4,"a":null,"s":true},{"d":"2026-11-17","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"焦糖、小嵐","bk":"焦糖","c":3,"a":null,"s":true},{"d":"2026-11-13","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、樂樂、妍妍、眠眠、TinTin","bk":"小小","c":6,"a":null,"s":true},{"d":"2026-11-05","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、焦糖、樂樂、妍妍","bk":"小小","c":7,"a":null,"s":true},{"d":"2026-11-03","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"樂樂、小嵐、焦糖、小米","bk":"樂樂","c":7,"a":null,"s":true},{"d":"2026-10-29","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"眠眠、小小、帆帆、焦糖、西西、妍妍","bk":"眠眠","c":10,"a":null,"s":true},{"d":"2026-10-24","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"TinTin、小嵐、西西、妍妍、眠眠","bk":"TinTin","c":7,"a":null,"s":true},{"d":"2026-10-21","t":"23:00","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、焦糖、西西、小米","bk":"帆帆","c":4,"a":null,"s":true},{"d":"2026-10-18","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"焦糖、眠眠","bk":"妍妍","c":3,"a":null,"s":true},{"d":"2026-10-12","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、眠眠、妍妍","bk":"樂樂","c":5,"a":null,"s":true},{"d":"2026-10-09","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"眠眠、妍妍、婷婷、小晴、西西、焦糖、阿亮","bk":"小嵐","c":null,"a":null,"s":true},{"d":"2026-10-05","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、小嵐、樂樂","bk":"帆帆","c":5,"a":1350,"s":true},{"d":"2026-10-02","t":"22:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、婷婷、眠眠、小晴、樂樂、西西、阿宏、阿誠、Allen","bk":"","c":null,"a":1600,"s":true},{"d":"2026-09-27","t":"22:15","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"帆帆、小嵐、妍妍、西西、小晴","bk":"","c":5,"a":1350,"s":true},{"d":"2026-09-21","t":"23:30","y":2026,"b":"真心人酒館 (ZXR Bar)","f":"","h":"小小、帆帆、樂樂、阿偉、阿步","bk":"","c":null,"a":null,"s":true},{"d":"2026-09-14","t":"23:00","y":2026,"b":"路易斯酒吧 (Lewis)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2026-09-07","t":"22:30","y":2026,"b":"Bogota Bar","f":"","h":"","bk":"","c":2,"a":400,"s":true},{"d":"2026-08-24","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、沫沫","bk":"沫沫","c":3,"a":null,"s":true},{"d":"2026-08-17","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊","bk":"珊珊","c":5,"a":null,"s":true},{"d":"2026-08-10","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-08-03","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":7,"a":null,"s":true},{"d":"2026-07-27","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、珊珊","bk":"珊珊","c":9,"a":null,"s":true},{"d":"2026-07-19","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊","bk":"珊珊","c":4,"a":null,"s":true},{"d":"2026-07-15","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫","bk":"沫沫","c":8,"a":null,"s":true},{"d":"2026-07-14","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、沫沫、Rosie","bk":"Rosie","c":7,"a":null,"s":true},{"d":"2026-07-06","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-06-29","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫、珊珊","bk":"","c":5,"a":null,"s":true},{"d":"2026-06-22","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-06-15","t":"23:30","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":6,"a":null,"s":true},{"d":"2026-06-11","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫、珊珊","bk":"珊珊","c":7,"a":null,"s":true},{"d":"2026-06-08","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、沫沫","bk":"沫沫","c":6,"a":null,"s":true},{"d":"2026-06-01","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、珊珊、Rosie、小米、沫沫","bk":"","c":5,"a":null,"s":true},{"d":"2026-05-31","t":"22:30","y":2026,"b":"Piggy Bar 豬頭酒吧","f":"","h":"亞萍、小白菜、強哥、小蓁","bk":"","c":null,"a":null,"s":true},{"d":"2026-05-25","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"小米、妞妞、珊珊、沫沫、Rosie","bk":"Rosie","c":5,"a":null,"s":true},{"d":"2026-05-18","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"小米、妞妞、Rosie、沫沫、珊珊","bk":"珊珊","c":6,"a":null,"s":true},{"d":"2026-05-11","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、沫沫","bk":"沫沫","c":7,"a":null,"s":true},{"d":"2026-04-27","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、Rosie、珊珊","bk":"珊珊","c":5,"a":null,"s":true},{"d":"2026-04-20","t":"23:00","y":2026,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2026-04-13","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":5,"a":null,"s":true},{"d":"2026-04-06","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、妞妞、Rosie、沫沫、珊珊","bk":"沫沫","c":7,"a":null,"s":true},{"d":"2026-04-05","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、Rosie、珊珊","bk":"珊珊","c":5,"a":null,"s":true},{"d":"2026-03-30","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、妞妞、沫沫、珊珊、Rosie","bk":"Rosie","c":6,"a":null,"s":true},{"d":"2026-03-23","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"佳佳、妞妞、Rosie、沫沫、珊珊","bk":"沫沫","c":5,"a":null,"s":true},{"d":"2026-03-16","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"冰冰、Bark、Peter、小胖、佳佳、妞妞、Rosie、沫沫、珊珊","bk":"Rosie","c":7,"a":null,"s":true},{"d":"2026-03-09","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"佳佳、妞妞、Rosie、沫沫、珊珊","bk":"沫沫","c":7,"a":null,"s":true},{"d":"2026-03-02","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"佳佳、妞妞、Rosie、沫沫、珊珊","bk":"","c":9,"a":null,"s":true},{"d":"2026-02-24","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Rosie、沫沫、妞妞、珊珊","bk":"","c":null,"a":null,"s":true},{"d":"2026-02-12","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Rosie、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2026-02-02","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、妞妞、沫沫","bk":"","c":2,"a":null,"s":true},{"d":"2026-01-26","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、Rosie、妞妞、沫沫、珊珊","bk":"","c":8,"a":null,"s":true},{"d":"2026-01-19","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、Rosie、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2026-01-14","t":"23:00","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"Mia、珊珊、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2026-01-12","t":"22:30","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、Rosie、珊珊、嘟嘟","bk":"","c":null,"a":null,"s":true},{"d":"2026-01-05","t":"22:30","y":2026,"b":"甘ma店美式運動酒吧","f":"","h":"妞妞、沫沫、Rosie、珊珊","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-31","t":"22:45","y":2025,"b":"甘ma店美式運動酒吧","f":"","h":"珊珊、Rosie、沫沫、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-29","t":"22:30","y":2025,"b":"甘ma店美式運動酒吧","f":"","h":"Vivi、阿祥、珊珊、Rosie、沫沫、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-22","t":"22:30","y":2025,"b":"甘ma店美式運動酒吧","f":"","h":"Vivi、阿祥、珊珊、Rosie、沫沫、妞妞","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-15","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"幼幼、拉拉、小魚","bk":"","c":null,"a":null,"s":true},{"d":"2025-12-08","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"拉拉、莎莎","bk":"","c":null,"a":null,"s":true},{"d":"2025-11-24","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"拉拉、CC、小魚、Vino、文文、水哥","bk":"拉拉","c":null,"a":null,"s":true},{"d":"2025-11-11","t":"22:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"幼幼、小恩、拉拉、CC","bk":"","c":5,"a":null,"s":true},{"d":"2025-11-10","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"小魚--boring","bk":"","c":null,"a":null,"s":true},{"d":"2025-11-06","t":"01:00","y":2025,"b":"藍色海灣 (Blue Bay)","f":"","h":"琪姐、水哥、小林、get 飛鏢組","bk":"","c":null,"a":null,"s":true},{"d":"2025-11-03","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"Viso、米拉、文文、小恩、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-10-27","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"幼幼、小恩、米拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-10-20","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"小恩、小魚、CC、拉拉、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-10-13","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、文文、小魚、小恩、思思、拉拉","bk":"","c":null,"a":500,"s":true},{"d":"2025-10-06","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、文文、思思、小魚、小恩、米粉、拉拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-28","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"阿峰、鳳梨、CC、小恩、拉拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-21","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、CC、小魚","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-15","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、小魚、貓咪、拉拉、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-14","t":"23:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、CC、幼幼、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-09-07","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"CC、貓咪、小魚、拉拉","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-31","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"","bk":"","c":3,"a":null,"s":true},{"d":"2025-08-25","t":"22:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"CC、米拉、貓咪、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-18","t":"22:00","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-11","t":"22:30","y":2025,"b":"Vivi 音樂酒吧","f":"","h":"米拉、CC、貓咪、米粉","bk":"","c":null,"a":null,"s":true},{"d":"2025-08-04","t":"22:00","y":2025,"b":"九度空間 9° Lounge Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-28","t":"22:30","y":2025,"b":"DIAMOND BAR 鑽石吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-21","t":"23:00","y":2025,"b":"九度空間 9° Lounge Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-14","t":"22:00","y":2025,"b":"路易斯酒吧 (Lewis)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-07-06","t":"00:30","y":2025,"b":"林居酒吧 (Lin the Bar)","f":"","h":"奈奈","bk":"","c":null,"a":null,"s":true},{"d":"2025-06-30","t":"22:00","y":2025,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、萱萱、彩咪","bk":"","c":null,"a":null,"s":true},{"d":"2025-06-16","t":"21:30","y":2025,"b":"DIAMOND BAR 鑽石吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-06-10","t":"00:00","y":2025,"b":"無名會館","f":"","h":"廷宣、世凱","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-27","t":"22:00","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-19","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-12","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-05","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-01","t":"22:30","y":2025,"b":"藍色海灣 (Blue Bay)","f":"","h":"元元、小蓁","bk":"","c":null,"a":null,"s":true},{"d":"2025-05-01","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-28","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-21","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"小明、小葉、小龍、阿文、Lion、坤龍","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-17","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"阿轟、JoJo、歐妹","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-14","t":"21:30","y":2025,"b":"Pink Bar","f":"","h":"阿轟、JoJo、歐妹","bk":"","c":null,"a":null,"s":true},{"d":"2025-04-01","t":"21:30","y":2025,"b":"Bogota Bar","f":"","h":"","bk":"","c":null,"a":200,"s":true},{"d":"2025-03-25","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-18","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby、小夏、琳琳、亞亞 (Yaya)","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-11","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-04","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-03-01","t":"22:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-02-25","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、琳琳、凱莉、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-02-19","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、琳琳、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-02-12","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"娃娃、小夏、琳琳、Abby","bk":"","c":null,"a":null,"s":true},{"d":"2025-01-31","t":"23:15","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、亞亞 (Yaya)、Abby","bk":"","c":null,"a":1360,"s":true},{"d":"2025-01-29","t":"22:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、亞亞 (Yaya)、Abby","bk":"","c":null,"a":1860,"s":true},{"d":"2025-01-26","t":"22:15","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"琳琳、娃娃、亞亞 (Yaya)","bk":"","c":null,"a":1620,"s":true},{"d":"2025-01-21","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"凱莉、琳琳、娃娃、Abby","bk":"","c":null,"a":760,"s":true},{"d":"2025-01-14","t":"22:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"凱莉、娃娃","bk":"","c":null,"a":1100,"s":true},{"d":"2025-01-07","t":"22:30","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"小夏、娃娃、琳琳","bk":"","c":null,"a":null,"s":true},{"d":"2025-01-01","t":"23:00","y":2025,"b":"酒寨 Lounge Bar","f":"","h":"凱莉、小夏、琳琳、娃娃、小貓","bk":"","c":null,"a":1500,"s":true},{"d":"2024-12-30","t":"23:00","y":2024,"b":"ACE 酒吧","f":"","h":"Kimi、小婷、媞媞、葉葉jet、Tina","bk":"","c":null,"a":null,"s":true},{"d":"2024-12-24","t":"22:30","y":2024,"b":"Ocean/kaohsiung","f":"","h":"CC、Lily、亞亞 (Yaya)、Kiki","bk":"","c":null,"a":null,"s":true},{"d":"2024-12-09","t":"22:30","y":2024,"b":"Simple Talking Bar","f":"","h":"牛牛、零零、小樂","bk":"","c":null,"a":1100,"s":true},{"d":"2024-12-02","t":"22:00","y":2024,"b":"昔日 Déjà Vu 雪茄餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-26","t":"03:30","y":2024,"b":"癮酒室 Bar 194","f":"舒舒、小嵐","h":"靜 (小靜)、寶娜","bk":"","c":null,"a":null,"s":false},{"d":"2024-11-25","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"豆漿、Poki、小嵐、舒舒、亞亞 (Yaya)","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-20","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、舒舒、豆漿、小優、逍遙、小萍","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-16","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、小真、阿華","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-13","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"阿昇、胖胖豬、亞亞 (Yaya)、舒舒、鮪魚、Poki、小嵐","bk":"","c":null,"a":null,"s":true},{"d":"2024-11-06","t":"02:30","y":2024,"b":"癮酒室 Bar 194","f":"阿華、大中、歡歡","h":"靜 (小靜)、Gina","bk":"","c":null,"a":null,"s":false},{"d":"2024-11-05","t":"22:00","y":2024,"b":"能量music pub","f":"阿華、Sasa、大中、歡歡、seminkiy","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-31","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-30","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、舒舒、小優、豆漿、Poki","bk":"","c":null,"a":null,"s":true},{"d":"2024-10-17","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝 only 小圭","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-09","t":"01:30","y":2024,"b":"癮酒室 Bar 194","f":"阿輝","h":"靜 (小靜)、思佳","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-08","t":"22:30","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-10-07","t":"21:00","y":2024,"b":"昔日 Déjà Vu 雪茄餐酒館","f":"","h":"庭宣、堂堂","bk":"","c":null,"a":1000,"s":true},{"d":"2024-10-03","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-30","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"girl","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-29","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、悅悅、鮪魚、kobi、小欣","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-19","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-09-16","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-13","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"圓圓、紫銅","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-11","t":"23:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"寶娜","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-11","t":"21:30","y":2024,"b":"Marsalis Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-09-01","t":"21:00","y":2024,"b":"Marsalis Bar","f":"靜 (小靜)","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-08-29","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、寶娜","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-27","t":"00:30","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-26","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-20","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-08-19","t":"01:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、乃","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-18","t":"22:30","y":2024,"b":"藍色海灣 (Blue Bay)","f":"","h":"only 棋","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-13","t":"00:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 ask for 燒烤、寶娜","bk":"","c":null,"a":null,"s":true},{"d":"2024-08-07","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-31","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-25","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-23","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-22","t":"22:30","y":2024,"b":"simple pub 五福路","f":"","h":"小敏Jennie、小樂","bk":"","c":null,"a":1450,"s":true},{"d":"2024-07-15","t":"22:30","y":2024,"b":"simple pub 五福路","f":"","h":"棠棠、小敏Jennie","bk":"","c":null,"a":1450,"s":true},{"d":"2024-07-09","t":"00:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-08","t":"22:00","y":2024,"b":"Bogota Bar","f":"","h":"小惠、千千","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-05","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"佳佳、小圭、可可","bk":"","c":null,"a":null,"s":false},{"d":"2024-07-03","t":"23:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)、白熊","bk":"","c":null,"a":null,"s":true},{"d":"2024-07-03","t":"21:00","y":2024,"b":"Marsalis Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-30","t":"22:30","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、小林、鮪魚、Poki","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-24","t":"00:00","y":2024,"b":"癮酒室 Bar 194","f":"阿輝、阿昌","h":"Amy","bk":"","c":null,"a":null,"s":false},{"d":"2024-06-23","t":"21:00","y":2024,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-06-19","t":"23:30","y":2024,"b":"癮酒室 Bar 194","f":"Brian","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2024-06-15","t":"23:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-15","t":"21:00","y":2024,"b":"Marsalis Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-10","t":"22:00","y":2024,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-06-04","t":"00:00","y":2024,"b":"Insomnia 酒館","f":"","h":"亞亞 (Yaya)、舒舒、Poki、悅悅、小嵐","bk":"","c":null,"a":null,"s":true},{"d":"2024-05-21","t":"00:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-05-20","t":"22:00","y":2024,"b":"Vivi 音樂酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-05-11","t":"22:00","y":2024,"b":"隔壁酒館Keh-Piah","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-05-08","t":"22:00","y":2024,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-16","t":"22:00","y":2024,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-04-14","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-07","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-04","t":"21:30","y":2024,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、Allen","bk":"","c":null,"a":null,"s":false},{"d":"2024-04-03","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-04-01","t":"02:00","y":2024,"b":"大羅馬舞廳","f":"Brian、佳真、千變、奇妙、小惡魔、雨希、子容","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-03-31","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"w/ Brian、乃","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-20","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-17","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、乃","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-11","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-03-04","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-02-14","t":"22:00","y":2024,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy","bk":"","c":null,"a":null,"s":false},{"d":"2024-02-13","t":"01:00","y":2024,"b":"大羅馬舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-02-12","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"Brian","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":false},{"d":"2024-02-11","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-02-08","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-02-05","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-31","t":"22:30","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-29","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"Amy eat 起家雞","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-22","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy、鹽水雞","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-15","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-11","t":"21:00","y":2024,"b":"癮酒室 Bar 194","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2024-01-07","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy got Channel Blue","bk":"","c":null,"a":null,"s":true},{"d":"2024-01-03","t":"21:45","y":2024,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-31","t":"23:45","y":2023,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"小蓁","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-31","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian","h":"麻辣‘s 凱兒、熊熊、心喬、Candy","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-30","t":"22:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-30","t":"02:30","y":2023,"b":"大帝國舞廳","f":"Brian","h":"麻辣‘s 凱兒、熊熊、心喬、Candy","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-29","t":"22:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian、Celynx","h":"Amy、靜 (小靜)、華","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-24","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)、華、短髮","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-20","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-16","t":"21:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、阿聰、短髮","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-12-11","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜-感冒","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-06","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-12-02","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-11-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-23","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-20","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-19","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、阿華","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-16","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、呱呱","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-08","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-11-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-25","t":"21:45","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-18","t":"21:45","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-12","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"movie","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-06","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-10-01","t":"02:00","y":2023,"b":"大世界 七賢","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-09-30","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-29","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-09-28","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-09-22","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-13","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-07","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"思佳、no see 小靜","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-07","t":"02:00","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-09-06","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"任華","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-24","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-23","t":"21:15","y":2023,"b":"癮酒室 Bar 194","f":"","h":"任華","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-22","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"任華","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-18","t":"22:00","y":2023,"b":"3mm bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-08-13","t":"00:30","y":2023,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"小蓁","bk":"","c":null,"a":null,"s":false},{"d":"2023-08-12","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2023-06-25","t":"00:05","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-06-24","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-06-22","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"Brian、Migi","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-06-03","t":"00:15","y":2023,"b":"らんたん／角落提燈","f":"Migi、Molly","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-26","t":"23:30","y":2023,"b":"China Pa Dining \u0026 Live Music 中國父","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-26","t":"22:00","y":2023,"b":"The Brass Monkey 銅猴子","f":"Migi","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-18","t":"00:00","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-15","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-11","t":"22:00","y":2023,"b":"The Brass Monkey 銅猴子","f":"Migi、Amy、KK","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-08","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"Jack、AmyC","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":false},{"d":"2023-05-06","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、Abby、阿華、Boony","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-06","t":"01:00","y":2023,"b":"藍色海灣 (Blue Bay)","f":"","h":"小蓁、阿翔、圓圓","bk":"","c":null,"a":null,"s":true},{"d":"2023-05-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-04-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-24","t":"21:15","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-17","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-10","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-04-05","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2023-04-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Abby、思佳","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-30","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)、阿華","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-27","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、Abby、思佳","bk":"","c":null,"a":null,"s":false},{"d":"2023-03-20","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、Abby、阿俊、阿華、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-16","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-13","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-03-08","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"Amy、娟","bk":"","c":null,"a":null,"s":true},{"d":"2023-03-06","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-27","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、阿華、阿信、芝芝、Tina","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-24","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-20","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、娟","bk":"","c":null,"a":null,"s":true},{"d":"2023-02-14","t":"04:30","y":2023,"b":"錢櫃","f":"思佳","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-13","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、思佳","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-08","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-02-01","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-01-29","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、思佳","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-25","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian、微風、李鴨鴨、熊熊、雙雙","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-24","t":"23:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-24","t":"02:00","y":2023,"b":"大帝國舞廳","f":"Brian、小花椒、千歲 badly 七寶安排牛小排爛","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-23","t":"21:45","y":2023,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-21","t":"23:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2023-01-19","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝、Brian、Snowwhite talk 胖哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-16","t":"21:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、靜 (小靜)、阿華","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-11","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"Amy、乃乃","bk":"","c":null,"a":null,"s":false},{"d":"2023-01-09","t":"22:00","y":2023,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2023-01-05","t":"22:30","y":2023,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-31","t":"21:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝、阿聰","h":"Amy、靜 (小靜)","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-30","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝、阿華pay","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-27","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-22","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝 talk w/ 阿華","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-18","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-15","t":"01:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"尤菈","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-14","t":"23:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-13","t":"23:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"靜 (小靜)、Amy","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-10","t":"23:00","y":2022,"b":"Fusion Bar music \u0026 drinks","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-09","t":"23:00","y":2022,"b":"Fusion Bar music \u0026 drinks","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-06","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-12-04","t":"01:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-03","t":"23:00","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-12-01","t":"23:00","y":2022,"b":"甘ma店美式運動酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-30","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-25","t":"02:00","y":2022,"b":"Insomnia 酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-24","t":"23:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-24","t":"22:00","y":2022,"b":"洛克仕音樂餐酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-23","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-20","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-18","t":"02:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-18","t":"01:30","y":2022,"b":"Insomnia 酒館","f":"","h":"芽芽、舒舒","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-17","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-11","t":"02:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"尤菈、Lin、婷婷、Winnie","bk":"","c":null,"a":null,"s":true},{"d":"2022-11-10","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-06","t":"02:00","y":2022,"b":"大帝國舞廳","f":"Brian 凱兒、熊熊、心喬、涵涵","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-06","t":"00:30","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-05","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-04","t":"01:00","y":2022,"b":"大帝國舞廳","f":"Brian w/ 胡椒、米恩、凱兒、小蝦米、雨薇、熊熊","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-11-03","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-31","t":"02:00","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"yuri尤菈","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-30","t":"21:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-28","t":"03:00","y":2022,"b":"林居酒吧 (Lin the Bar)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-28","t":"00:00","y":2022,"b":"失眠","f":"阿輝、芽芽、舒舒、圓圓、恩恩","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-27","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-20","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-15","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-11","t":"21:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝、Amy 生日","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-09","t":"22:30","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-10-07","t":"01:00","y":2022,"b":"句點 四維路","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-10-06","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-30","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-09-29","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-22","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝 dart w/ Amy","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-17","t":"00:30","y":2022,"b":"bistro 句點 高雄四維路","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-09-16","t":"22:00","y":2022,"b":"甘ma店美式運動酒吧","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-11","t":"22:00","y":2022,"b":"癮酒室 Bar 194","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-09","t":"01:00","y":2022,"b":"Pig Style lounge bar","f":"阿輝、多多、詩詩","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-09-08","t":"22:00","y":2022,"b":"La Face Bar","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-31","t":"22:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝 unhappy for play card","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-24","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-08-18","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-13","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-11","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-06","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-08-04","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-29","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-27","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、小莫","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-21","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝 only 琪姐","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-14","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-07","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝 only 絲絲","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-07-02","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-06-30","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-06-25","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-06-04","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-06-02","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-28","t":"02:30","y":2022,"b":"豪格會館","f":"藍色海灣\u0027s","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-27","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-21","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-17","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、布袋阿吉生日","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-13","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-05-10","t":"23:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-05-06","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-30","t":"23:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-04-27","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-20","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-16","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-04-14","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-08","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-04-02","t":"01:00","y":2022,"b":"大帝國舞廳","f":"Brian--大紅豆、凱兒","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-04-01","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-03-25","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-03-18","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-03-11","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-03-04","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-25","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-18","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"念念、阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-11","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、headache","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-05","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-05","t":"03:00","y":2022,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-02-04","t":"22:00","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-02-02","t":"21:45","y":2022,"b":"金芭黎大舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-31","t":"05:00","y":2022,"b":"壹殿緣 高雄市新興區復興二路260號7樓","f":"Brian、阿翔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-31","t":"03:00","y":2022,"b":"disco","f":"Brian、阿翔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-30","t":"22:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-29","t":"03:40","y":2022,"b":"大帝國舞廳","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-28","t":"23:10","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-26","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-22","t":"21:00","y":2022,"b":"洛克仕音樂餐酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-21","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-19","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"念念、Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-15","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2022-01-12","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2022-01-07","t":"21:30","y":2022,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-31","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-25","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-22","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-13","t":"02:00","y":2021,"b":"錢櫃","f":"阿輝、念念、澤聖、咪咪","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-12","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-11","t":"23:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-12-04","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-01","t":"23:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、小郭、念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-12-01","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-11-28","t":"23:00","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿聰","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-27","t":"00:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-26","t":"21:30","y":2021,"b":"砵蘭街Portland Street","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-24","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-11-17","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-13","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-11-10","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、talk  念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-11-05","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-30","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-27","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-24","t":"22:30","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-23","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-16","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-10-08","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝 for birthday-借錢event","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-10-02","t":"21:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-25","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-19","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-18","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-16","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-09-11","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-09-08","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-09-04","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-09-01","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-08-28","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-08-25","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-08-20","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-05-11","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-28","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-25","t":"22:00","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌、阿茂","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-20","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-14","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-07","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-04-03","t":"00:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-29","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-28","t":"21:30","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-20","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-17","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-11","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-03-06","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-28","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-22","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-16","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-14","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2021-02-10","t":"01:00","y":2021,"b":"Cares 時尚音樂酒館","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-09","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-06","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-02-04","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-27","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-20","t":"22:00","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-13","t":"22:10","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝 pipe7","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-10","t":"21:30","y":2021,"b":"洛克仕音樂餐酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2021-01-07","t":"21:30","y":2021,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-31","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-26","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、pipe9、cuba cigar","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-24","t":"22:00","y":2020,"b":"(未標記地點)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-21","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-16","t":"22:00","y":2020,"b":"Cares 時尚音樂酒館","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-09","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-03","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、寶哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-12-02","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-11-24","t":"22:00","y":2020,"b":"(未標記地點)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-11-12","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-11-05","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-22","t":"22:00","y":2020,"b":"(未標記地點)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-14","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、小寶","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-03","t":"00:00","y":2020,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-02","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-10-01","t":"02:00","y":2020,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-30","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-26","t":"21:30","y":2020,"b":"香水外灘會館","f":"超人、宏一、喜哥、junior","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-23","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-16","t":"21:00","y":2020,"b":"宅克斯 ZZyZx Bar","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-12","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Joanne、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-09","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Joanne、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-09-02","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-08-31","t":"21:00","y":2020,"b":"多那之高雄一心門市","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-08-28","t":"22:00","y":2020,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-08-18","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-08-11","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"阿輝、Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-08-06","t":"22:00","y":2020,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-30","t":"22:30","y":2020,"b":"洛克仕音樂餐酒館","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-25","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-07-23","t":"21:30","y":2020,"b":"home party","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-16","t":"21:30","y":2020,"b":"多那之","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-07-13","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-07-09","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-07-02","t":"21:36","y":2020,"b":"ZZyZx","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-06-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-06-25","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-23","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-20","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Ray、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-17","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-13","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔 for birthday","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-07","t":"23:00","y":2020,"b":"Vivi 音樂酒吧","f":"Brian、阿彥、冷冷、小黑","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-05","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-06-01","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-29","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-23","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-14","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-05-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-10","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-09","t":"23:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-08","t":"21:00","y":2020,"b":"悅聖","f":"Will、林總","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-07","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-04-06","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-31","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-30","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-26","t":"22:00","y":2020,"b":"悅聖","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-23","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-14","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-12","t":"21:00","y":2020,"b":"樂聖","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-12","t":"00:00","y":2020,"b":"五樓會館","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-07","t":"21:30","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-07","t":"01:15","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-05","t":"21:00","y":2020,"b":"樂聖","f":"Will、燕子","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-03-03","t":"22:30","y":2020,"b":"(未標記地點)","f":"Tiger","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-29","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-24","t":"00:30","y":2020,"b":"金鼎軒精品會館","f":"Brian","h":"","bk":"","c":null,"a":9000,"s":false},{"d":"2020-02-23","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Brian、念念","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-22","t":"00:30","y":2020,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-21","t":"21:00","y":2020,"b":"意難忘 旗楠路","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2020-02-20","t":"21:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-17","t":"21:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-13","t":"21:30","y":2020,"b":"二樓","f":"Tiger","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-02-12","t":"21:00","y":2020,"b":"伯爵","f":"Will\u0027s 廠商","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-29","t":"21:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-27","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-25","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-24","t":"22:30","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-19","t":"21:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-16","t":"21:00","y":2020,"b":"樂聖","f":"Will、林立、李光復","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-15","t":"22:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-13","t":"21:00","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-10","t":"22:30","y":2020,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-08","t":"22:30","y":2020,"b":"2樓","f":"Tiger、阿誠","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-04","t":"01:00","y":2020,"b":"金巴黎","f":"Will、莆仔、阿凱","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-03","t":"22:00","y":2020,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2020-01-01","t":"00:30","y":2020,"b":"CEO","f":"Tiger、Will、阿強","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-31","t":"23:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-25","t":"22:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-19","t":"21:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-12-10","t":"21:30","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-11-30","t":"22:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-11-20","t":"22:00","y":2019,"b":"(未標記地點)","f":"Will","h":"","bk":"","c":null,"a":5000,"s":false},{"d":"2019-11-16","t":"22:00","y":2019,"b":"藍色海灣 (Blue Bay)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-11-01","t":"21:30","y":2019,"b":"5樓","f":"Will、Banny","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-31","t":"23:00","y":2019,"b":"9","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-30","t":"22:00","y":2019,"b":"ZZyzx","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-26","t":"21:00","y":2019,"b":"Shamrock","f":"Will、Ray","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-23","t":"21:30","y":2019,"b":"9","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-10-23","t":"00:00","y":2019,"b":"金巴黎","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-22","t":"22:00","y":2019,"b":"Shamrock","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-18","t":"22:30","y":2019,"b":"5樓","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-17","t":"22:30","y":2019,"b":"Cares 時尚音樂酒館","f":"Will、東哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-17","t":"21:30","y":2019,"b":"Shamrock","f":"Will、東哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-15","t":"22:00","y":2019,"b":"Cares 時尚音樂酒館","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-15","t":"21:00","y":2019,"b":"Shamock","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-10","t":"21:00","y":2019,"b":"Shamrock","f":"Will、Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-09","t":"22:30","y":2019,"b":"5樓","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-09","t":"21:30","y":2019,"b":"(未標記地點)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-10-01","t":"21:00","y":2019,"b":"Piggy Bar 豬頭酒吧","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-09-27","t":"22:30","y":2019,"b":"5樓","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-14","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、Brian、Ray","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-13","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-12","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Brian、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-10","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-09-07","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-31","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-24","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-23","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-19","t":"23:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、阿讓","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-16","t":"22:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-10","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-08-08","t":"22:00","y":2019,"b":"香水外灘會館","f":"超人、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-25","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-13","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-08","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"小璇","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-07-05","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、Ray","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-29","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-21","t":"21:00","y":2019,"b":"(未標記地點)","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-15","t":"22:00","y":2019,"b":"(未標記地點)","f":"超人、成哥、喜哥","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-15","t":"21:00","y":2019,"b":"(未標記地點)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-14","t":"21:00","y":2019,"b":"(未標記地點)","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-12","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-05","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-06-01","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-05-28","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-05-17","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-04-19","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-03-12","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-03-09","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、Ray、蒲仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-03-08","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-07","t":"22:00","y":2019,"b":"in the bar","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-07","t":"00:30","y":2019,"b":"五樓會館","f":"Brian、Will、黑熊","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-04","t":"01:00","y":2019,"b":"5樓","f":"阿輝、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-03","t":"23:00","y":2019,"b":"ZZyZx Bar And Grill","f":"阿輝、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-02-02","t":"22:20","y":2019,"b":"ZZyZx restaurant and bar\n802台灣高雄市高雄市成功一路234號","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2019-02-01","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-30","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-26","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-25","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will、莆仔","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-22","t":"22:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-19","t":"21:00","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2019-01-11","t":"21:30","y":2019,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-31","t":"21:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-25","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-22","t":"21:00","y":2018,"b":"香水外灘會館","f":"文藻同學","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-07","t":"21:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Ray、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-04","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-12-01","t":"21:00","y":2018,"b":"(未標記地點)","f":"超人、Will、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-11-24","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Ray、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-11-17","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-31","t":"22:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-25","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-19","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-17","t":"23:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌、麒麟","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-15","t":"22:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-10-12","t":"23:00","y":2018,"b":"香水外灘會館","f":"Bernard","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-28","t":"22:00","y":2018,"b":"MoneyC Pub","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2018-09-27","t":"21:15","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-23","t":"00:00","y":2018,"b":"大帝國舞廳","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-22","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Brian","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-21","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、小天","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-12","t":"21:30","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-07","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-04","t":"23:00","y":2018,"b":"goodman bar","f":"Jack","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-04","t":"21:45","y":2018,"b":"新竹悅酒坊","f":"Jack","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-09-01","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-29","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-24","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-23","t":"21:20","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-18","t":"21:30","y":2018,"b":"香水外灘會館","f":"超人、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-17","t":"21:30","y":2018,"b":"香水沙灘會館","f":"畯勝、Brian、宏一、Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-16","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-15","t":"01:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-14","t":"22:00","y":2018,"b":"七星會館","f":"Will、Banny、Andy","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-14","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"","h":"","bk":"","c":null,"a":null,"s":true},{"d":"2018-08-13","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-11","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-11","t":"01:00","y":2018,"b":"香水外灘會館","f":"畯勝、Will、永超、宏一","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-10","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will、阿昌、畯勝、永超、宏一、Joan","h":"","bk":"","c":null,"a":null,"s":false},{"d":"2018-08-06","t":"21:00","y":2018,"b":"Old Wei\u0027s Music Bar","f":"Will","h":"","bk":"","c":null,"a":null,"s":false}]};
+
+// Theme toggle
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+  try { localStorage.setItem('sam_bar_theme', t); } catch (e) {}
+}
+try {
+  const saved = localStorage.getItem('sam_bar_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (e) {}
+themeBtn.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+document.getElementById('printBtn').addEventListener('click', () => {
+  showLimit = DATA.events.length;
+  renderTable();
+  window.print();
+});
+
+// Tabs
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+// Escape HTML
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// 1. KPI Cards
+const m = DATA.meta;
+const peakYr = DATA.years.reduce((a, b) => b.total > a.total ? b : a, DATA.years[0]);
+document.getElementById('kpiGrid').innerHTML = `
+  <div class="kpi-card">
+    <div class="kpi-label">🥃 九年總場次 (2018–2026)</div>
+    <div class="kpi-value">${m.totalVisits} 場</div>
+    <div class="kpi-sub">年均 ${(m.totalVisits / 9).toFixed(1)} 場｜巔峰 ${peakYr.year} 年 (${peakYr.total} 場)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">🍸 累計走訪酒吧</div>
+    <div class="kpi-value">${m.uniqueBars} 間</div>
+    <div class="kpi-sub">最常去：${esc(DATA.topBars[0].name)} (${DATA.topBars[0].total} 場)</div>
+  </div>
+  <div class="kpi-card solo">
+    <div class="kpi-label">🧘 近兩年獨飲比例 (2025–2026)</div>
+    <div class="kpi-value">${m.recent2SoloPct}%</div>
+    <div class="kpi-sub">共 ${m.recent2Visits} 場全數 1 人獨自享受雪茄與調酒</div>
+  </div>
+  <div class="kpi-card host">
+    <div class="kpi-label">🍾 記錄瓶數與費用</div>
+    <div class="kpi-value">${m.totalCupsSum} 瓶</div>
+    <div class="kpi-sub">${m.totalCupsCnt} 場均 ${m.avgCups} 瓶｜帳單 ${m.totalAmtCnt} 場計 NT$ ${m.totalAmtSum.toLocaleString()}</div>
+  </div>
+`;
+
+// 2. Yearly Stacked Chart
+const maxYr = Math.max(...DATA.years.map(y => y.total));
+const yrChart = document.getElementById('yrChart');
+DATA.years.forEach(y => {
+  const soloH = Math.round((y.solo / maxYr) * 165);
+  const friendH = Math.round((y.friends / maxYr) * 165);
+  const soloPct = y.total ? Math.round((y.solo / y.total) * 100) : 0;
+  const col = document.createElement('div');
+  col.className = 'yr-col';
+  col.title = `${y.year} 年：總計 ${y.total} 場（好友 ${y.friends}｜獨飲 ${y.solo}，獨飲 ${soloPct}%）`;
+  col.innerHTML = `
+    <div class="yr-total">${y.total}</div>
+    <div class="yr-stack">
+      <div class="seg-solo" style="height:${soloH}px"></div>
+      <div class="seg-friend" style="height:${friendH}px"></div>
+    </div>
+    <div class="yr-label">${y.year}</div>
+    <div class="yr-pct">${soloPct}%獨</div>
+  `;
+  col.addEventListener('click', () => {
+    document.getElementById('yearSelect').value = String(y.year);
+    document.getElementById('barSelect').value = '';
+    document.getElementById('searchInput').value = '';
+    currentMode = 'all';
+    updateChips();
+    showLimit = 100;
+    renderTable();
+    switchTab('records');
+  });
+  yrChart.appendChild(col);
+});
+
+const early = DATA.years.filter(y => y.year <= 2023);
+const earlyFriends = early.reduce((s, y) => s + y.friends, 0);
+const earlyTotal = early.reduce((s, y) => s + y.total, 0);
+const yr2024 = DATA.years.find(y => y.year === 2024);
+document.getElementById('storyBox').innerHTML = `
+  <strong>✨ 數據裡的生活軌跡：</strong>
+  2018–2023 年間，有 <strong>${Math.round(earlyFriends / earlyTotal * 100)}%</strong>（${earlyFriends}/${earlyTotal} 場）是與阿輝、Will、Brian 等好友揪團暢飲；
+  <strong>2024 年</strong>成為黃金轉折點（獨飲暴增至 ${Math.round(yr2024.solo / yr2024.total * 100)}%）；
+  到了 <strong>2025–2026 年</strong>，徹底切換為 <strong>100% 獨自品飲雪茄與聽歌聊天</strong> 的慢生活節奏！
+`;
+
+// 3. DOW Chart
+const dowNames = ['週日','週一','週二','週三','週四','週五','週六'];
+const maxDow = Math.max(...DATA.dow);
+const dowChart = document.getElementById('dowChart');
+let peakDowIdx = 0;
+DATA.dow.forEach((cnt, idx) => {
+  if (cnt > DATA.dow[peakDowIdx]) peakDowIdx = idx;
+  const h = Math.round((cnt / maxDow) * 115);
+  const el = document.createElement('div');
+  el.className = 'dow-col';
+  el.innerHTML = `
+    <div class="dow-num">${cnt}</div>
+    <div class="dow-bar" style="height:${h}px"></div>
+    <div class="dow-lbl">${dowNames[idx]}</div>
+  `;
+  dowChart.appendChild(el);
+});
+document.getElementById('dowNote').innerHTML = `最常在 <strong>${dowNames[peakDowIdx]}</strong> 出沒（${DATA.dow[peakDowIdx]} 場），呈現週間下班或收工後固定小酌放鬆的節奏。`;
+
+// 4. Top Bars List
+const barsList = document.getElementById('barsList');
+const validBars = DATA.topBars.filter(b => b.name !== '(未標記地點)').slice(0, 18);
+const maxBar = validBars[0] ? validBars[0].total : 1;
+validBars.forEach((b, i) => {
+  const fW = (b.friends / maxBar) * 100;
+  const sW = (b.solo / maxBar) * 100;
+  const row = document.createElement('div');
+  row.className = 'hbar-row';
+  row.innerHTML = `
+    <div class="hbar-top">
+      <span class="hbar-name">${i+1}. ${esc(b.name)}</span>
+      <span class="hbar-meta"><strong>${b.total} 場</strong>（友 ${b.friends}・獨 ${b.solo}）｜${esc(b.span)}</span>
+    </div>
+    <div class="hbar-track">
+      <div class="hbar-fill-friend" style="width:${fW}%"></div>
+      <div class="hbar-fill-solo" style="width:${sW}%"></div>
+    </div>
+  `;
+  row.addEventListener('click', () => {
+    document.getElementById('barSelect').value = b.name;
+    document.getElementById('yearSelect').value = '';
+    document.getElementById('searchInput').value = '';
+    currentMode = 'all';
+    updateChips();
+    showLimit = 100;
+    renderTable();
+    switchTab('records');
+  });
+  barsList.appendChild(row);
+});
+
+// 5. People Leaderboards
+function renderPeopleList(containerId, list, fillClass) {
+  const el = document.getElementById(containerId);
+  const maxV = list[0] ? list[0].count : 1;
+  list.slice(0, 15).forEach((p, i) => {
+    const w = Math.max(4, (p.count / maxV) * 100);
+    const row = document.createElement('div');
+    row.className = 'hbar-row';
+    row.innerHTML = `
+      <div class="hbar-top">
+        <span class="hbar-name">${i+1}. ${esc(p.name)}</span>
+        <span class="hbar-meta"><strong>${p.count} 次</strong></span>
+      </div>
+      <div class="hbar-track">
+        <div class="${fillClass}" style="width:${w}%"></div>
+      </div>
+    `;
+    row.addEventListener('click', () => {
+      document.getElementById('searchInput').value = p.name;
+      document.getElementById('yearSelect').value = '';
+      document.getElementById('barSelect').value = '';
+      currentMode = 'all';
+      updateChips();
+      showLimit = 100;
+      renderTable();
+      switchTab('records');
+    });
+    el.appendChild(row);
+  });
+}
+renderPeopleList('friendsList', DATA.topFriends, 'hbar-fill-friend');
+renderPeopleList('hostsList', DATA.topHosts, 'hbar-fill-host');
+renderPeopleList('bookedList', DATA.topBooked, 'hbar-fill-book');
+
+// 6. Records Table & Filters
+const yearSelect = document.getElementById('yearSelect');
+[...DATA.years].reverse().forEach(y => {
+  const opt = document.createElement('option');
+  opt.value = String(y.year);
+  opt.textContent = `${y.year} 年 (${y.total} 場)`;
+  yearSelect.appendChild(opt);
+});
+const barSelect = document.getElementById('barSelect');
+const allBarNames = [...new Set(DATA.events.map(e => e.b))].sort((a,b) => a.localeCompare(b, 'zh-Hant'));
+// Put top bars first
+const barCountsMap = {};
+DATA.events.forEach(e => { barCountsMap[e.b] = (barCountsMap[e.b] || 0) + 1; });
+allBarNames.sort((a,b) => (barCountsMap[b] || 0) - (barCountsMap[a] || 0));
+allBarNames.forEach(bn => {
+  const opt = document.createElement('option');
+  opt.value = bn;
+  opt.textContent = `${bn} (${barCountsMap[bn]} 場)`;
+  barSelect.appendChild(opt);
+});
+
+let currentMode = 'all';
+let showLimit = 60;
+const searchInput = document.getElementById('searchInput');
+
+function updateChips() {
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.mode === currentMode));
+}
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  currentMode = c.dataset.mode;
+  showLimit = 60;
+  updateChips();
+  renderTable();
+}));
+searchInput.addEventListener('input', () => { showLimit = 60; renderTable(); });
+yearSelect.addEventListener('change', () => { showLimit = 60; renderTable(); });
+barSelect.addEventListener('change', () => { showLimit = 60; renderTable(); });
+document.getElementById('resetBtn').addEventListener('click', () => {
+  searchInput.value = '';
+  yearSelect.value = '';
+  barSelect.value = '';
+  currentMode = 'all';
+  showLimit = 60;
+  updateChips();
+  renderTable();
+});
+
+function renderTable() {
+  const q = searchInput.value.trim().toLowerCase();
+  const yr = yearSelect.value;
+  const bar = barSelect.value;
+
+  const filtered = DATA.events.filter(e => {
+    if (yr && String(e.y) !== yr) return false;
+    if (bar && e.b !== bar) return false;
+    if (currentMode === 'friends' && e.s) return false;
+    if (currentMode === 'solo' && !e.s) return false;
+    if (currentMode === 'cups' && e.c == null) return false;
+    if (currentMode === 'amount' && e.a == null) return false;
+    if (q) {
+      const hay = `${e.d} ${e.b} ${e.f} ${e.h} ${e.bk}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const sumCups = filtered.reduce((s, e) => s + (e.c || 0), 0);
+  const cntCups = filtered.filter(e => e.c != null).length;
+  const sumAmt = filtered.reduce((s, e) => s + (e.a || 0), 0);
+  const cntAmt = filtered.filter(e => e.a != null).length;
+
+  document.getElementById('tableCountHint').textContent = `符合 ${filtered.length} / ${DATA.events.length} 場`;
+  document.getElementById('filterSummary').innerHTML = `
+    <span>篩選結果：<strong>${filtered.length}</strong> 場</span>
+    <span>🍾 記錄瓶數：<strong>${sumCups}</strong> 瓶 (${cntCups} 場)｜💰 記錄金額：<strong>NT$ ${sumAmt.toLocaleString()}</strong> (${cntAmt} 場)</span>
+  `;
+
+  const slice = filtered.slice(0, showLimit);
+  const tbody = document.getElementById('recordsBody');
+  tbody.innerHTML = slice.map(e => {
+    let peopleHtml = '';
+    if (e.f) {
+      e.f.split('、').forEach(p => { peopleHtml += `<span class="tag tag-f">w/ ${esc(p)}</span>`; });
+    } else {
+      peopleHtml += `<span class="tag tag-solo">獨飲</span>`;
+    }
+    if (e.h) {
+      e.h.split('、').forEach(p => { peopleHtml += `<span class="tag tag-h">${esc(p)}</span>`; });
+    }
+    if (e.bk) {
+      peopleHtml += `<span class="tag tag-bk">訂:${esc(e.bk)}</span>`;
+    }
+    const cupsStr = e.c != null ? `${e.c} 瓶` : '—';
+    const amtStr = e.a != null ? `$${e.a.toLocaleString()}` : '—';
+    return `<tr>
+      <td class="dt-cell">${esc(e.d)} ${esc(e.t)}</td>
+      <td><strong>${esc(e.b)}</strong></td>
+      <td>${peopleHtml}</td>
+      <td class="num">${cupsStr}</td>
+      <td class="num">${amtStr}</td>
+    </tr>`;
+  }).join('');
+
+  const loadWrap = document.getElementById('loadMoreWrap');
+  if (filtered.length > showLimit) {
+    loadWrap.innerHTML = `<button class="btn" id="loadMoreBtn" type="button">顯示更多（目前 ${slice.length} / ${filtered.length} 場）</button>
+      <button class="btn" id="showAllBtn" type="button" style="margin-left:8px;">展開全部 ${filtered.length} 場</button>`;
+    document.getElementById('loadMoreBtn').addEventListener('click', () => { showLimit += 100; renderTable(); });
+    document.getElementById('showAllBtn').addEventListener('click', () => { showLimit = filtered.length; renderTable(); });
+  } else {
+    loadWrap.innerHTML = '';
+  }
+}
+
+renderTable();
+</script>
+</body>
+</html>

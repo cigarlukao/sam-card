@@ -10,6 +10,14 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cigarlukao.github.io/sam-card/" />
+  <meta property="og:title" content="盧相驊 Sam Lu｜企業營運優化 × 免寫程式 AI 工具實戰夥伴" />
+  <meta property="og:description" content="15 年實體連鎖營運實務 × 25 年免寫程式系統降本。把混亂的報表、行事曆與 SOP 變成手機一點就懂的清晰系統。" />
+  <meta property="og:image" content="https://cigarlukao.github.io/sam-card/icon-512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta name="twitter:card" content="summary" />
   <title>盧相驊 Sam Lu｜企業營運優化 × AI 自動化實戰顧問</title>
   <meta name="description" content="盧相驊 Sam Lu — 15 年實體連鎖與貿易營運高管 × 免寫程式 AI 流程自動化與互動儀表板實戰顧問。協助中小企業與忙碌主管把混亂的報表、案件與 SOP 轉化為清晰系統。" />
   <style>
@@ -836,6 +844,124 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Share & QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 18, 34, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      padding: 12px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2dcd0;
+      box-shadow: 0 6px 20px rgba(22, 34, 56, 0.12);
+      margin-bottom: 10px;
+    }
+
+    .qr-frame svg {
+      display: block;
+      width: 208px;
+      height: 208px;
+    }
+
+    .qr-url {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-bottom: 16px;
+      word-break: break-all;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-line {
+      grid-column: 1 / -1;
+      appearance: none;
+      border: none;
+      background: #06c755;
+      color: #ffffff;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+    }
+
+    .btn-line:hover { filter: brightness(0.95); }
+
+    .share-grid .btn-secondary {
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
+    }
+
     footer {
       text-align: center;
       margin-top: 30px;
@@ -855,7 +981,7 @@
 
     @media print {
       body { background: #ffffff !important; color: #111827 !important; }
-      .topbar, .tabs-wrap, .cta-row, .demo-controls, .matcher-btns, .lang-toggle, #copyBioBtn, .toast { display: none !important; }
+      .topbar, .tabs-wrap, .cta-row, .demo-controls, .matcher-btns, .lang-toggle, #copyBioBtn, .toast, .modal-backdrop { display: none !important; }
       .container { max-width: 100%; padding: 0; }
       .tab-panel { display: block !important; opacity: 1 !important; margin-top: 12px; }
       .print-section-heading { display: block !important; }
@@ -925,6 +1051,8 @@
           </div>
           <div class="cta-row">
             <button class="btn-primary" id="downloadVcfBtn" type="button">📇 儲存電子名片 (.vcf)</button>
+            <button class="btn-secondary" id="shareCardBtn" type="button">📤 分享名片</button>
+            <button class="btn-secondary" id="qrModalBtn" type="button">📱 現場掃碼</button>
             <a class="btn-secondary" href="tel:0989352755" style="text-decoration:none;">📞 0989-352-755</a>
             <button class="btn-secondary" id="copyEmailBtn" type="button">✉️ 複製 Email</button>
             <button class="btn-secondary" id="jumpDemoBtn" type="button">⚡ 10 秒體驗互動 Demo</button>
@@ -1252,6 +1380,7 @@
           <button class="btn-secondary" id="copyPhoneBtn" type="button">📋 複製電話</button>
           <button class="btn-secondary" id="copyEmailBtn2" type="button">📋 複製 Email</button>
           <button class="btn-secondary" id="downloadVcfBtn2" type="button">📇 下載電子名片 (.vcf)</button>
+          <button class="btn-secondary" id="shareCardBtn2" type="button">📤 分享名片 / 掃碼</button>
         </div>
 
         <h3 style="font-size:1rem; margin-bottom:6px;">📝 初次交流前的小清單（可勾選，瀏覽器會自動記憶）</h3>
@@ -1273,10 +1402,34 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Share & Offline QR Modal -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeShareModal" type="button" aria-label="關閉視窗">✕</button>
+      <div class="modal-title" id="shareModalTitle">盧相驊 Sam Lu｜數位名片</div>
+      <div class="modal-sub">相機掃碼即開，或一鍵轉傳 LINE 好友</div>
+      <div class="qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="220" height="220" shape-rendering="crispEdges" role="img" aria-label="掃碼開啟盧相驊 Sam Lu 數位名片"><rect width="37" height="37" fill="#ffffff" rx="2"/><path fill="#162238" d="M4,4h7v1h-7zM14,4h2v1h-2zM20,4h5v1h-5zM26,4h7v1h-7zM4,5h1v1h-1zM10,5h1v1h-1zM13,5h4v1h-4zM18,5h2v1h-2zM22,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM4,6h1v1h-1zM6,6h3v1h-3zM10,6h1v1h-1zM12,6h1v1h-1zM15,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM28,6h3v1h-3zM32,6h1v1h-1zM4,7h1v1h-1zM6,7h3v1h-3zM10,7h1v1h-1zM12,7h3v1h-3zM17,7h1v1h-1zM19,7h3v1h-3zM24,7h1v1h-1zM26,7h1v1h-1zM28,7h3v1h-3zM32,7h1v1h-1zM4,8h1v1h-1zM6,8h3v1h-3zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM17,8h1v1h-1zM20,8h1v1h-1zM23,8h2v1h-2zM26,8h1v1h-1zM28,8h3v1h-3zM32,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h2v1h-2zM15,9h6v1h-6zM24,9h1v1h-1zM26,9h1v1h-1zM32,9h1v1h-1zM4,10h7v1h-7zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h7v1h-7zM12,11h1v1h-1zM15,11h2v1h-2zM18,11h2v1h-2zM4,12h1v1h-1zM6,12h5v1h-5zM19,12h1v1h-1zM21,12h1v1h-1zM23,12h1v1h-1zM26,12h5v1h-5zM8,13h2v1h-2zM11,13h1v1h-1zM15,13h3v1h-3zM20,13h1v1h-1zM22,13h3v1h-3zM26,13h3v1h-3zM32,13h1v1h-1zM4,14h2v1h-2zM7,14h1v1h-1zM10,14h1v1h-1zM16,14h7v1h-7zM24,14h2v1h-2zM27,14h2v1h-2zM6,15h3v1h-3zM11,15h1v1h-1zM14,15h1v1h-1zM17,15h1v1h-1zM22,15h5v1h-5zM28,15h2v1h-2zM31,15h1v1h-1zM4,16h1v1h-1zM9,16h2v1h-2zM12,16h1v1h-1zM14,16h2v1h-2zM18,16h2v1h-2zM21,16h2v1h-2zM29,16h2v1h-2zM5,17h1v1h-1zM15,17h1v1h-1zM20,17h9v1h-9zM32,17h1v1h-1zM4,18h2v1h-2zM7,18h1v1h-1zM9,18h2v1h-2zM14,18h2v1h-2zM19,18h3v1h-3zM26,18h2v1h-2zM29,18h2v1h-2zM4,19h1v1h-1zM6,19h1v1h-1zM11,19h2v1h-2zM16,19h1v1h-1zM18,19h3v1h-3zM22,19h4v1h-4zM27,19h2v1h-2zM31,19h1v1h-1zM7,20h1v1h-1zM9,20h4v1h-4zM16,20h1v1h-1zM21,20h1v1h-1zM23,20h1v1h-1zM29,20h2v1h-2zM4,21h2v1h-2zM9,21h1v1h-1zM12,21h2v1h-2zM16,21h3v1h-3zM21,21h3v1h-3zM26,21h3v1h-3zM30,21h1v1h-1zM32,21h1v1h-1zM4,22h1v1h-1zM7,22h1v1h-1zM9,22h3v1h-3zM13,22h1v1h-1zM15,22h6v1h-6zM22,22h1v1h-1zM24,22h1v1h-1zM27,22h2v1h-2zM30,22h1v1h-1zM4,23h1v1h-1zM8,23h1v1h-1zM14,23h1v1h-1zM16,23h2v1h-2zM19,23h2v1h-2zM23,23h2v1h-2zM31,23h1v1h-1zM4,24h1v1h-1zM6,24h2v1h-2zM10,24h1v1h-1zM12,24h1v1h-1zM14,24h3v1h-3zM18,24h1v1h-1zM21,24h1v1h-1zM23,24h6v1h-6zM30,24h3v1h-3zM12,25h1v1h-1zM15,25h2v1h-2zM20,25h3v1h-3zM24,25h1v1h-1zM28,25h5v1h-5zM4,26h7v1h-7zM16,26h1v1h-1zM19,26h3v1h-3zM23,26h2v1h-2zM26,26h1v1h-1zM28,26h3v1h-3zM4,27h1v1h-1zM10,27h1v1h-1zM12,27h2v1h-2zM16,27h1v1h-1zM18,27h2v1h-2zM23,27h2v1h-2zM28,27h1v1h-1zM31,27h2v1h-2zM4,28h1v1h-1zM6,28h3v1h-3zM10,28h1v1h-1zM12,28h1v1h-1zM15,28h2v1h-2zM19,28h1v1h-1zM21,28h2v1h-2zM24,28h5v1h-5zM30,28h1v1h-1zM4,29h1v1h-1zM6,29h3v1h-3zM10,29h1v1h-1zM12,29h1v1h-1zM14,29h1v1h-1zM18,29h1v1h-1zM20,29h4v1h-4zM29,29h4v1h-4zM4,30h1v1h-1zM6,30h3v1h-3zM10,30h1v1h-1zM12,30h2v1h-2zM17,30h1v1h-1zM19,30h3v1h-3zM25,30h7v1h-7zM4,31h1v1h-1zM10,31h1v1h-1zM16,31h1v1h-1zM24,31h4v1h-4zM29,31h1v1h-1zM31,31h1v1h-1zM4,32h7v1h-7zM12,32h3v1h-3zM19,32h3v1h-3zM23,32h1v1h-1zM26,32h1v1h-1zM28,32h1v1h-1zM30,32h1v1h-1z"/></svg>
+      </div>
+      <div class="qr-url">https://cigarlukao.github.io/sam-card/</div>
+      <div class="share-grid">
+        <a class="btn-line" id="lineShareLink" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fcigarlukao.github.io%2Fsam-card%2F" target="_blank" rel="noopener noreferrer">💬 傳給 LINE 好友</a>
+        <button class="btn-secondary" id="nativeShareBtn" type="button">📤 系統分享</button>
+        <button class="btn-secondary" id="copyCardUrlBtn" type="button">🔗 複製網址</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const EMAIL = "jamlu3615@gmail.com";
       const PHONE = "0989-352-755";
+      const CARD_URL = "https://cigarlukao.github.io/sam-card/";
+      const SHARE_DATA = {
+        title: "盧相驊 Sam Lu｜數位名片與作品集",
+        text: "企業營運優化 × 免寫程式 AI 工具實戰夥伴，歡迎交流！",
+        url: CARD_URL
+      };
 
       /* Toast helper */
       const toastEl = document.getElementById("toast");
@@ -1525,6 +1678,38 @@
       }
       document.getElementById("downloadVcfBtn").addEventListener("click", downloadVCard);
       document.getElementById("downloadVcfBtn2").addEventListener("click", downloadVCard);
+
+      /* Share & QR Modal */
+      const shareModal = document.getElementById("shareModal");
+      function openShareModal() {
+        shareModal.classList.add("open");
+      }
+      function closeShareModal() {
+        shareModal.classList.remove("open");
+      }
+      async function triggerNativeShare(fallbackToModal) {
+        if (navigator.share) {
+          try {
+            await navigator.share(SHARE_DATA);
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        if (fallbackToModal) {
+          openShareModal();
+        } else {
+          copyText(CARD_URL, "已複製名片網址，可直接貼到 LINE 傳送！");
+        }
+      }
+      document.getElementById("shareCardBtn").addEventListener("click", () => triggerNativeShare(true));
+      document.getElementById("qrModalBtn").addEventListener("click", openShareModal);
+      document.getElementById("shareCardBtn2").addEventListener("click", openShareModal);
+      document.getElementById("nativeShareBtn").addEventListener("click", () => triggerNativeShare(false));
+      document.getElementById("copyCardUrlBtn").addEventListener("click", () => copyText(CARD_URL, "已複製名片網址：" + CARD_URL));
+      document.getElementById("closeShareModal").addEventListener("click", closeShareModal);
+      shareModal.addEventListener("click", (e) => { if (e.target === shareModal) closeShareModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && shareModal.classList.contains("open")) closeShareModal(); });
 
       /* Persistent checklist */
       const storageKey = "sam_card_prep_checklist_v1";

@@ -2,7 +2,14 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f4ef" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sam Lu 名片" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <title>盧相驊 Sam Lu｜企業營運優化 × AI 自動化實戰顧問</title>
   <meta name="description" content="盧相驊 Sam Lu — 15 年實體連鎖與貿易營運高管 × 免寫程式 AI 流程自動化與互動儀表板實戰顧問。協助中小企業與忙碌主管把混亂的報表、案件與 SOP 轉化為清晰系統。" />
   <style>
@@ -62,6 +69,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
+      padding-top: env(safe-area-inset-top);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -138,7 +146,7 @@
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 28px 20px calc(64px + env(safe-area-inset-bottom));
     }
 
     /* Hero card */
@@ -873,6 +881,11 @@
       .topbar-actions { gap: 6px; }
       .tool-btn { padding: 6px 10px; font-size: 0.78rem; min-height: 36px; gap: 4px; }
       .hero-badge { font-size: 0.72rem; padding: 4px 10px; }
+      .hero-role { font-size: 0.86rem; }
+      .kpi-card { padding: 14px; }
+      .kpi-label { font-size: 0.76rem; }
+      .footer-sep { display: none; }
+      .footer-part { display: block; }
     }
   </style>
 </head>
@@ -1254,7 +1267,7 @@
     </section>
 
     <footer>
-      © 2026 盧相驊 Sam Lu｜單檔零外部依賴互動網頁・支援深淺色切換與列印存 PDF
+      <span class="footer-part">© 2026 盧相驊 Sam Lu｜單檔零外部依賴互動網頁</span><span class="footer-sep">・</span><span class="footer-part">支援深淺色切換與列印存 PDF</span>
     </footer>
   </main>
 
@@ -1301,10 +1314,19 @@
 
       /* Theme toggle */
       const themeBtn = document.getElementById("themeBtn");
+      const themeColorMeta = document.getElementById("themeColorMeta");
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         themeBtn.textContent = theme === "dark" ? "☀️ 淺色模式" : "🌙 深色模式";
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", theme === "dark" ? "#0e1525" : "#f6f4ef");
+        }
         try { localStorage.setItem("sam_card_theme", theme); } catch (e) {}
+      }
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
       }
       const savedTheme = (() => { try { return localStorage.getItem("sam_card_theme"); } catch (e) { return null; } })();
       applyTheme(savedTheme === "dark" ? "dark" : "light");
